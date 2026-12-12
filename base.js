@@ -79,9 +79,9 @@ window.CONFIG = {
   // Avisos da DIPA por notificação no celular (opcional; veja o LEIA-ME, "Notificações").
   // Os dados do Firebase abaixo são públicos por natureza (não são senha); a chave secreta fica no Apps Script.
   notificacoes: {
-    ativa: false,
-    vapidKey: "",            // Firebase → Configurações do projeto → Cloud Messaging → Certificados push da Web
-    firebase: { apiKey: "", authDomain: "", projectId: "", messagingSenderId: "", appId: "" },
+    ativa: true,
+    vapidKey: "BJlrhcYcDyb0P_qCd6IIEnFGrVuZpT_QJHvldEPNXcFIIYcmL2-NjDipFfFRaTSazf122DP3236NC_PUYgfiNqg",   // Firebase → Cloud Messaging → Certificados push da Web
+    firebase: { apiKey: "AIzaSyAH-XT3uGkBxcC5OY8LF0Fm8-qpZsRFLfc", authDomain: "agp-dipa-ufpb.firebaseapp.com", projectId: "agp-dipa-ufpb", messagingSenderId: "255167045809", appId: "1:255167045809:web:45db742f2e09855e624290" },
     url: ""                  // endereço do Apps Script (vazio = o mesmo da IA/registro)
   },
 

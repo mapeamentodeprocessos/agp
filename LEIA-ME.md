@@ -318,9 +318,8 @@ Quem toca no **sino 🔔** e permite recebe no celular os avisos que a DIPA envi
 1. Em **console.firebase.google.com**, crie um projeto (ex.: `agp-dipa`). O Google Analytics pode ficar desligado.
 2. No projeto, clique em **Adicionar app → Web (</>)**, dê um nome e copie os dados do `firebaseConfig` (`apiKey`, `authDomain`, `projectId`, `messagingSenderId` e `appId`) para `CONFIG.notificacoes.firebase`, no `base.js`. Esses dados são públicos por natureza; não são senha.
 3. Em **⚙️ Configurações do projeto → Cloud Messaging → Certificados push da Web**, clique em **Gerar par de chaves** e copie a chave para `vapidKey`, no `base.js`.
-4. Em **⚙️ Configurações do projeto → Contas de serviço**, clique em **Gerar nova chave privada**. Abra o arquivo JSON baixado e cole **todo** o conteúdo na propriedade `FCM_CONTA_SERVICO` do Apps Script (⚙️ Configurações do projeto → Propriedades do script).
-   - Esse arquivo é **secreto**: não publique no GitHub nem envie por e-mail.
-   - Depois de colar, apague o arquivo do computador.
+4. No Apps Script (⚙️ Configurações do projeto → Propriedades do script), crie `FCM_PROJETO` com o id do projeto do Firebase (ex.: `agp-dipa-ufpb`). Não há chave secreta: o envio usa a própria conta Google dona do script, que precisa ser proprietária do projeto do Firebase. Confira pelo menu **AGP → Avisos: testar a ligação com o Firebase**.
+   - Alternativa (só se a conta dona do script não for a do Firebase): em **Contas de serviço → Gerar nova chave privada**, cole o JSON inteiro em `FCM_CONTA_SERVICO`. Esse arquivo é secreto; apague-o do computador depois.
 5. No Apps Script, crie o arquivo `avisos` (**+ → Script**) com o conteúdo de `apps-script-avisos.gs` e atualize o `Código.gs` com o novo `apps-script.gs`. Depois, use **Implantar → Gerenciar implantações → ✏️ → Nova versão**.
 6. No `base.js`, troque `notificacoes: { ativa: false` para `ativa: true` e publique.
 

@@ -11,7 +11,9 @@
  *    AGP → "Avisos: enviar notificação". Ele chega em todos os aparelhos inscritos.
  *
  * CONFIGURAÇÃO (Configurações do projeto ⚙️ → Propriedades do script)
- *  FCM_CONTA_SERVICO  todo o conteúdo do arquivo JSON da conta de serviço do Firebase
+ *  FCM_PROJETO        id do projeto do Firebase (ex.: agp-dipa-ufpb). Basta isso: o envio usa a
+ *                     conta Google dona do script, sem chave secreta.
+ *  FCM_CONTA_SERVICO  (alternativa) todo o conteúdo do arquivo JSON da conta de serviço do Firebase
  *                     (Firebase → Configurações do projeto → Contas de serviço →
  *                      Gerar nova chave privada). É SECRETO: fica só aqui.
  *  CHAVE_EDITOR       a mesma senha usada pelo editor (já usada nas sugestões da IA)
@@ -72,19 +74,18 @@ function enviarAviso(titulo, texto, link) {
   link = String(link || "./");
   if (!/^\.?\/?[\w\-./?=&%]*$/.test(link) || /^\/\//.test(link)) link = "./";   // só endereços do próprio AGP
   if (!texto) return { ok: false, erro: "texto_vazio" };
-  const conta = contaDeServico();
+  const fcm = acessoFCM();
   const a = abaInscritos(), n = a.getLastRow();
   if (n < 2) return { ok: true, enviados: 0, falhas: 0, removidos: 0 };
   const L = a.getRange(2, 2, n - 1, 2).getValues();
   const alvos = []; L.forEach((l, i) => { if (l[1] === "ativo" && l[0]) alvos.push({ linha: i + 2, token: l[0] }); });
-  const acesso = tokenDeAcessoFCM(conta);
-  const url = "https://fcm.googleapis.com/v1/projects/" + encodeURIComponent(conta.project_id) + "/messages:send";
+  const url = "https://fcm.googleapis.com/v1/projects/" + encodeURIComponent(fcm.projeto) + "/messages:send";
   let enviados = 0, falhas = 0, removidos = 0;
   for (let i = 0; i < alvos.length; i += 100) {
     const lote = alvos.slice(i, i + 100);
     const resps = UrlFetchApp.fetchAll(lote.map(x => ({
       url: url, method: "post", contentType: "application/json", muteHttpExceptions: true,
-      headers: { Authorization: "Bearer " + acesso },
+      headers: fcm.cabecalhos,
       // só "data": quem mostra a notificação é o sw.js do AGP (título, texto e para onde abrir)
       payload: JSON.stringify({ message: { token: x.token, webpush: { headers: { TTL: "604800", Urgency: "normal" }, data: { titulo: titulo, texto: texto, link: link } } } })
     })));
@@ -113,7 +114,33 @@ function enviarAvisoPeloMenu() {
   ui.alert(r.ok ? "Aviso enviado para " + r.enviados + " aparelho(s)." + (r.falhas ? " Falhas: " + r.falhas + "." : "") : "Não foi possível enviar: " + r.erro);
 }
 
-/* ---------- autenticação no Firebase (conta de serviço, assinatura RS256) ---------- */
+/* ---------- autenticação no Firebase ----------
+   Jeito 1 (padrão, sem chave secreta): FCM_PROJETO = id do projeto do Firebase. O envio usa a
+   própria conta Google dona do script (precisa ser proprietária do projeto do Firebase).
+   Jeito 2: FCM_CONTA_SERVICO = JSON da conta de serviço (assinatura RS256). */
+function acessoFCM() {
+  const P = PropertiesService.getScriptProperties();
+  if (P.getProperty("FCM_CONTA_SERVICO")) {
+    const conta = contaDeServico();
+    return { projeto: conta.project_id, cabecalhos: { Authorization: "Bearer " + tokenDeAcessoFCM(conta) } };
+  }
+  const projeto = P.getProperty("FCM_PROJETO");
+  if (!projeto) throw new Error("Informe FCM_PROJETO (id do projeto do Firebase) nas Propriedades do script.");
+  return { projeto: projeto, cabecalhos: { Authorization: "Bearer " + ScriptApp.getOAuthToken(), "x-goog-user-project": projeto } };
+}
+// Confere a ligação com o Firebase sem mandar nada a ninguém (validate_only com um aparelho fictício).
+function testarAvisos() {
+  const fcm = acessoFCM();
+  const r = UrlFetchApp.fetch("https://fcm.googleapis.com/v1/projects/" + encodeURIComponent(fcm.projeto) + "/messages:send", {
+    method: "post", contentType: "application/json", muteHttpExceptions: true, headers: fcm.cabecalhos,
+    payload: JSON.stringify({ validate_only: true, message: { token: "aparelho-de-teste", data: { titulo: "teste" } } }) });
+  const cod = r.getResponseCode(), txt = r.getContentText();
+  const ok = cod < 300 || (cod === 400 && /INVALID_ARGUMENT|registration token/i.test(txt));
+  const msg = ok ? "Ligação com o Firebase funcionando (projeto " + fcm.projeto + ")." : "Firebase recusou (" + cod + "): " + txt.slice(0, 200);
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return msg;
+}
+/* conta de serviço (jeito 2) */
 function contaDeServico() {
   const j = PropertiesService.getScriptProperties().getProperty("FCM_CONTA_SERVICO");
   if (!j) throw new Error("Informe FCM_CONTA_SERVICO nas Propriedades do script.");

@@ -503,7 +503,7 @@ const sorteio = arr => arr[Math.floor(Math.random()*arr.length)];
 const chance = p => Math.random() < p;
 function saudacaoHora(){
   const h = new Date().getHours();
-  return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  return h < 5 ? "Boa noite" : h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
 }
 const comNome = (txt) => E.nome && chance(.5) ? txt.replace(/([!.?])$/, ", "+E.nome+"$1") : txt;
 

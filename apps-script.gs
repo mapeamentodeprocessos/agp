@@ -78,6 +78,7 @@ function onOpen() {
     .addItem("IA: analisar as perguntas da semana agora", "analisarSemanaAgora")
     .addItem("IA: instalar a análise semanal automática", "instalarAnaliseSemanal")
     .addSeparator()
+    .addItem("Avisos: testar a ligação com o Firebase", "testarAvisos")
     .addItem("Avisos: enviar notificação aos celulares", "enviarAvisoPeloMenu")
     .addToUi();
 }
