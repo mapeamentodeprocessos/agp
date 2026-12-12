@@ -1871,7 +1871,7 @@ async function complementoDaDemanda(p, texto, forcar){
   }
   if (jaFez){
     registrar("ia_sem_base", { pergunta: mascarar(combinada).slice(0, 300) });
-    await falar("Entendi: você **já fez** o pedido (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + "), e agora a situação é outra: " + texto.trim().replace(/\*/g, "").replace(/[.!?]*$/, "") + ".||Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso.");
+    await falar("Entendi: essa parte (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + ") **você já fez**, e agora precisa saber o que fazer na situação que descreveu.||Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso.");
     E.semSolucao = LIMITE_TENTATIVAS;
     await encaminharAtendimento({ semIntro:true });
     return true;
