@@ -1,0 +1,1112 @@
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+S U M Á R I O
+
+Conteúdo do guia
+
+00 Apresentação........................................................................................................................................... 3
+01 A Fundação PaqTcPB e sua relação com a UFPB...........................................................................4
+02 Fundamentação legal e normativa....................................................................................................6
+03 Conceitos essenciais...............................................................................................................................9
+04 Papéis e responsabilidades................................................................................................................11
+05 Visão geral do fluxo..............................................................................................................................13
+06 Documentação obrigatória para o tombamento........................................................................14
+07 As três formas de atesto de recebimento......................................................................................17
+08 Procedimento passo a passo............................................................................................................. 19
+09 Situações especiais...............................................................................................................................21
+10 Prazos e indicadores............................................................................................................................23
+11 Checklist de conformidade.................................................................................................................25
+12 Modelos de documentos..................................................................................................................... 26
+13 Perguntas frequentes..........................................................................................................................30
+14 Referências.............................................................................................................................................32
+
+F I C H A T É C N I C A
+
+ Item Informação
+
+ Unidade responsável Divisão de Patrimônio (DIPA), Pró-Reitoria de Administração (PRA), UFPB
+
+ Elaboração Dennis Thadeu Freitas, Diretor da DIPA/PRA
+
+ Versão 1.0, 2026
+
+ Natureza Guia orientativo. Não substitui normas superiores nem cláusulas específicas de
+ cada instrumento
+
+ Revisão prevista Anual, ou sempre que houver alteração normativa relevante
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 2
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ ABERTURA
+
+ Apresentação
+ 00 Todo bem permanente comprado pela Fundação PaqTcPB em favor da UFPB deve chegar
+ ao patrimônio da Universidade com número de tombamento, responsável e local definidos.
+
+A execução de projetos de pesquisa, ensino, extensão e desenvolvimento institucional por meio
+de fundação de apoio gera, todos os anos, um fluxo relevante de equipamentos, mobiliário e
+materiais permanentes. Esses bens são comprados pela fundação, em nome dela, mas destinam-
+se à UFPB.
+Sem um rito claro de transferência, o bem fica em uso nos laboratórios sem registro no sistema
+patrimonial. Isso fragiliza o inventário anual, a prestação de contas do projeto e a
+responsabilização pela guarda. Este guia estabelece o caminho documental e operacional para
+evitar esse cenário.
+
+Objetivo
+Padronizar os procedimentos de recebimento, comprovação, transferência de propriedade,
+tombamento e alocação física de bens oriundos de contratos, convênios, acordos e termos
+celebrados entre a UFPB e a Fundação PaqTcPB.
+
+Escopo
+Aplica-se a bens permanentes adquiridos ou produzidos no âmbito desses instrumentos,
+inclusive os financiados por terceiros (FINEP, CHESF, RNP, empresas) quando a destinação final
+prevista for a UFPB. Bens de consumo e bens que o plano de trabalho reserve ao financiador ficam
+fora do tombamento, conforme a seção 9.
+
+ REGRA DE OURO · Regra-chave deste guia
+ Bens adquiridos por meio da Fundação PaqTcPB permanecem como propriedade da fundação
+ durante toda a vigência do convênio e só são tombados pela UFPB após o seu término, com o Termo
+ de Doação. Bens de fomento direto, como os do CNPq, seguem regra diferente: são incorporados
+ desde a aquisição pelo pesquisador.
+
+Público-alvo
+ ▪ Coordenadores de projetos e suas equipes
+ ▪ Diretores de Centro, chefes de departamento e gestores de laboratório
+ ▪ Agentes patrimoniais e responsáveis por unidades administrativas
+ ▪ Equipe da Divisão de Patrimônio (DIPA/PRA)
+ ▪ Equipe da Fundação PaqTcPB responsável por convênios, compras e prestação de contas
+ ▪ Coordenação de Convênios (CODECON/PROPLAN) e ASEAMF
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 3
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 1
+
+ A Fundação PaqTcPB e sua relação com a
+ 01 UFPB
+ Fundação de apoio de direito privado, sem fins lucrativos, autorizada pelo MEC/MCTI a
+ gerir projetos da UFPB desde 2014. Não é agência de fomento: compra os bens e, ao final,
+ transfere-os à Universidade.
+
+1.1 Identificação
+ Campo Dado
+
+ Razão social Fundação Parque Tecnológico da Paraíba (PaqTcPB)
+
+ CNPJ 09.261.843/0001-16
+
+ Sede Rua Emiliano Rosendo da Silva, 115, Bodocongó, Campina Grande/PB, CEP 58.431-
+ 000
+
+ Telefone (83) 2101-9028
+
+ Natureza Pessoa jurídica de direito privado, sem fins lucrativos, com autonomia
+ administrativa e financeira
+
+ Enquadramentos Fundação de apoio (Lei nº 8.958/1994); ICT privada (Lei nº 10.973/2004, art. 2º, V);
+ credenciada no CATI (Resolução nº 849/2024)
+
+ Utilidade pública Declarada por lei estadual da Assembleia Legislativa da Paraíba (2004)
+
+1.2 Origem e trajetória
+Criada em 1984, a PaqTcPB figura entre os quatro primeiros parques tecnológicos do país. Seus
+instituidores foram o CNPq, a própria UFPB, o Governo do Estado da Paraíba e o Banco do
+Estado da Paraíba (PARAIBAN). A Universidade, portanto, está na origem da entidade. Em 2024
+a fundação completou 40 anos de atuação no ecossistema paraibano de ciência, tecnologia e
+inovação.
+A atuação se organiza em três eixos: fundação de apoio a IFES e ICTs; incubadoras, com destaque
+para a ITCG, criada em 1986; e o núcleo do Parque Tecnológico. Este guia trata exclusivamente do
+primeiro eixo.
+
+ 1984 1986 2014 2024 2025
+
+ Criação da fundação Criação da Primeira autorização 40 anos de atuação Renovação da
+ por CNPq, UFPB, Incubadora para atuar como autorização junto à
+ Governo do Estado e Tecnológica (ITCG) fundação de apoio à UFPB aprovada pelo
+ PARAIBAN UFPB GAT MEC/MCTI
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 4
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+1.3 Instituições apoiadas
+ Instituição Vínculo Ato de referência
+
+ UFCG Credenciamento Portaria Conjunta MEC/MCTI nº 64/2023
+ principal
+
+ UFPB Autorização Portaria Conjunta nº 137/2023; renovação aprovada pelo
+ GAT MEC/MCTI em junho de 2025 (processo
+ 23000.019162/2025-83)
+
+ HULW/UFPB-Ebserh Autorização Portaria Conjunta nº 94/2024
+
+ UEPB Autorização Resolução UEPB/CONSUNI nº 019/2022
+ estadual
+
+ INSA, CETENE, UFAL, UFR, Autorização Portarias Conjuntas de 2023 e 2024
+ HUAC, HUJB
+
+A UFPB mantém, além da PaqTcPB, outras fundações de apoio autorizadas, como FUNETEC e FADE. O
+procedimento deste guia pode ser adaptado a elas, observadas as cláusulas de cada instrumento.
+
+1.4 Volume de projetos com a UFPB
+A PaqTcPB gere um volume considerável de projetos de pesquisa, desenvolvimento e
+desenvolvimento institucional, e a UFPB figura entre as principais instituições executoras
+atendidas pela fundação. Esse volume se traduz em um fluxo contínuo de bens permanentes que,
+ao final de cada convênio, precisam ingressar no patrimônio da Universidade.
+
+ SAIBA MAIS · Dados atualizados
+ Valores e quantitativos de instrumentos celebrados devem ser consultados nas fontes oficiais, que
+ são o portal de transparência da PaqTcPB e os relatórios da CODECON/PROPLAN e da ASEAMF.
+
+Os financiadores típicos dos projetos da UFPB geridos pela PaqTcPB incluem FINEP, CHESF e
+RNP. Grande parte dos objetos envolve infraestrutura multiusuária de pesquisa: equipamentos
+de alto valor que precisam chegar ao patrimônio da Universidade.
+
+1.5 Como a fundação compra
+As aquisições seguem o Decreto nº 8.241/2014, salvo quando o financiador exige rito próprio (a
+FINEP, por exemplo, veda o uso desse decreto). O coordenador abre a demanda no Sistema de
+Gestão Integrada (SGI) da fundação com ofício de solicitação, termo de referência e plano de
+trabalho. O processo termina com o atesto de recebimento do coordenador, o registro contábil e a
+prestação de contas.
+
+ ATENÇÃO · Consequência prática para o patrimônio
+ A nota fiscal é emitida em nome da PaqTcPB, não da UFPB. Por isso a transferência de propriedade
+ precisa ser formalizada por Termo de Doação, como detalha a seção 2.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 5
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 2
+
+ Fundamentação legal e normativa
+ 02 Bens comprados via fundação de apoio só são tombados pela UFPB após o término do
+ convênio, com a doação formalizada. Bens de fomento direto (CNPq, CAPES) são
+ incorporados desde a aquisição.
+
+2.1 A regra central em três situações
+ Documento de
+ Situação Norma Incorporação na UFPB
+ transferência
+
+ Recurso de agência de fomento Lei nº 13.243/2016, art. Desde a aquisição Dispensado o Termo de
+ concedido diretamente ao 13, caput e § 1º pelo pesquisador Doação
+ pesquisador ou à UFPB (CNPq,
+ CAPES)
+
+ Bem adquirido com Lei nº 13.243/2016, art. Somente após o Termo de Doação
+ participação de fundação de 13, § 2º; Portaria nº término do emitido pela PaqTcPB
+ apoio (caso PaqTcPB) 68/2023/G/PRA convênio, com a
+ doação formalizada
+ pela fundação
+
+ Bem adquirido pela fundação Lei nº 8.958/1994, art. Integra o patrimônio Termo de Doação ou de
+ com recurso repassado pela 1º, §§ 2º e 5º da UFPB por força de Transferência, para
+ própria UFPB em projeto de lei viabilizar o registro (a NF
+ desenvolvimento institucional está em nome da
+ fundação)
+
+2.2 Bens do CNPq e bens via PaqTcPB: regras distintas
+
+ FOMENTO DIRETO FUNDAÇÃO DE APOIO
+ Bens do CNPq, CAPES e similares Bens via Fundação PaqTcPB
+ ✓ Recurso concedido ao pesquisador ou à • Nota fiscal em nome da fundação
+ UFPB • Titularidade segue o instrumento (Lei nº
+ ✓ Incorporação desde a aquisição (Lei nº 13.243/2016, art. 13, § 2º)
+ 13.243/2016, art. 13, caput e § 1º) • Durante a vigência: bem de terceiro, em
+ ✓ Dispensa Termo de Doação (Portaria nº comodato
+ 68/2023/G/PRA) • Tombamento só após o término do
+ ✓ Tombamento logo após o recebimento convênio, com o Termo de Doação
+
+ ATENÇÃO · Leia a cláusula de bens
+ Antes de abrir o processo, leia a cláusula de bens do instrumento (convênio, contrato, acordo ou
+ termo de cooperação). Ela define quem é o titular, quando ocorre a transferência e se o financiador
+ tem reserva de propriedade.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 6
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+2.3 Quadro normativo federal
+ Norma O que determina Efeito prático neste guia
+
+ Constituição Federal, arts. 218 Dever estatal de promover CT&I Base do regime especial de bens
+ a 219-B (EC nº 85/2015) de projetos
+
+ Lei nº 13.243/2016, art. 13 Bens de projetos de CT&I são incorporados Define o titular e o momento da
+ desde a aquisição ao patrimônio de quem incorporação
+ recebe o recurso; com fundação de apoio, vale
+ o instrumento
+
+ Lei nº 8.958/1994 Relação IFES e fundações de apoio. Art. 1º, § 5º: Obriga a destinação à UFPB e a
+ equipamentos comprados com recursos de publicidade dos instrumentos
+ desenvolvimento institucional integram o
+ patrimônio da contratante. Art. 4º-A:
+ transparência
+
+ Decreto nº 7.423/2010 Regulamenta a Lei nº 8.958/1994 Exige controle finalístico e
+ patrimonial pela instituição
+ apoiada
+
+ Decreto nº 8.241/2014 Compras e contratações das fundações de Explica por que a nota fiscal sai
+ apoio em nome da PaqTcPB
+
+ Lei nº 10.973/2004 e Decreto Marco legal da inovação e sua regulamentação Enquadra a PaqTcPB como ICT
+ nº 9.283/2018 privada e disciplina instrumentos
+ de CT&I
+
+ Lei nº 4.320/1964, arts. 94 a Registro analítico dos bens permanentes, com Fundamenta o tombamento e o
+ 96 indicação do responsável pela guarda termo de responsabilidade
+
+ IN SEDAP nº 205/1988 Gestão de material: recebimento, tombamento, Define o rito de recebimento e a
+ carga, inventário carga patrimonial
+
+ Portaria STN nº 448/2002 Critérios para distinguir material permanente Decide o que é tombado
+ de consumo
+
+ NBC TSP 07 e MCASP Reconhecimento e mensuração do ativo Valor de registro e início da
+ imobilizado depreciação
+
+ Lei nº 14.133/2021, art. 140 Recebimento provisório e definitivo do objeto Referência para o atesto em duas
+ etapas
+
+ Decreto nº 9.373/2018 Desfazimento de bens móveis Aplica-se ao fim da vida útil do
+ bem já tombado
+
+2.4 Normas internas da UFPB
+ Norma Conteúdo
+
+ Resolução CONSUNI nº 35/2013 Disciplina a relação UFPB e fundações de apoio; classifica projetos em Tipo A
+ (arrecadação pela fundação), Tipo B (repasse da UFPB) e Tipo C
+ (instrumentos da fundação com terceiros); institui a ASEAMF
+
+ Portaria nº 68/2023/G/PRA Incorporação de bens móveis permanentes oriundos de projetos de CT&I;
+ obriga o coordenador a comunicar a DIPA; exige Termo de Doação quando há
+ fundação de apoio
+
+ Manual PRA/CA/DIPA 13 Procedimento de incorporação de bens de projetos no SIPAC
+
+ Manual SIPAC, Módulo Operação do tombamento, termo de responsabilidade e movimentação
+ Patrimônio Móvel
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 7
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SAIBA MAIS · Como a Resolução nº 35/2013 ajuda a ler o projeto
+ Nos Tipos A e B o recurso transita pela UFPB, e a destinação do bem à Universidade costuma ser
+ expressa. No Tipo C o recurso vem de terceiro direto para a fundação, e a cláusula de bens do
+ instrumento com o financiador ganha peso decisivo.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 8
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 3
+
+ Conceitos essenciais
+ 03 Dezesseis termos com sentido técnico preciso. A confusão entre comodato e doação é a
+ causa mais comum de bem em uso sem registro.
+
+ Termo Definição operacional Quem produz
+
+ Bem permanente Durabilidade superior a dois anos; em uso normal, não perde Classificação feita pela
+ a identidade física nem se incorpora a outro bem (Portaria DIPA
+ STN nº 448/2002)
+
+ Bem de consumo Perde a identidade, é frágil, perecível, incorporável ou se Não é tombado
+ destina à transformação
+
+ Incorporação Entrada do bem no ativo da UFPB, com registro patrimonial DIPA, com reflexo
+ e contábil contábil pela CCF
+
+ Tombamento Atribuição do número patrimonial único no SIPAC e DIPA
+ afixação da plaqueta ou etiqueta
+
+ Doação Transferência gratuita e definitiva da propriedade da PaqTcPB emite; UFPB
+ PaqTcPB para a UFPB aceita
+
+ Termo de Doação Instrumento que formaliza a doação, com relação dos bens, PaqTcPB
+ valores e notas fiscais
+
+ Comodato Empréstimo gratuito de uso; a propriedade continua com a PaqTcPB e UFPB
+ fundação
+
+ Termo de Comodato Autoriza a permanência e o uso do bem na UFPB durante a PaqTcPB e UFPB
+ vigência do convênio, até a doação no término
+
+ Bem de terceiro Bem fisicamente na UFPB que pertence a outra pessoa DIPA
+ jurídica, em controle próprio, sem tombamento definitivo
+
+ Atesto de recebimento Declaração de que o bem foi entregue, confere com a nota Coordenador ou servidor
+ fiscal e está em condições de uso designado
+
+ Recebimento provisório Conferência de quantidade e integridade aparente no ato da Quem recebe a entrega
+ entrega
+
+ Recebimento definitivo Confirmação, após testes ou instalação, de que o bem atende Coordenador ou
+ à especificação comissão técnica
+
+ Carga patrimonial Atribuição formal do bem a uma unidade e a um DIPA, no SIPAC
+ responsável
+
+ Termo de Documento do SIPAC em que o responsável assume a DIPA gera; responsável
+ Responsabilidade guarda e conservação do bem assina
+
+ Localização física Unidade, prédio, bloco, pavimento e sala onde o bem fica Coordenador informa;
+ alocado DIPA registra
+
+ Agente patrimonial Servidor designado na unidade para apoiar o controle de Direção da unidade
+ bens
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 9
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+Doação ou comodato?
+
+ DOAÇÃO COMODATO
+ ✓ Transfere a propriedade • Apenas legitima o uso
+ ✓ Permite o tombamento definitivo • Bem fica registrado como de terceiro
+ ✓ Bem passa a integrar o ativo da UFPB • Propriedade continua com a fundação
+ ✓ Ocorre no término do convênio • Vale durante a vigência do convênio
+
+O comodato é a situação regular durante toda a vigência do convênio. A doação, e com ela o tombamento,
+ocorre no término.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 10
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 4
+
+ Papéis e responsabilidades
+ 04 O coordenador do projeto inicia e acompanha todo o processo. Sem a provocação dele, a
+ DIPA não tem como saber que o bem existe.
+
+ Ator Responsabilidades
+
+ Coordenador do projeto Prever no plano de trabalho a destinação dos bens à UFPB; receber e conferir os
+ bens; atestar o recebimento; indicar localização física e responsável; solicitar o
+ Termo de Doação à PaqTcPB; abrir o processo no SIPAC; zelar pelos bens até o
+ tombamento
+
+ Fundação PaqTcPB Adquirir os bens conforme o plano de trabalho; fornecer notas fiscais e
+ documentos de importação; emitir o Termo de Doação ou de Comodato; registrar a
+ baixa em seu controle; incluir a destinação na prestação de contas
+
+ Direção da unidade Autorizar o recebimento dos bens no espaço físico; aceitar a carga patrimonial;
+ designar agente patrimonial
+
+ Agente patrimonial Apoiar a conferência física, o emplaquetamento e a atualização de localização
+
+ DIPA/PRA Analisar a documentação; classificar os bens; incorporar e tombar no SIPAC; emitir
+ plaquetas e Termo de Responsabilidade; encaminhar o registro contábil
+
+ CCF/PRA Registrar a incorporação no SIAFI na conta de imobilizado adequada
+
+ CODECON/PROPLAN e Disponibilizar o instrumento e o plano de trabalho; acompanhar a execução e a
+ ASEAMF prestação de contas do projeto
+
+ Responsável pela guarda Assinar o Termo de Responsabilidade; comunicar movimentações, danos ou
+ extravios; participar do inventário anual
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 11
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+4.1 Matriz de responsabilidade por etapa
+ Coordenado
+ Etapa PaqTcPB Unidade DIPA CCF
+ r
+
+ Previsão de destinação no plano de E A I C
+ trabalho
+
+ Aquisição e emissão da nota fiscal C E
+
+ Recebimento e atesto E I C
+
+ Definição da localização física E A I
+
+ Termo de Doação ou Comodato C E C
+
+ Abertura do processo no SIPAC E I I
+
+ Análise e tombamento C I E
+
+ Emplaquetamento C C E
+
+ Termo de Responsabilidade A A E
+
+ Registro contábil C E
+
+ Comunicação de conclusão I I E
+
+E executa A aprova ou assina C é consultado I é informado
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 12
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 5
+
+ Visão geral do fluxo
+ 05 Quatro responsáveis, nove passos e dois pontos de decisão: se o convênio já terminou e se o
+ dossiê está completo.
+
+Figura 1. Fluxo de incorporação de bens oriundos de instrumentos com a Fundação PaqTcPB. Durante a vigência do convênio,
+ o comodato legitima o uso; dossiê incompleto volta ao coordenador antes de qualquer tombamento.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 13
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 6
+
+ Documentação obrigatória para o
+ 06 tombamento
+ O processo só avança com quatro peças completas: nota fiscal, atesto, Termo de Doação e
+ localização física com responsável.
+
+ Figura 2. As quatro peças que tornam o bem apto ao tombamento
+
+6.1 Dossiê de incorporação
+ Nº Documento Exigência Quem fornece Requisitos mínimos
+
+ D1 Ofício ou memorando de Obrigatório Coordenador Identificação do projeto, número do
+ solicitação de incorporação instrumento, relação dos bens, pedido
+ expresso de incorporação
+
+ D2 Nota fiscal (DANFE e, se Obrigatório PaqTcPB Ver requisitos em 6.2
+ possível, XML)
+
+ D3 Comprovação de atesto de Obrigatório Coordenador Uma das três formas da seção 7
+ recebimento
+
+ D4 Termo de Doação Obrigatório PaqTcPB Emitido no término do convênio;
+ assinado pelo representante legal;
+ relação de bens com valores e notas;
+ ausência de ônus ou encargos
+
+ D5 Termo de Comodato Na vigência PaqTcPB e Durante a vigência do convênio: bens,
+ UFPB responsável, local e compromisso de
+ doação no término
+
+ D6 Relação de bens (planilha Obrigatório Coordenador Colunas listadas em 6.3
+ padrão)
+
+ D7 Indicação de localização física Obrigatório Coordenador e Unidade SIPAC, prédio, bloco,
+ e aceite de carga direção pavimento, sala, responsável, SIAPE
+
+ D8 Cópia do instrumento e plano Obrigatório Coordenador ou Cláusula que define a destinação dos
+ de trabalho, ou extrato da CODECON bens
+ cláusula de bens
+
+ D9 Registro fotográfico Recomendad Coordenador Visão geral do bem e foto legível da
+ o etiqueta do fabricante com número de
+ série
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 14
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ Nº Documento Exigência Quem fornece Requisitos mínimos
+
+ D10 Documentos de importação Condicional PaqTcPB Bem importado: invoice, DI ou
+ DUIMP, AWB ou BL, comprovantes de
+ câmbio e tributos
+
+ D11 Laudo de instalação e testes Condicional Fornecedor ou Equipamento com instalação técnica:
+ coordenador data, responsável técnico, resultado
+
+ D12 Termo de garantia e manuais Recomendad Fornecedor Prazo de garantia e assistência técnica
+ o
+
+6.2 Requisitos da nota fiscal
+A nota fiscal sustenta o valor de registro e a identificação do bem. A DIPA devolve o processo
+quando faltar algum destes elementos:
+
+ ☐ Emitida em nome da Fundação PaqTcPB, CNPJ 09.261.843/0001-16, ou em nome da UFPB
+ quando o instrumento assim prever
+ ☐ Chave de acesso de 44 dígitos legível e válida na consulta da SEFAZ
+ ☐ Descrição completa: nome do bem, marca, modelo e especificação técnica
+ ☐ Quantidade, valor unitário e valor total por item
+ ☐ Número de série no corpo da nota ou em anexo do fornecedor, para equipamentos
+ ☐ Identificação do projeto ou instrumento nas informações complementares
+ ☐ Endereço de entrega compatível com a unidade da UFPB indicada
+ ☐ Ausência de rasuras; carta de correção eletrônica anexada, quando houver
+
+ IMPORTANTE · Valor de registro
+ O bem é incorporado pelo valor do Termo de Doação, que deve coincidir com o da nota fiscal,
+ acrescido de frete, seguro e tributos de importação quando integrarem o custo. Divergência entre
+ termo e nota trava o registro contábil.
+
+6.3 Colunas da planilha de relação de bens
+ Coluna Exemplo ilustrativo
+
+ Item 01
+
+ Descrição Espectrofotômetro UV-VIS de duplo feixe
+
+ Marca e modelo Marca X, modelo Y-2000
+
+ Número de série SN 4582-AB-2026
+
+ Quantidade 1
+
+ Valor unitário (R$) 68.450,00
+
+ Valor total (R$) 68.450,00
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 15
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ Coluna Exemplo ilustrativo
+
+ Nota fiscal e data NF-e 12.345, de 14/08/2026
+
+ Instrumento Convênio UFPB/PaqTcPB nº ...
+
+ Localização CCEN, Bloco A, 2º pavimento, sala 215
+
+ Responsável e SIAPE Nome do servidor, SIAPE
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 16
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 7
+
+ As três formas de atesto de recebimento
+ 07 A DIPA aceita três formas de comprovar que o bem chegou e confere com a nota. A
+ preferencial é o Termo de Recebimento e Atesto assinado no SIPAC.
+
+ B. Termo de Recebimento e C. Termo de Comodato com
+ Critério A. Atesto na nota fiscal
+ Atesto ★ PREFERENCIAL declaração
+
+ Como se faz Declaração no verso do Documento autônomo assinado Cláusula do comodato em
+ DANFE ou assinatura no SIPAC, com tabela dos bens que a UFPB declara ter
+ eletrônica sobre o PDF, com recebidos e notas recebido os bens descritos,
+ data, nome, SIAPE e local correspondentes em perfeito estado
+
+ Quando usar Entrega única, poucos itens, Entregas parciais, vários itens Bem que fica na UFPB antes
+ uma nota ou notas, equipamentos com da doação, durante a
+ instalação execução do projeto
+
+ Vantagem Rapidez Rastreabilidade, assinatura Regulariza a posse e define o
+ digital, separa recebimento responsável desde o
+ provisório e definitivo primeiro dia
+
+ Cuidado Atesto físico precisa ser Exige preencher todos os Não transfere a propriedade;
+ digitalizado em boa campos da tabela tombamento depende de
+ resolução; fácil de perder doação posterior
+
+ Efeito Habilita o tombamento com Habilita o tombamento com o Registro como bem de
+ patrimonial o Termo de Doação Termo de Doação terceiro até a doação
+
+7.1 Elementos obrigatórios de qualquer atesto
+ 1. Declaração expressa de recebimento e de conformidade com a nota fiscal e com a
+ especificação do termo de referência
+ 2. Identificação da nota fiscal (número, série e data) e do instrumento celebrado com a
+ PaqTcPB
+ 3. Data efetiva do recebimento, que não pode ser anterior à emissão da nota
+ 4. Local de entrega dentro da UFPB
+ 5. Nome, cargo, SIAPE e assinatura de quem recebe
+ 6. Ressalvas, se houver: item faltante, avaria, divergência de modelo ou de número de série
+
+7.2 Recebimento em duas etapas
+Equipamentos que exigem instalação, calibração ou testes seguem a lógica do art. 140 da Lei nº
+14.133/2021, aplicada aqui como boa prática.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 17
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ 1 RECEBIMENTO PROVISÓRIO 2 RECEBIMENTO DEFINITIVO
+ Na entrega, confere-se volume, integridade da Após instalação e testes, o coordenador ou a
+ embalagem e quantidade. Registram-se a data e → comissão técnica atesta que o bem atende à
+ eventuais avarias aparentes no canhoto ou no especificação. É este atesto que segue para a
+ documento de transporte. DIPA.
+
+ IMPORTANTE · Quem pode atestar
+ O coordenador do projeto ou servidor da UFPB por ele designado, ocupante de cargo efetivo.
+ Bolsista, estagiário ou colaborador externo pode acompanhar a entrega, mas não assina o atesto.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 18
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 8
+
+ Procedimento passo a passo
+ 08 Dezoito passos em seis fases. As fases 1 e 2 ocorrem a cada compra, durante a vigência do
+ convênio; as fases 3 a 6, no seu término.
+
+ FASE 1 Planejamento, antes da compra
+ Nº Ação Responsável Resultado
+
+ Verificar a cláusula de bens do instrumento e Coordenador Destinação à UFPB
+ 1 do plano de trabalho: titular, momento da confirmada
+ doação, reserva do financiador
+
+ Definir o local de instalação e checar Coordenador e Local apto a receber o bem
+ 2 infraestrutura (energia, rede, climatização, gás, unidade
+ bancada)
+
+ Pedir à PaqTcPB que a nota fiscal traga o Coordenador Nota identificável desde a
+ 3 número do instrumento e o endereço de origem
+ entrega na UFPB
+
+ FASE 2 Recebimento e atesto
+ Nº Ação Responsável Resultado
+
+ Receber a entrega, conferir volumes e Coordenador ou Recebimento provisório
+ 4 embalagem, registrar avarias no documento de servidor designado
+ transporte
+
+ Conferir item a item com a nota fiscal: Coordenador Divergências identificadas
+ 5 descrição, marca, modelo, quantidade, número
+ de série
+
+ Instalar e testar, quando aplicável Fornecedor e Bem em funcionamento
+ 6 coordenador
+
+ Emitir o atesto em uma das três formas da Coordenador Recebimento definitivo;
+ 7 seção 7 e enviar cópia à PaqTcPB libera o pagamento na
+ fundação
+
+ Fotografar o bem e incluí-lo no Termo de Coordenador e Posse regularizada até o
+ 8 Comodato com a PaqTcPB, para controle como PaqTcPB término
+ bem de terceiro durante a vigência
+
+ FASE 3 Formalização da transferência, no término do convênio
+ Nº Ação Responsável Resultado
+
+ Encerrado o convênio, solicitar à PaqTcPB o Coordenador Pedido formal à fundação
+ 9 Termo de Doação, enviando a planilha de bens
+ (D6)
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 19
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ Emitir o Termo de Doação com relação de bens, PaqTcPB D4 assinado
+ 10 valores e notas, o que extingue o comodato
+
+ FASE 4 Processo eletrônico na UFPB
+ Nº Ação Responsável Resultado
+
+ Obter o aceite da direção da unidade para a Coordenador e Unidade de destino definida
+ 11 carga patrimonial e a localização (D7) direção
+
+ Abrir processo eletrônico no SIPAC, anexar D1 Coordenador Processo autuado
+ 12 a D12 conforme o caso e encaminhar à Divisão
+ de Patrimônio (DIPA/PRA)
+
+ FASE 5 Análise, tombamento e carga
+ Nº Ação Responsável Resultado
+
+ Analisar a documentação e classificar cada item DIPA Parecer de admissibilidade
+ 13 como permanente ou consumo; devolver com
+ pendências, se houver
+
+ Registrar a incorporação por doação no SIPAC DIPA Bens tombados
+ 14 e gerar os números de tombamento
+
+ Afixar plaquetas ou etiquetas no local, DIPA e agente Bens identificados
+ 15 conferindo número de série e localização patrimonial fisicamente
+
+ Gerar o Termo de Responsabilidade e colher a DIPA e responsável Carga patrimonial
+ 16 assinatura do responsável formalizada
+
+ FASE 6 Registro contábil e encerramento
+ Nº Ação Responsável Resultado
+
+ Encaminhar o processo para registro da DIPA e CCF Ativo reconhecido no
+ 17 incorporação no SIAFI balanço
+
+ Comunicar à PaqTcPB e ao coordenador os DIPA Ciclo encerrado
+ 18 números de tombamento, para a prestação de
+ contas do projeto
+
+ REGRA DE OURO · Um processo por instrumento
+ Mantenha um único processo para cada instrumento, com quantos lotes forem necessários. Novas
+ aquisições do mesmo projeto entram no mesmo processo, o que facilita a conferência na prestação de
+ contas e no inventário.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 20
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 9
+
+ Situações especiais
+ 09 Doze situações fogem do fluxo padrão e concentram a maior parte das devoluções de
+ processo. Cada uma tem tratamento próprio.
+
+ Bem em uso durante a vigência do convênio
+ E1 Situação regular. O bem é da PaqTcPB e fica na UFPB por Termo de Comodato, registrado pela
+ DIPA como bem de terceiro. O tombamento ocorre só no término, com o Termo de Doação.
+
+ Projeto encerrado sem doação dos bens
+ E2 Coordenador ou unidade levanta os bens, localiza as notas e solicita Termo de Doação
+ retroativo à PaqTcPB. O Inventário Patrimonial 2026 é a oportunidade de mapear esse passivo.
+
+ Financiador com reserva de propriedade
+ E3 Comum em contratos de P&D com empresas. O bem não é tombado enquanto durar a reserva;
+ fica como bem de terceiro e é incorporado só após cessão ou doação prevista no contrato.
+
+ Bem importado
+ Anexar invoice, DI ou DUIMP, conhecimento de transporte e comprovantes de câmbio e
+ E4 tributos. O valor em reais inclui custos de nacionalização. Benefícios fiscais de importação para
+ pesquisa vinculam o bem à finalidade declarada.
+
+ Software e licenças
+ E5 Licença perpétua com valor identificável pode ser registrada como ativo intangível, após
+ consulta à DIPA e à CCF. Assinatura por prazo determinado é despesa e não é tombada.
+
+ Protótipo ou equipamento montado no projeto
+ E6 Relatório descritivo assinado pelo coordenador, com as notas dos componentes. Valor de
+ registro igual à soma dos componentes permanentes.
+
+ Componente incorporado a bem já tombado
+ E7 Placa, módulo ou upgrade não gera novo tombamento. A DIPA agrega o valor ao bem
+ existente quando aumentar sua vida útil ou capacidade.
+
+ Divergência entre nota fiscal e bem entregue
+ E8 Ressalva no atesto; carta de correção eletrônica ou declaração do fornecedor. O processo só
+ segue com a divergência sanada.
+
+ Extravio, furto ou dano antes do tombamento
+ E9 Boletim de ocorrência e comunicação imediata à PaqTcPB e à DIPA. A apuração segue as regras
+ do proprietário na data do fato.
+
+ Bens destinados ao HULW
+ E10 Conferir no instrumento se o destinatário é a UFPB ou a filial Ebserh, que mantém controle
+ patrimonial próprio.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 21
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ Veículos
+ E11 Além do Termo de Doação, transferência do registro no DETRAN para o CNPJ da UFPB, com
+ envolvimento do setor de transportes.
+
+ Coordenador desligado, aposentado ou afastado
+ E12 Os bens permanecem na UFPB. A direção da unidade indica novo responsável e a DIPA
+ transfere a carga no SIPAC.
+
+ SAIBA MAIS · Material de consumo
+ Reagentes, vidrarias, peças de reposição e bens que não atendem aos critérios da Portaria STN nº
+ 448/2002 não são tombados. Permanecem na prestação de contas do projeto e não entram no Termo
+ de Doação.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 22
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 10
+
+ Prazos e indicadores
+ 10 Atesto em até 5 dias úteis a cada entrega, durante a vigência. Do término do convênio ao
+ tombamento, ciclo proposto de até 55 dias úteis.
+
+ Figura 3. Linha do tempo de referência, contada a partir do término do convênio
+
+10.1 Prazos de referência
+ Prazo (dias
+ Etapa Marco inicial Responsável
+ úteis)
+
+ Atesto de recebimento Entrega ou conclusão da 5 Coordenador
+ instalação
+
+ Pedido do Termo de Doação Término do convênio 10 Coordenador
+
+ Emissão do Termo de Doação ou Pedido do coordenador 15 PaqTcPB
+ Comodato
+
+ Abertura do processo no SIPAC Recebimento do termo 5 Coordenador
+ assinado
+
+ Análise documental Chegada do processo à DIPA 10 DIPA
+
+ Tombamento, emplaquetamento e Parecer favorável 15 DIPA
+ Termo de Responsabilidade
+
+ Do término ao tombamento Término do convênio até 55 Todos
+
+Pendências devolvidas ao coordenador suspendem a contagem até o reenvio. Os prazos não substituem os fixados em
+norma ou no próprio instrumento.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 23
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+10.2 Indicadores de acompanhamento
+ Indicador Fórmula Meta sugerida Fonte
+
+ Tempo médio de Soma dos dias entre o término do convênio e o até 55 dias úteis SIPAC
+ incorporação tombamento ÷ bens tombados
+
+ Taxa de devolução de Processos devolvidos por pendência ÷ abaixo de 15% SIPAC
+ processos processos recebidos × 100
+
+ Passivo em comodato Bens de terceiros oriundos da PaqTcPB com zero Controle de
+ projeto encerrado bens de
+ terceiros
+
+ Cobertura do inventário Bens de projetos localizados ÷ bens de projetos 100% Inventário
+ tombados × 100 anual
+
+ Conformidade documental Processos com D1 a D8 completos no primeiro acima de 85% SIPAC
+ envio ÷ processos recebidos × 100
+
+A DIPA pode consolidar esses indicadores no relatório anual de gestão patrimonial e no
+acompanhamento do Plano de Gestão Setorial da PRA.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 24
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 11
+
+ Checklist de conformidade
+ 11 Use estas listas antes de enviar o processo e durante a análise. Cada item desmarcado é
+ uma devolução provável.
+
+ PARA O COORDENADOR, ANTES DE ABRIR O PROCESSO
+
+ ☐ Li a cláusula de bens do instrumento e confirmei que a destinação é a UFPB
+ ☐ O convênio está encerrado e tenho o documento que comprova o término
+ ☐ Tenho todas as notas fiscais em PDF legível e, se possível, em XML
+ ☐ Cada nota traz descrição, marca, modelo, quantidade e valor por item
+ ☐ Os números de série conferem com os bens físicos
+ ☐ O atesto está assinado por servidor efetivo, com data e SIAPE
+ ☐ O Termo de Doação está assinado pelo representante legal da PaqTcPB
+ ☐ Os valores do Termo de Doação coincidem com as notas fiscais
+ ☐ A planilha de bens está completa, com localização e responsável por item
+ ☐ A direção da unidade aceitou a carga patrimonial
+ ☐ Fotografei os bens e as etiquetas do fabricante
+ ☐ Para bens importados, anexei invoice, DI ou DUIMP e conhecimento de transporte
+
+ PARA A DIPA, NA ANÁLISE
+
+ ☐ Processo instruído com D1 a D8
+ ☐ Término do convênio comprovado nos autos
+ ☐ Notas fiscais válidas na consulta da SEFAZ
+ ☐ Itens classificados como permanente ou consumo
+ ☐ Valor de registro definido e compatível com nota e termo
+ ☐ Unidade e localização existentes no cadastro do SIPAC
+ ☐ Tombamentos gerados e vinculados ao processo
+ ☐ Plaquetas afixadas e conferidas em campo
+ ☐ Termo de Responsabilidade assinado
+ ☐ Processo encaminhado à CCF para registro contábil
+ ☐ Números de tombamento comunicados à PaqTcPB e ao coordenador
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 25
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 12
+
+ Modelos de documentos
+ 12 Cinco modelos cobrem todo o dossiê. Os campos entre colchetes são preenchidos em cada
+ caso e podem ser ajustados ao padrão de redação oficial.
+
+ MODELO 1
+ Ofício de solicitação de incorporação (D1)
+ OFÍCIO Nº [número]/[ano] - [sigla da unidade]
+ João Pessoa, [data].
+ À Divisão de Patrimônio (DIPA/PRA/UFPB)
+ Assunto: Incorporação de bens permanentes oriundos do [tipo e número do instrumento]
+ celebrado com a Fundação PaqTcPB
+ Solicito a incorporação ao patrimônio da UFPB dos bens relacionados na planilha anexa,
+ adquiridos pela Fundação Parque Tecnológico da Paraíba (CNPJ 09.261.843/0001-16) no
+ âmbito do projeto "[título do projeto]", sob minha coordenação.
+ Os bens foram recebidos e atestados em [data], encontram-se em funcionamento e serão
+ alocados em [unidade, prédio, bloco, sala], sob responsabilidade de [nome, SIAPE].
+ Seguem anexos: notas fiscais, atesto de recebimento, Termo de Doação, planilha de bens,
+ aceite da unidade, extrato do instrumento e registro fotográfico.
+ Atenciosamente,
+
+ [Nome do coordenador]
+ [Cargo] · SIAPE [número]
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 26
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ MODELO 2
+ Termo de Recebimento e Atesto de Bens (D3, forma B)
+ Instrumento: [tipo e número], UFPB e Fundação PaqTcPB
+ Projeto: [título]
+ Coordenador: [nome] · SIAPE [número]
+ Atesto, para os devidos fins, que recebi em [data], no endereço [unidade, prédio, sala], os
+ bens abaixo, adquiridos pela Fundação PaqTcPB, e que eles conferem com as notas fiscais e
+ com as especificações do termo de referência, encontrando-se em perfeitas condições de uso.
+ Item Descrição Marca/Modelo Nº de série Qtd. NF e data Valor (R$)
+ 01
+
+ 02
+
+ Recebimento provisório em: [data] Recebimento definitivo, após instalação e testes, em:
+ [data]
+ Ressalvas: [não há / descrever]
+ [Local e data]
+
+ [Nome] · [Cargo] · SIAPE [número]
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 27
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ MODELO 3
+ Termo de Doação (D4)
+ TERMO DE DOAÇÃO Nº [número]/[ano]
+ DOADORA: Fundação Parque Tecnológico da Paraíba (PaqTcPB), CNPJ 09.261.843/0001-
+ 16, com sede na Rua Emiliano Rosendo da Silva, 115, Bodocongó, Campina Grande/PB, neste
+ ato representada por [nome e cargo do representante legal].
+ DONATÁRIA: Universidade Federal da Paraíba (UFPB), CNPJ [número], Cidade
+ Universitária, João Pessoa/PB.
+ CLÁUSULA PRIMEIRA, DO OBJETO. A DOADORA transfere à DONATÁRIA, em caráter
+ definitivo e gratuito, sem ônus ou encargos, a propriedade dos bens relacionados no Anexo
+ Único, adquiridos no âmbito do [tipo e número do instrumento], projeto "[título]", cuja
+ vigência se encerrou em [data].
+ CLÁUSULA SEGUNDA, DO VALOR. O valor total dos bens doados é de R$ [valor],
+ conforme notas fiscais relacionadas no Anexo Único.
+ CLÁUSULA TERCEIRA, DA POSSE. Os bens encontram-se na posse da DONATÁRIA
+ desde [data do atesto], no local indicado no Anexo Único.
+ CLÁUSULA QUARTA, DO FUNDAMENTO. A presente doação observa o art. 13, § 2º, da
+ Lei nº 13.243/2016, a Lei nº 8.958/1994 e as cláusulas do instrumento referido.
+ [Local e data]
+
+ [Representante legal da PaqTcPB] [Autoridade competente da UFPB]
+ Doadora Donatária, aceite
+
+ Anexo Único: Item | Descrição | Marca/Modelo | Nº de série | Qtd. | NF e data | Valor unitário |
+ Valor total | Localização
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 28
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ MODELO 4
+ Termo de Comodato (D5), cláusulas essenciais
+ COMODANTE: Fundação PaqTcPB. COMODATÁRIA: UFPB.
+ 1. Objeto. Cessão gratuita de uso dos bens do Anexo Único, para execução do projeto
+ "[título]".
+ 2. Recebimento. A COMODATÁRIA declara ter recebido os bens em [data], em perfeito
+ estado, no local [unidade, sala].
+ 3. Responsável pela guarda. [nome, SIAPE].
+ 4. Vigência. Até o término do convênio [número], previsto para [data].
+ 5. Compromisso. Encerrado o convênio, a COMODANTE doará os bens à COMODATÁRIA,
+ que procederá ao tombamento.
+ 6. Obrigações da COMODATÁRIA. Zelar pelos bens, usá-los apenas na finalidade do
+ projeto e comunicar qualquer dano ou extravio.
+
+ MODELO 5
+ Declaração de localização e aceite de carga (D7)
+ Declaro que a [unidade] autoriza a alocação física dos bens relacionados no processo
+ [número SIPAC], oriundos do [instrumento] com a Fundação PaqTcPB, e aceita a respectiva
+ carga patrimonial.
+ Campus Centro/Órgão Prédio/Bloco Pavimento Sala
+
+ Unidade SIPAC: [código e nome]
+ Responsável pela guarda: [nome] · SIAPE [número]
+ [Local e data]
+
+ [Diretor(a) ou chefe da unidade] · SIAPE [número]
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 29
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 13
+
+ 13 Perguntas frequentes
+ Doze dúvidas recorrentes de coordenadores, unidades e equipe da fundação.
+
+ 01 Por que o bem do CNPq é tombado logo e o da PaqTcPB só no fim do convênio?
+ Porque a Lei nº 13.243/2016 determina que bens de fomento concedido ao pesquisador ou à
+ instituição sejam incorporados desde a aquisição (art. 13, caput e § 1º). Quando há fundação
+ de apoio, a titularidade segue o instrumento (§ 2º): a nota fiscal sai em nome da PaqTcPB, que
+ só transfere os bens à UFPB no término do convênio.
+
+ 02 A nota fiscal está em nome da PaqTcPB. Ainda assim o bem pode ser tombado pela
+ UFPB?
+ Sim, desde que acompanhado do Termo de Doação. A nota prova a aquisição e o valor; o
+ termo transfere a propriedade.
+
+ 03 Posso usar o equipamento antes do tombamento?
+ Pode. Durante a vigência do convênio o bem pertence à PaqTcPB e fica na UFPB por Termo de
+ Comodato, registrado como bem de terceiro. Bem em uso sem atesto e sem comodato não tem
+ responsável definido.
+
+ 04 O atesto na própria nota fiscal basta?
+ Basta como comprovação de recebimento em entregas simples. Para várias notas, entregas
+ parciais ou equipamentos com instalação, o Termo de Recebimento e Atesto é mais seguro.
+
+ 05 O Termo de Comodato substitui o Termo de Doação?
+ Não. O comodato apenas autoriza o uso durante a vigência; o bem continua sendo da
+ fundação até a doação, no término do convênio.
+
+ 06 Preciso abrir um processo para cada nota fiscal?
+ Não. A recomendação é um processo por instrumento, com novos lotes anexados à medida
+ que as compras ocorrem.
+
+ 07 Quem assina o Termo de Doação pela UFPB?
+ A autoridade competente para aceitar doações, conforme delegação vigente na UFPB. A DIPA
+ orienta sobre o signatário no momento da análise.
+
+ 08 O projeto acabou há anos e os bens nunca foram doados. O que fazer?
+ Levante os bens e as notas, solicite à PaqTcPB o Termo de Doação retroativo e abra o processo
+ normalmente. Sem as notas, a DIPA avalia a incorporação com base em documento da
+ fundação e laudo de avaliação.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 30
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ 09 O bem pode ir para outro laboratório depois de tombado?
+ Pode, mediante movimentação registrada no SIPAC e novo Termo de Responsabilidade,
+ quando mudar o responsável.
+
+ 10 E se o bem quebrar ou for furtado?
+ Antes do tombamento, comunique a PaqTcPB e a DIPA e registre boletim de ocorrência.
+ Depois do tombamento, siga o rito da UFPB para apuração de responsabilidade e eventual
+ baixa.
+
+ 11 Bens comprados pela PaqTcPB para o HULW seguem este guia?
+ Depende do instrumento. Se o destinatário for a filial Ebserh, o registro segue o controle
+ patrimonial próprio da Ebserh.
+
+ 12 O que acontece se a DIPA devolver o processo?
+ A contagem do prazo fica suspensa até o reenvio. O despacho de devolução indica exatamente
+ o que falta.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 31
+UFPB · PRA · DIPA Guia de Incorporação Patrimonial · Bens PaqTcPB
+
+ SEÇÃO 14
+
+ 14 Referências
+ Legislação, normas internas e fontes consultadas para a elaboração deste guia.
+
+LEGISLAÇÃO FEDERAL
+ ▪ BRASIL. Lei nº 13.243, de 11 de janeiro de 2016. Estímulos ao desenvolvimento científico, tecnológico e à
+ inovação.
+ ▪ BRASIL. Lei nº 8.958, de 20 de dezembro de 1994. Relações entre IFES e fundações de apoio.
+ ▪ BRASIL. Lei nº 10.973, de 2 de dezembro de 2004. Lei de Inovação.
+ ▪ BRASIL. Lei nº 4.320, de 17 de março de 1964. Normas gerais de direito financeiro.
+ ▪ BRASIL. Lei nº 14.133, de 1º de abril de 2021. Licitações e contratos administrativos.
+ ▪ BRASIL. Decreto nº 7.423, de 31 de dezembro de 2010. Regulamenta a Lei nº 8.958/1994.
+ ▪ BRASIL. Decreto nº 8.241, de 21 de maio de 2014. Compras das fundações de apoio.
+ ▪ BRASIL. Decreto nº 9.283, de 7 de fevereiro de 2018. Regulamenta o marco legal da inovação.
+ ▪ BRASIL. Decreto nº 9.373, de 11 de maio de 2018. Desfazimento de bens móveis.
+ ▪ BRASIL. Instrução Normativa SEDAP nº 205, de 8 de abril de 1988. Gestão de material.
+ ▪ BRASIL. Secretaria do Tesouro Nacional. Portaria nº 448, de 13 de setembro de 2002.
+ ▪ CONSELHO FEDERAL DE CONTABILIDADE. NBC TSP 07, Ativo Imobilizado; STN, Manual de
+ Contabilidade Aplicada ao Setor Público.
+
+NORMAS E DOCUMENTOS DA UFPB
+ ▪ UFPB. Resolução CONSUNI nº 35/2013.
+ ▪ UFPB. Pró-Reitoria de Administração. Portaria nº 68/2023/G/PRA.
+ ▪ UFPB. PRA/CA/DIPA. Manual de procedimentos 13: incorporação de bens de projetos.
+ ▪ UFPB. ASEAMF. Fundações autorizadas e legislação. Disponível em: ufpb.br/aseamf.
+ ▪ UFPB. PROPLAN/CODECON. Instrumentos celebrados com a PaqTcPB até 2021.
+
+SOBRE A FUNDAÇÃO PAQTCPB
+ ▪ FUNDAÇÃO PAQTCPB; INPI. Plano de Trabalho: fomento à geração, à proteção e à comercialização da
+ propriedade industrial. 2025.
+ ▪ BRASIL, C. F. S.; DANTAS, A. C. A. O. Licitações e contratos nas fundações de apoio: uma análise dos
+ processos de compras da Fundação Parque Tecnológico da Paraíba. Revista Gestão e Organizações, v. 9, n. 4,
+ 2024.
+ ▪ MEC/MCTI. Grupo de Apoio Técnico. Ata de reunião de junho de 2025 (processo 23000.019162/2025-83).
+
+BOAS PRÁTICAS EM OUTRAS IFES
+ ▪ UFSJ. Manual de procedimentos para registro e incorporação de bens de projetos.
+ ▪ UFABC. Doações e bens de terceiros: orientações da Divisão de Patrimônio.
+ ▪ UFGD. Tombamento de bens de projetos.
+
+Divisão de Patrimônio · Pró-Reitoria de Administração · UFPB 32

@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – no ar: registro, documentos da IA e análise semanal
+- Registro das perguntas ligado à planilha "AGP – Registro de atendimentos" (Apps Script implantado).
+- 21 normativos e guias públicos da DIPA/PRA (POPs, INs, portarias, manuais, FAQ) em `docs-ia/`, para a IA citar a fonte.
+- A IA passa a ler PDF e Word direto da pasta do Drive (serviço Drive API) e a análise semanal não roda sem chave.
+
 ## dezembro/2026 – funcionamento da DIPA e opções mais seguras
 - Respostas sobre o funcionamento em qualquer data ("funciona amanhã?", "abre no dia 24?", "está aberta agora?", "e no Natal?"):
   - calcula o dia da semana e a hora de João Pessoa;

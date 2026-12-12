@@ -1,0 +1,271 @@
+Procedimento Operacional
+ Universidade Federal da Paraíba
+ - PO
+
+ Unidade: Pró-Reitoria de Administração
+ Processo: Procedimentos necessários ao registro dos Imóveis
+ Identificação: PRA/CAD/DIPA/13 Versão: 01 Nº de folhas: 06
+
+ Manual de Procedimentos: Registro de Bem Imóvel
+
+1. Introdução
+
+1.1. Objetivo Geral
+
+Este manual de procedimentos tem como objetivo estabelecer um guia completo e
+detalhado para a execução do processo de registro de bens imóveis, desde a fase inicial
+de planejamento e execução da obra até a sua efetiva incorporação ao patrimônio da
+instituição. Visa garantir a uniformidade, transparência e eficiência em todas as etapas do
+processo, assegurando a conformidade com as normas e legislações vigentes.
+
+1.2. Abrangência
+
+Este manual pode ser de observância por todos os setores e unidades organizacionais
+envolvidas no processo de registro de bens imóveis, incluindo, mas não se limitando a:
+
+ • Superintendência de Infraestrutura (SINFRA);
+ • Divisão de Patrimônio;
+ • Demais unidades que façam parte das ações relacionadas a imóveis.
+
+2. Referências Normativas
+
+Este manual foi elaborado em estrita conformidade com as seguintes legislações e
+normas, sem prejuízo de outras que possam ser aplicáveis:
+
+ • Constituição da República Federativa do Brasil de 1988: Fundamento maior do
+ ordenamento jurídico brasileiro.
+ • Lei nº 6.015, de 31 de dezembro de 1973 (Lei de Registros Públicos): Dispõe
+ sobre os registros públicos, estabelecendo normas relativas ao registro de imóveis.
+ • Lei nº 14.133, de 1º de abril de 2021: Regula o processo de licitação e contratação
+ administrativa de obras e serviços.
+ • Regulamentos, portarias e outros atos normativos internos que disciplinam a
+ gestão patrimonial e os procedimentos administrativos.
+ • Instruções Normativas da Secretaria de Coordenação e Governança do Patrimônio
+ da União (SPU): Orientações específicas para o registro e gestão de imóveis da
+ União, quando aplicável.
+ • Normas da Associação Brasileira de Normas Técnicas (ABNT): Especificamente
+ aquelas relacionadas à documentação técnica de obras (projetos, memoriais, etc.).
+
+3. Glossário de Termos e Siglas
+
+Para assegurar a clareza e a uniformidade na interpretação deste manual, definem-se os
+seguintes termos e siglas:
+
+ • SINFRA: Setor de Infraestrutura, unidade organizacional responsável pelo
+ planejamento, gestão e execução de obras e serviços de engenharia.
+ • Divisão de Patrimônio: Unidade organizacional responsável pela gestão
+ patrimonial da instituição, incluindo o registro, controle, inventário e avaliação de
+ bens móveis e imóveis.
+ • SIAFI: Sistema Integrado de Administração Financeira do Governo Federal,
+ sistema informatizado utilizado para a gestão financeira, contábil e patrimonial no
+ âmbito federal.
+ • SPIUNET: Sistema de Gerenciamento dos Imóveis de Uso Especial da União,
+ sistema informatizado de controle e registro dos imóveis de propriedade da União
+ ou sob sua gestão.
+ • RIP- Registro Imobiliário Patrimonial. É um número gerado no sistema SPIUnet
+ após a realização do cadastro no imóvel (SPIUNET, 2017).
+ • Ordem de Serviço (OS): Documento administrativo que formaliza a autorização
+ para o início da execução de uma obra ou serviço, detalhando o objeto, o prazo, o
+ local e os responsáveis.
+ • Nota de Empenho (NE): Documento contábil que formaliza a reserva de recursos
+ financeiros para a realização de uma despesa específica, como a execução de uma
+ obra.
+ • Termos Aditivos: Instrumentos jurídicos que formalizam alterações em cláusulas
+ previamente estabelecidas em um contrato original, como prazos, valores ou
+ escopo da obra.
+ • Termo de Recebimento Definitivo da Obra (TRDO): Documento formal que
+ atesta a conclusão da obra em conformidade com o projeto e o contrato, sendo
+ aceita pela instituição após a inspeção final.
+ • Rubrica Contábil: Código utilizado no Plano de Contas Aplicado ao Setor Público
+ (PCASP) e no SIAFI para classificar as despesas e receitas, permitindo o controle
+ e a análise financeira.
+ • Projeto Executivo: Conjunto de documentos técnicos detalhados (plantas, cortes,
+ elevações, memoriais descritivos, especificações técnicas, planilhas de
+ orçamento) que orientam a execução da obra.
+ • Projeto "As Built": Representação gráfica e documental da obra concluída,
+ refletindo todas as modificações e alterações realizadas durante a sua execução.
+ • Licenças e Alvarás: Atos administrativos emitidos por órgãos competentes
+ (municipais, estaduais ou federais) que autorizam a execução da obra, em
+ conformidade com a legislação urbanística e ambiental.
+4. Descrição Detalhada dos Procedimentos
+
+4.1. Etapa 1: Abertura do Processo de Inicialização de Obras (SINFRA)
+
+4.1.1. Planejamento da Obra
+
+A SINFRA, em observância às diretrizes institucionais e à legislação pertinente
+(especialmente a Lei de Licitações e Contratos Administrativos), realiza o planejamento
+detalhado da obra. Esta fase compreende a definição precisa do escopo do projeto, o
+estabelecimento de um cronograma físico-financeiro realista, a elaboração do orçamento
+detalhado e a definição das especificações técnicas dos materiais e serviços a serem
+utilizados. A elaboração de um projeto executivo completo, em conformidade com as
+normas da ABNT e as exigências legais, é um requisito fundamental, incluindo plantas,
+cortes, elevações, memoriais descritivos, especificações técnicas e planilhas de
+orçamento.
+
+4.1.2. Documentação Necessária
+
+A SINFRA é responsável por reunir, organizar e manter atualizada a seguinte
+documentação, em conformidade com a legislação e normas internas:
+
+ • Ordem de Serviço (OS): Documento formal que autoriza o início da obra,
+ devidamente numerado e datado, contendo informações detalhadas como o local
+ da intervenção, o escopo dos serviços, a identificação do responsável pela
+ execução (fiscal da obra), o prazo para conclusão e as condições gerais para a
+ execução.
+ • Nota de Empenho (NE): Documento emitido pelo setor financeiro, com base na
+ dotação orçamentária aprovada, que formaliza a reserva do valor necessário para
+ a execução da obra, indicando a rubrica contábil correspondente.
+ • Contrato: Instrumento jurídico formalizado entre a UFPB e a empresa executora
+ da obra, precedido do devido processo licitatório (quando aplicável), detalhando
+ as obrigações de ambas as partes, o objeto da contratação, os prazos de execução
+ e vigência, o valor contratual, as condições de pagamento, as sanções por
+ descumprimento e as demais cláusulas contratuais em consonância com a
+ legislação vigente.
+ • Termos Aditivos: Caso ocorram alterações no projeto original ou nas condições
+ contratuais, os termos aditivos devem ser elaborados, devidamente justificados e
+ aprovados pelas instâncias competentes, para formalizar essas modificações, com
+ a anuência das partes envolvidas e em observância à legislação de licitações e
+ contratos.
+ • Licenças e Alvarás: A SINFRA deve diligenciar a obtenção de todas as licenças
+ e alvarás necessários para a legal execução da obra, emitidos pelos órgãos
+ competentes nas esferas municipal, estadual e federal (ex: licença ambiental,
+ alvará de construção, licença sanitária, etc.), mantendo cópias autenticadas no
+ processo.
+ • Projeto Executivo Aprovado: Cópia do projeto executivo final, devidamente
+ aprovado pelas instâncias competentes da instituição e pelos órgãos externos,
+ quando necessário.
+ • Estudo de Viabilidade Técnica e Econômica (EVTE): Quando aplicável e exigido
+ pela legislação ou normas internas, o EVTE deve integrar a documentação inicial.
+4.1.3. Abertura do Processo
+
+O processo de inicialização da obra é formalmente aberto, com a criação de um número
+de protocolo em sistema informatizado (SIPAC). Toda a documentação deve ser anexada
+ao processo, de forma organizada e identificada.
+
+4.2. Etapa 2: Execução e Acompanhamento da Obra (SINFRA)
+
+4.2.1. Gestão da Obra
+
+A SINFRA é responsável pela gestão e fiscalização da obra, garantindo que seja
+executada conforme o projeto, dentro do prazo e do orçamento previstos.
+
+4.2.2. Registro das Ocorrências
+
+Todas as ocorrências relevantes durante a execução da obra devem ser registradas em
+diário de obra ou documento equivalente, incluindo datas, atividades realizadas,
+problemas encontrados, soluções adotadas e alterações no projeto.
+
+4.2.3. Medições e Pagamentos
+
+A SINFRA realiza as medições dos serviços executados, com base nas quais são
+efetuados os pagamentos à empresa executora, de acordo com o contrato. Os pagamentos
+devem ser devidamente documentados e registrados no sistema financeiro.
+
+4.3. Etapa 3: Conclusão e Recebimento da Obra (SINFRA)
+
+4.3.1. Inspeção Final
+
+Ao final da obra, a SINFRA realiza uma inspeção final detalhada, verificando se tudo foi
+executado conforme o projeto e se não há pendências ou vícios.
+
+4.3.2. Termo de Recebimento Definitivo da Obra (TRDO)
+
+Se a inspeção for satisfatória, é elaborado o Termo de Recebimento Definitivo da Obra
+(TRDO), que atesta a conclusão e o recebimento da obra pela Universidade Federal da
+Paraíba. O TRDO deve ser assinado pelos responsáveis da SINFRA e da empresa
+executora.
+
+4.3.3. Organização da Documentação Final
+
+A SINFRA organiza toda a documentação da obra, incluindo o projeto "as built" (que
+reflete as alterações realizadas durante a execução), manuais de operação e manutenção,
+e garantias dos equipamentos e sistemas instalados.
+
+4.4. Etapa 4: Envio do Processo à Divisão de Patrimônio (SINFRA)
+
+4.4.1. Preparação do Processo
+A SINFRA prepara o processo completo da obra, incluindo toda a documentação desde a
+inicialização até o recebimento definitivo. É importante garantir que o processo esteja
+completo, organizado e devidamente identificado, para facilitar a análise e o registro pela
+Divisão de Patrimônio.
+
+4.4.2. Encaminhamento Formal
+
+O processo é encaminhado formalmente à Divisão de Patrimônio, por meio de processo
+via sistema informatizado (SIPAC) que especifica o conteúdo do processo e o motivo do
+encaminhamento.
+
+4.5. Etapa 5: Registro do Imóvel (Divisão de Patrimônio)
+
+4.5.1. Análise da Documentação
+
+A Divisão de Patrimônio recebe o processo e analisa toda a documentação, verificando
+se está completa e se atende aos requisitos para o registro do imóvel. Caso haja alguma
+pendência ou dúvida, a Divisão de Patrimônio solicita esclarecimentos ou
+complementações à SINFRA.
+
+4.5.2. Baixa no SIAFI
+
+A Divisão de Patrimônio efetua a baixa da Rubrica Contábil “OBRAS EM
+ANDAMENTO” Conta [123210601], transferindo o valor do investimento para a conta
+de “IMÓVEL”. Esse procedimento reflete a incorporação do imóvel ao patrimônio da
+[Nome da Instituição].
+
+4.5.3. Registro no SPIUNET
+
+A Divisão de Patrimônio providencia o registro do imóvel no Sistema de Gerenciamento
+dos Imóveis de Uso Especial da União (SPIUNET), conforme as normas e procedimentos
+estabelecidos por esse sistema. O registro no SPIUNET é fundamental para a
+regularização do imóvel e para garantir a sua gestão adequada.
+
+4.5.4. Arquivo do Processo
+
+Após a conclusão do registro, a Divisão de Patrimônio arquiva o processo completo, em
+local seguro e de fácil acesso, para futuras consultas ou auditorias.
+Referências
+
+ • BRASIL. Constituição da República Federativa do Brasil de 1988. Diário Oficial
+ da União, Brasília, 05 out. 1988.
+ • BRASIL. Lei nº 6.015, de 31 de dezembro de 1973. Dispõe sobre os registros
+ públicos e dá outras providências. Diário Oficial da União, Brasília, 31 dez.
+ 1973.
+ • BRASIL. Lei nº 14.133, de 1º de abril de 2021. Lei de Licitações e Contratos
+ Administrativos. Diário Oficial da União, Brasília, 1º abr. 2021.
+ • INSTRUÇÃO NORMATIVA 01/2014/SPU. Disponível em:
+ &lt;http://www.planejamento.gov.br /instrucoes-normativas-arquivos-pdf/in-01-
+ 2014-avaliacao.pdf>. Acesso em: 19 jul. 2017.
+ • MANUAL DE CONTABILIDADE APLICADO AO SETOR PÚBLICO 7°
+ EDIÇÃO. Disponível em: &lt;http://www.tesouro.fazenda.gov.br/
+ documents/10180/456785/MCASP+7%C2%A
+ A%20edi%C3%A7%C3%A3o+Vers%C3%A3o+Final.pdf/6e874a db-44d7-
+ 490c-8967-b 0acd3923f6d>. Acesso em: 24 abr. 2017.
+ • MANUAL DO SPIUNET. Disponível em: &lt;http://www.planejamento. gov.br/
+ secretarias/upload/Arquivos/spu/sistemas/140910_manu al_do_spiunet.pdf>.
+ Acesso em: 24 abr. 2017.
+ • NORMAS BRASILEIRAS DE CONTABILIDADE APLICADA AO SETOR
+ PÚBLICO. Disponível em: &lt;http://portalcfc.org.br/wordpress/wp-
+ content/uploads/2013/01/Se tor_P%C3 %BAblico.pdf>. Acesso em: 24 abr. 2017.
+ • PORTARIA CONJUNTA SPU/STN 703/2014. Disponível em:
+ &lt;http://www.planejamento.gov.br/assuntos/patrimonio-da-uniao/ programa-
+ de-modernizacao/linha-do-tempo/arquivos-e-publicaco es/portaria-conjunta-spu-
+ stn-703-2014-atualizacao-de-bens-imo veis-da-uniao.pdf>. Acesso em: 24 abr.
+ 2017.
+MINISTÉRIO DA EDUCAÇÃO
+UNIVERSIDADE FEDERAL DA PARAÍBA FOLHA DE ASSINATURAS
+SISTEMA INTEGRADO DE PATRIMÔNIO, ADMINISTRAÇÃO E CONTRATOS
+
+ Emitido em 14/05/2025
+
+ MANUAL Nº 01/2025 - PRA - DP (11.01.08.02.07)
+ (Nº do Documento: 1)
+
+ (Nº do Protocolo: NÃO PROTOCOLADO)
+
+ (Assinado digitalmente em 14/05/2025 18:50 )
+ DENNIS THADEU FREITAS
+ DIRETOR(A)
+ 2353370
+
+Para verificar a autenticidade deste documento entre em https://sipac.ufpb.br/documentos/ informando seu número: 1,
+ ano: 2025, documento (espécie): MANUAL, data de emissão: 14/05/2025 e o código de verificação: b3e69f94b2

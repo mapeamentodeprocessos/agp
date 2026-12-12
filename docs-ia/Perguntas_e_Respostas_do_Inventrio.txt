@@ -1,0 +1,430 @@
+U N I V E R S I D A D E F E D E R A L D A P A R A Í B A
+
+ PERGUNTAS
+ & RESPOSTAS
+ I N V E N TÁ R I O PAT R I M O N I A L
+
+ GUIA DE DÚVIDAS FREQUENTES
+
+D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+4 2 P E R G U N TA S E S S E N C I A I S · E D I Ç Ã O E S P E C I A L · 1 ª E D I Ç Ã O — 2 0 2 6
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ Ficha Técnica
+ Elaboração, autoria e orientação
+
+O R I E N TA Ç Ã O D E A Ç Ã O F O R M AT I VA
+
+Dennis Thadeu Freitas
+
+AUTORIA DE CONTEÚDO TÉCNICO
+
+Dennis Thadeu Freitas
+Paulo Anacletino Pereira Scarano
+Clóvis Sérgio Correia Lima Jr
+
+ Obra: Perguntas e Respostas — Inventário Patrimonial. Guia de Dúvidas Frequentes.
+
+ Edição: Especial · 1ª Edição — 2026.
+
+ Realização: Divisão de Patrimônio · Pró-Reitoria de Administração · Universidade Federal da Paraíba.
+
+ Base doutrinária: Manual de Inventário Patrimonial da UFPB (Edição Especial).
+
+ Referências normativas: Decreto nº 12.785/2025 · Lei nº 4.320/1964 · Lei nº 8.112/1990 · NBC TSP 03.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 2
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ Como usar este guia
+ Respostas diretas para as dúvidas de quem lida com o patrimônio no
+ dia a dia
+
+Este guia reúne as 42 perguntas mais frequentes sobre o levantamento patrimonial e o inventário
+na Universidade Federal da Paraíba, organizadas por tema. Ele foi pensado para três públicos ao mesmo
+tempo: o agente patrimonial local (APL), que executa o levantamento; a chefia e a comissão
+inventariante, que respondem pela unidade; e o servidor que tem bens sob sua guarda.
+
+As respostas são diretas e fiéis à doutrina do Manual de Inventário Patrimonial (Edição Especial).
+Para o aprofundamento de cada tema — fundamentos normativos, procedimentos detalhados e
+modelos de documentos —, consulte o capítulo correspondente do manual.
+
+ D I C A D E L E I T U R A . Procure primeiro a seção temática que corresponde à sua dúvida no rodapé de
+ cada página. As perguntas foram ordenadas do conceito mais geral ao caso prático mais específico
+ dentro de cada tema.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 3
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Conceitos Fundamentais 01/12
+
+ P. O que é, afinal, o inventário patrimonial?
+
+ R. É o procedimento de verificação que confronta os bens que fisicamente existem na unidade
+ com os que estão registrados no sistema patrimonial. Em sua essência é simples — conferir
+ se os bens existem onde deveriam existir — mas é o instrumento de controle mais negligenciado
+ na prática institucional. Bem executado, ele subsidia decisões de aquisição, manutenção e
+ reposição, e protege o gestor.
+
+ P. Qual a diferença entre inventário, tombamento e registro patrimonial?
+
+ R. Registro patrimonial é o lançamento inicial do bem no sistema quando ele ingressa no
+ órgão. Tombamento é a atribuição do número de identificação (a plaqueta) a esse bem.
+ Inventário é a conferência periódica de que tudo o que foi registrado e tombado continua
+ existindo, localizável e em uso. O registro é a fundação; o inventário é a auditoria dessa fundação.
+
+ P. Por que o inventário é obrigatório? Não é só burocracia?
+
+ R. Não. A obrigatoriedade nasce da Lei nº 4.320/1964, que exige registros analíticos de todos os
+ bens de caráter permanente, e se atualiza no Decreto nº 12.785/2025 e nas Normas Brasileiras de
+ Contabilidade Aplicadas ao Setor Público (NBC TSP). Sem inventário, as demonstrações contábeis
+ do órgão perdem confiabilidade — o que compromete a prestação de contas ao TCU e à CGU e
+ expõe o gestor a apontamentos.
+
+ P. O que significa dizer que o inventário é 'instrumento de proteção do gestor'?
+
+ R. Um inventário regular e bem documentado é a prova de que o gestor exerceu o dever de zelo
+ sobre o patrimônio. Quando surge uma divergência — bem extraviado, dano, desvio — o
+ inventário demonstra quando a situação foi detectada e quais providências foram tomadas.
+ Sem ele, a omissão recai sobre o gestor; com ele, a responsabilidade se individualiza
+ corretamente.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 4
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Papéis e Responsabilidades 02/12
+
+ P. O que é o APL — Agente Patrimonial Local?
+
+ R. É o servidor formalmente designado por sua unidade (UGR) para conduzir o levantamento
+ patrimonial naquele setor. O APL é o elo entre a ponta — onde os bens de fato estão — e o setor
+ central de patrimônio. Ele executa o levantamento físico, lança os dados no SIPAC e abre o
+ processo com o resultado.
+
+ P. Quais são os três níveis da governança patrimonial descentralizada?
+
+ R. O modelo distribui competências em três níveis complementares, sem diluir a
+ responsabilidade: o setor central de patrimônio (normatiza, concede permissões, capacita,
+ consolida); a UGR — Unidade Gestora Responsável (designa o APL, garante condições, atende
+ ao relatório); e o APL (executa o levantamento na ponta). Cada nível presta contas ao anterior.
+
+ P. Sou chefe de unidade. O inventário é responsabilidade minha ou do APL?
+
+ R. De ambos, em planos distintos. O APL executa; a chefia da UGR responde
+ institucionalmente por designar o agente, assegurar as condições de trabalho e garantir que a
+ unidade atenda às disposições do relatório final. A designação do APL não transfere a
+ responsabilidade do gestor — apenas organiza a execução.
+
+ P. Quem responde por um bem que está sob a guarda de um servidor?
+
+ R. O servidor que assinou o Termo de Responsabilidade Patrimonial responde pela guarda e
+ conservação daquele bem. Por isso o termo é essencial: ele individualiza a responsabilidade. Sem
+ termo assinado, a responsabilidade tende a recair sobre a chefia da unidade.
+
+ P. Preciso constituir uma comissão local de inventário? Quando?
+
+ R. Nem toda unidade precisa. A comissão local se justifica quando o volume de bens, a dispersão
+ física ou a complexidade da unidade tornam o trabalho de um único APL inviável ou pouco
+ confiável. Unidades menores podem operar com o APL individualmente; unidades grandes ou
+ multiprediais ganham em segurança com uma comissão.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 5
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Tipos de Inventário 03/12
+
+ P. Quais são os tipos de inventário e quando uso cada um?
+
+ R. São seis principais. Geral anual: todo o acervo, uma vez por exercício. Rotativo (ou
+ contínuo): parcelas do acervo distribuídas ao longo do ano. Setorial: uma unidade específica,
+ isoladamente. Extraordinário: fora do ciclo regular, por demanda específica. De transferência
+ de gestão: na troca de dirigente ou de responsável. De sinistro: após incêndio, furto, dano. Há
+ ainda o inventário por amostragem, usado em auditoria sobre parcela representativa do
+ acervo.
+
+ P. Qual a diferença entre inventário anual e rotativo?
+
+ R. O anual cobre todo o acervo de uma vez, ao fim do exercício — é o de cumprimento
+ obrigatório. O rotativo divide o acervo em partes verificadas ao longo do ano, mantendo os
+ registros continuamente atualizados. Muitas instituições combinam os dois: rotativo durante o ano
+ para manter a base limpa, e o geral anual para fechar o exercício.
+
+ P. O que é o inventário de transferência de gestão e por que ele importa tanto?
+
+ R. É o levantamento realizado quando um gestor ou responsável deixa o cargo. Ele fixa, em um
+ marco temporal claro, o estado do patrimônio no momento da passagem — protegendo tanto
+ quem sai (que não responde por fatos posteriores) quanto quem entra (que não herda pendências
+ ocultas). É um dos momentos mais críticos para evitar responsabilização indevida.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 6
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Bens sem Tombamento 04/12
+
+ P. Encontrei um bem sem plaqueta. O que faço?
+
+ R. Registre-o no levantamento como bem sem tombamento, com a descrição mais completa
+ possível (marca, modelo, número de série, estado, localização, responsável) e siga o fluxo de
+ regularização. Não ignore o bem nem o descarte — a ausência de plaqueta não significa que o
+ bem não pertence ao patrimônio; significa que o controle sobre ele falhou e precisa ser
+ restabelecido.
+
+ P. Como decido o destino de um bem sem tombamento?
+
+ R. Pelo trinômio decisório, conforme a documentação e as circunstâncias. Desfecho A —
+ Incorporação: há documentação comprobatória suficiente (nota fiscal, termo de doação ou
+ cessão) → o bem é reconhecido como ativo e tombado. Desfecho B — Controle Administrativo
+ Interno: não há documentação, mas também não há indício de irregularidade → registro interno
+ de controle, sem incorporação contábil. Desfecho C — Sindicância: há indícios concretos de
+ irregularidade → apuração formal.
+
+ P. Qual desfecho é o mais mal aplicado na prática?
+
+ R. O Desfecho B (Controle Administrativo Interno). Ele é frequentemente usado como
+ 'gaveta' para bens que deveriam ser incorporados (Desfecho A) ou apurados (Desfecho C). O
+ Desfecho B aplica-se apenas quando o bem não tem documentação e não há qualquer indício de
+ irregularidade — é a exceção, não a regra.
+
+ P. Encontrei um bem com plaqueta errada ou duplicada. Como trato?
+
+ R. É um caso de tombamento incorreto ou duplicado, tratado dentro da regularização de
+ inconsistências. Registre a divergência exata (número na plaqueta × número no sistema ×
+ características do bem) e encaminhe para o ajuste sistêmico, para que um único bem físico
+ corresponda a um único registro correto no SIPAC.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 7
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Bens Não Localizados e Extravio 05/12
+
+ P. Um bem que está no sistema não foi encontrado. E agora?
+
+ R. Ele se torna um bem não localizado. O primeiro passo nunca é a baixa: é o protocolo de
+ apuração — reverificação cuidadosa, consulta a outras unidades, checagem de movimentações e
+ empréstimos não registrados. Muitos 'bens não localizados' aparecem quando se investiga a
+ movimentação recente. Só após a apuração esgotar as possibilidades é que se avalia a
+ responsabilização e a baixa.
+
+ P. Todo bem não localizado gera responsabilização?
+
+ R. Não automaticamente. A gravidade varia conforme o valor do bem, as circunstâncias da
+ não localização e o histórico patrimonial do órgão. Um bem de baixo valor, não localizado pela
+ primeira vez após verificação cuidadosa, tem tratamento diferente de um bem de alto valor com
+ histórico de descontrole. A proporcionalidade orienta a decisão.
+
+ P. Como funciona a baixa patrimonial por extravio?
+
+ R. É o último passo, aplicado quando a apuração conclui que o bem efetivamente não será
+ recuperado. A baixa por extravio exige a apuração prévia documentada e, conforme o caso, a
+ responsabilização correspondente. Baixar um bem sem apuração é irregular — a baixa registra o
+ desfecho de um processo, não substitui o processo.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 8
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Situações Especiais de Guarda 06/12
+
+ P. Como registro um bem em comodato ou cessão de uso?
+
+ R. Bens em comodato ou cessão devem estar formalizados por instrumento próprio e
+ identificados como tais no controle patrimonial. O comodato informal — bem emprestado a outra
+ unidade ou órgão sem documento — é uma das principais fontes de descontrole e de risco de
+ perda. Se encontrar um comodato informal no levantamento, registre-o e encaminhe para
+ formalização.
+
+ P. O bem está em manutenção externa no dia do inventário. Como conto?
+
+ R. Registre-o como bem em manutenção ou conserto externo, com a documentação que
+ comprove a saída (ordem de serviço, guia de remessa). O bem continua pertencendo ao
+ patrimônio e deve constar no inventário com essa situação específica, não como 'não localizado'.
+
+ P. Um servidor se desligou e ficou com um bem. O que fazer?
+
+ R. Esta é uma das situações mais críticas. Nunca deixe bens sob a responsabilidade de servidor
+ já desligado. O momento do desligamento é a oportunidade correta para recolher o bem ou
+ transferir formalmente a responsabilidade. A omissão gera ônus financeiro e administrativo
+ para a unidade e dificulta enormemente a regularização posterior.
+
+ P. Como controlo bens de uso compartilhado, sem responsável único?
+
+ R. Bens de uso compartilhado (equipamentos de laboratório, veículos, salas com múltiplos
+ usuários) exigem a definição de um responsável formal pela guarda, ainda que o uso seja
+ coletivo. A ausência desse responsável cria o campo mais fértil para o descontrole — quando todos
+ são responsáveis, ninguém responde.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 9
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Estado dos Bens e Desfazimento 07/12
+
+ P. O que são bens ociosos, antieconômicos e inservíveis?
+
+ R. São classificações quanto ao estado de uso. Ocioso: em condições de uso, mas sem utilização
+ atual. Antieconômico: cuja manutenção é mais onerosa que o benefício que gera. Inservível:
+ que não serve mais à finalidade, por dano, obsolescência ou desgaste. Essa classificação é o ponto
+ de partida para o processo de desfazimento.
+
+ P. Como funciona o desfazimento de um bem?
+
+ R. O desfazimento é o procedimento formal de retirada do bem do acervo, aplicável a bens
+ ociosos, antieconômicos ou inservíveis. Ele segue etapas próprias — classificação, avaliação,
+ autorização e a modalidade de desfazimento cabível — e deve ser documentado. O inventário
+ frequentemente é o momento em que bens candidatos ao desfazimento são identificados.
+
+ P. O que é depreciação e por que ela aparece no inventário?
+
+ R. Depreciação é o processo contábil pelo qual o valor de um bem permanente é reduzido
+ sistematicamente ao longo de sua vida útil estimada, refletindo desgaste, ação do tempo e
+ obsolescência. Ela importa ao inventário porque o valor contábil dos bens — que o inventário
+ ajuda a conciliar — depende do cálculo correto da depreciação.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 10
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Levantamento Físico na Prática 08/12
+
+ P. O que preciso registrar de cada bem durante o levantamento?
+
+ R. No mínimo: número de tombamento (ou a marcação de 'sem plaqueta'), descrição (marca,
+ modelo, número de série), estado de conservação (bom, regular, inservível), localização física
+ atual, responsável pela guarda e as divergências em relação ao registro no SIPAC. Quanto mais
+ completo o registro na ponta, menos retrabalho na conciliação.
+
+ P. Como me preparo antes de sair conferindo os bens?
+
+ R. A preparação define a qualidade do inventário. Antes do campo: obtenha a listagem dos bens
+ da unidade extraída do SIPAC, organize o roteiro por ambiente/sala, garanta os instrumentos de
+ coleta (formulário, leitor, se houver), e confirme as permissões de acesso ao sistema.
+ Levantamento improvisado gera dados inconsistentes que travam a conciliação.
+
+ P. Qual a melhor forma de percorrer os ambientes?
+
+ R. Sistematicamente, ambiente por ambiente, sem pular salas e sem conferir 'de memória'.
+ Cada bem encontrado é confrontado com a listagem; cada bem da listagem não encontrado é
+ anotado para apuração. Percorrer por ambiente (e não por lista) garante que nenhum bem físico
+ presente deixe de ser verificado.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 11
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Conciliação e Relatório 09/12
+
+ P. O que é conciliação físico-contábil?
+
+ R. É o cruzamento entre o que foi encontrado no levantamento físico e o que consta nos
+ registros contábeis e patrimoniais. A conciliação identifica as inconsistências — bens sem registro,
+ registros sem bem, divergências de localização ou de estado — que serão tratadas antes do
+ fechamento. É o coração técnico do inventário.
+
+ P. Encontrei muitas divergências. Como regularizo?
+
+ R. As pendências são tratadas por ajustes sistêmicos no SIPAC, cada um conforme sua
+ natureza: correção de localização, atualização de responsável, incorporação de bem sem
+ tombamento, baixa apurada, correção de tombamento duplicado. Cada ajuste deve ter respaldo
+ documental — a conciliação não é 'acertar o sistema no olho', mas registrar decisões
+ fundamentadas.
+
+ P. O que precisa constar no relatório final de inventário?
+
+ R. O relatório final consolida o ciclo: o que foi verificado, as inconsistências encontradas, os
+ ajustes realizados e as pendências que dependem de providências da unidade. No modelo
+ descentralizado, o setor central emite o Relatório de Inventário por UGR, a UGR atende às
+ disposições, e o setor central então consolida o relatório final do ciclo.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 12
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Fluxo Institucional e Prazos 10/12
+
+ P. Qual é o passo a passo completo de um ciclo de inventário?
+
+ R. São dez etapas sequenciais: (1) a Unidade Gestora central emite o Ofício Circular de início; (2)
+ as UGRs designam seus APLs e enviam as portarias; (3) o setor central concede as permissões no
+ SIPAC e organiza as capacitações; (4) os APLs participam do treinamento obrigatório; (5) executa-
+ se o levantamento físico; (6) lançam-se os dados no sistema; (7) o APL abre processo eletrônico
+ com o resultado; (8) o setor central analisa e emite o Relatório por UGR; (9) a UGR atende às
+ disposições; (10) o setor central consolida o relatório final.
+
+ P. Quem define os prazos e quem controla o cronograma?
+
+ R. Cada etapa do ciclo tem prazo definido, e o controle do cronograma é responsabilidade
+ compartilhada entre o setor central e as UGRs. O setor central estabelece o calendário no Ofício
+ Circular; as UGRs respondem dentro dos prazos de cada etapa. O acompanhamento conjunto evita
+ que o ciclo emperre em uma única unidade.
+
+ P. A capacitação antes do levantamento é obrigatória mesmo?
+
+ R. Sim. No fluxo institucional, a participação dos APLs no treinamento é etapa obrigatória,
+ anterior ao levantamento físico. A razão é prática: a maior parte das inconsistências de um
+ inventário nasce de erro de método na coleta — e o treinamento é o que padroniza esse método
+ entre dezenas de agentes espalhados pelas unidades.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 13
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Risco, Responsabilização e Sindicância 11/12
+
+ P. Quais são os principais riscos patrimoniais que o inventário mitiga?
+
+ R. Os riscos organizam-se em categorias: de integridade física (dano, perda,
+ desaparecimento), de registro (informação incorreta ou incompleta no sistema), de
+ movimentação (transferências e cessões não formalizadas) e de processo (falhas no próprio
+ controle patrimonial). O inventário atua como controle mitigador sobre todas essas categorias.
+
+ P. Quando se instaura uma sindicância patrimonial?
+
+ R. A sindicância patrimonial é o instrumento de apuração para as situações que revelam
+ indícios concretos de irregularidade — o Desfecho C do trinômio. Ela preenche a lacuna entre
+ detectar uma irregularidade e responsabilizar quem a causou, por meio de procedimento
+ formal e contraditório, conduzido por comissão sindicante.
+
+ P. Qual a diferença entre sindicância patrimonial e outros instrumentos de apuração?
+
+ R. A sindicância patrimonial é específica para a apuração de irregularidades sobre bens, com
+ foco em esclarecer fatos e identificar responsabilidades no âmbito patrimonial. Distingue-se de
+ outros instrumentos pelo objeto (o patrimônio) e pela finalidade (subsidiar a decisão sobre
+ incorporação, baixa ou responsabilização), sempre observado o contraditório.
+
+ P. O inventário pode me responsabilizar por algo? Devo ter medo dele?
+
+ R. Ao contrário — o inventário bem-feito é o que protege quem age corretamente. Ele
+ responsabiliza a omissão e o descontrole, não o servidor diligente. Quem mantém seus termos de
+ responsabilidade em dia, registra as movimentações e comunica as divergências está, justamente,
+ usando o inventário como escudo. O risco está em não fazê-lo, não em fazê-lo.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 14
+I N V E N TÁ R I O PAT R I M O N I A L · P E R G U N TA S E R E S P O S TA S D I V I S Ã O D E PAT R I M Ô N I O · U F P B
+
+ ◆ Sistema e Ferramentas 12/12
+
+ P. Qual sistema a UFPB utiliza para a gestão patrimonial?
+
+ R. O SIPAC — Sistema Integrado de Patrimônio, Administração e Contratos. É nele que os bens
+ são registrados, tombados, movimentados e onde os dados do levantamento são lançados. As
+ permissões de acesso ao módulo patrimonial são concedidas pelo setor central de patrimônio a
+ cada APL antes do levantamento.
+
+ P. Preciso de acesso especial ao SIPAC para fazer o inventário?
+
+ R. Sim. O lançamento dos dados do levantamento exige permissões específicas no módulo
+ patrimonial do SIPAC, concedidas pelo setor central na etapa que antecede o levantamento (etapa
+ 3 do ciclo). Se você foi designado APL e ainda não tem o acesso, solicite ao setor central antes de
+ iniciar o campo.
+
+ P. Tecnologias como QR Code, RFID e IA substituem o trabalho do APL?
+
+ R. Não substituem — potencializam. Etiquetas com QR Code e RFID agilizam a identificação e a
+ coleta; recursos de inteligência aplicados à gestão patrimonial ajudam a cruzar dados e detectar
+ inconsistências. Mas o julgamento sobre o estado do bem, sua localização real e sua situação de
+ guarda continua dependendo do agente na ponta.
+
+ Não encontrou sua dúvida aqui?
+ Este guia cobre as situações mais recorrentes, mas o patrimônio público é rico em casos
+ particulares. Quando a sua dúvida envolver um caso concreto que foge ao previsto, o caminho é
+ sempre o mesmo: documente a situação, não descarte nem movimente o bem por conta
+ própria e consulte o setor central de patrimônio. Registrar a dúvida é o primeiro ato de
+ controle — e nenhuma pergunta feita a tempo custa tão caro quanto uma decisão tomada no
+ escuro.
+
+N B C T S P 0 3 · S I PA C · TC U · C G U 15

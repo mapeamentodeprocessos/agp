@@ -73,6 +73,7 @@ function onOpen() {
     .addItem("Atualizar resumo", "gerarResumo")
     .addSeparator()
     .addItem("IA: testar a conexão", "testarIA")
+    .addItem("IA: importar os normativos publicados no site", "importarDocumentosDoSite")
     .addItem("IA: indexar documentos oficiais", "indexarDocumentos")
     .addItem("IA: analisar as perguntas da semana agora", "analisarSemanaAgora")
     .addItem("IA: instalar a análise semanal automática", "instalarAnaliseSemanal")

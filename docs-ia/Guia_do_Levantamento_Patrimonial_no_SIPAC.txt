@@ -1,0 +1,2728 @@
+[Capa do guia]
+
+Universidade Federal da Paraíba
+
+Pró-Reitoria de Administração (PRA)
+
+Divisão de Patrimônio (DIPA)
+
+TÍTULO
+
+Levantamento Patrimonial no SIPAC: guia de referência para instrução e
+execução do inventário de bens móveis
+
+EDIÇÃO
+
+1ª edição, outubro de 2026
+
+ORGANIZAÇÃO E REDAÇÃO TÉCNICA
+
+Dennis Thadeu Freitas, Diretor da Divisão de Patrimônio
+
+EQUIPE TÉCNICA
+
+Servidores da Divisão de Patrimônio (DIPA/PRA/UFPB)
+
+PÚBLICO
+
+Agentes Patrimoniais Locais, comissões inventariantes, dirigentes de
+unidade e equipe da DIPA
+
+FONTES DAS TELAS
+
+Manual do Usuário SIPAC Patrimônio Móvel (UFG/PRODIRH) e vídeos de
+treinamento da UFCA, UFBA e UFSJ, com crédito em cada figura.
+
+ATUALIZAÇÃO
+
+Este guia é revisado a cada exercício de inventário. Sugestões e
+correções devem ser encaminhadas à DIPA.
+
+Permitida a reprodução para fins de capacitação e uso interno da
+administração pública, desde que citada a fonte.
+
+Sumário
+
+Apresentação 1
+
+Parte I Fundamentos 3
+
+1 O Levantamento Patrimonial no SIPAC 4
+
+2 Base legal e normativa 6
+
+3 Papéis, responsabilidades e perfis de acesso 8
+
+4 Visão geral do processo 10
+
+Parte II Preparação 12
+
+5 Planejamento do inventário 13
+
+6 Preparação no SIPAC 15
+
+Parte III Execução 19
+
+7 Conferência física em campo 20
+
+8 Cadastro do levantamento no SIPAC, passo a passo 22
+
+9 Situações especiais 28
+
+10 Gerenciar levantamentos cadastrados 31
+
+Parte IV Processamento e encerramento 34
+
+11 Processar o levantamento 35
+
+12 Relatórios do levantamento 39
+
+13 Tratamento das divergências 43
+
+14 Encerramento do inventário 45
+
+Parte V Apoio ao usuário 46
+
+15 Boas práticas e erros comuns 47
+
+16 Perguntas frequentes 48
+
+17 Glossário 50
+
+Anexos 51
+
+A Checklist do Agente Patrimonial Local 52
+
+B Ficha de levantamento por localidade 53
+
+C Relação de bens não localizados 54
+
+D Relação de bens sem tombamento e de terceiros 55
+
+E Modelo de relatório sintético 56
+
+F Mapa de caminhos no SIPAC 57
+
+G Parametrização local: verificações da DIPA 58
+
+H Referências 59
+
+Apresentação
+
+Este guia reúne, em um só lugar, tudo o que é preciso saber para
+registrar no SIPAC o levantamento físico dos bens móveis da UFPB e
+transformar esse registro em um inventário confiável.
+
+O inventário anual de bens móveis é obrigação legal e o principal
+instrumento de controle do patrimônio público sob a guarda de cada
+unidade. No SIPAC, ele se materializa na funcionalidade Levantamento
+Patrimonial do módulo Patrimônio Móvel: cada sala conferida em campo
+gera um levantamento no sistema, e o sistema confronta esses
+levantamentos com a carga patrimonial registrada, apontando bens
+localizados, bens fora do lugar, bens sem cadastro e bens não
+encontrados.
+
+A obra foi construída a partir dos manuais oficiais do SIPAC publicados
+por instituições usuárias do sistema, das normas federais que regem o
+controle patrimonial e da experiência de inventários conduzidos em
+universidades federais. As telas reproduzidas foram extraídas desses
+manuais e de vídeos de treinamento; os nomes de menus e campos são os do
+sistema.
+
+A quem se destina
+
+- Agentes Patrimoniais Locais (APL) e chefias de unidade, que
+ cadastram o levantamento no SIPAC e respondem pela carga.
+
+- Comissões inventariantes, que fazem a conferência física e elaboram
+ os relatórios do inventário.
+
+- Equipe da Divisão de Patrimônio (DIPA), que prepara o sistema,
+ processa os levantamentos e regulariza as divergências.
+
+- Dirigentes, auditores e órgãos de controle, que precisam entender
+ como os dados do inventário foram produzidos.
+
+Como usar este guia
+
+O guia segue a ordem em que o trabalho acontece. Quem vai cadastrar
+levantamentos pela primeira vez deve ler as Partes I a III na sequência.
+Quem já conhece o sistema pode ir direto ao capítulo da tarefa e usar os
+anexos como material de bolso.
+
+Quadro 1 – Mapa de leitura por perfil
+
+ -----------------------------------------------------------------------
+ Perfil Leitura essencial Consulta
+ ------------------ -------------------------------- -------------------
+ Agente Patrimonial Capítulos 1, 3, 6, 7, 8 e 9; Capítulos 10, 15 e
+ Local Anexos A e B 16
+
+ Membro de comissão Capítulos 1, 3, 4, 7 e 9; Anexos Capítulos 13 e 14
+ inventariante A a D 
+
+ Equipe da DIPA Todo o guia Anexos F e G
+
+ Dirigente de Capítulos 1, 3 e 4 Capítulo 13
+ unidade 
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+Convenções visuais
+
+Os caminhos de menu aparecem em uma faixa destacada, com os níveis
+separados pelo sinal ›. Termos de tela (botões, campos, títulos)
+aparecem em negrito. Números de tombamento e mensagens do sistema
+aparecem em fonte monoespaçada. Os quadros coloridos têm funções fixas:
+
++-----------------------------------------------------------------------+
+| BASE NORMATIVA |
+| |
+| Fundamento legal ou normativo do procedimento descrito. |
++-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| Comportamento do SIPAC que costuma surpreender quem usa a |
+| funcionalidade pela primeira vez. |
++-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Forma recomendada de executar a tarefa, testada em inventários |
+| anteriores. |
++-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| Erro frequente ou ação irreversível. Leia antes de clicar. |
++-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Regra, prazo ou orientação específica da UFPB. |
++-----------------------------------------------------------------------+
+
+Parte I Fundamentos
+
+O que é o levantamento patrimonial, por que ele é obrigatório, quem
+participa e como as etapas se encadeiam do planejamento à conciliação
+contábil.
+
+1 O Levantamento Patrimonial no SIPAC
+
+2 Base legal e normativa
+
+3 Papéis, responsabilidades e perfis de acesso
+
+4 Visão geral do processo
+
+1 O Levantamento Patrimonial no SIPAC
+
+Levantamento patrimonial é o registro, no SIPAC, de cada bem encontrado
+fisicamente em uma localidade, com seu número de tombamento e seu
+estado, para que o sistema o compare com a carga patrimonial da unidade.
+
+1.1 Conceito
+
+A especificação original do SIPAC, elaborada pela UFRN, define o
+levantamento patrimonial como a identificação dos bens móveis e de suas
+respectivas localizações, com três finalidades: comprovar a existência
+física dos bens, garantir a integridade das informações contábeis e
+identificar o servidor responsável por eles.
+
+O levantamento não altera, por si só, a carga patrimonial. Ele produz um
+retrato do que foi encontrado em cada sala. As correções no cadastro
+(transferências, mudanças de localidade, baixas) acontecem depois, a
+partir do processamento desse retrato.
+
+1.2 Levantamento, inventário e relatório de inventário
+
+Três expressões próximas designam coisas diferentes no dia a dia do
+patrimônio. Confundi-las é a origem de boa parte dos erros de cadastro.
+
+Quadro 2 – Diferença entre conceitos próximos
+
+ ------------------------------------------------------------------------
+ Termo O que é Onde acontece
+ ----------------- ------------------------------------ -----------------
+ Inventário Procedimento administrativo e Processo SEI,
+ contábil anual de verificação física campo e SIPAC
+ de todos os bens, com relatórios, 
+ apuração de faltas e conciliação 
+ contábil. 
+
+ Relatório de Lista do que o sistema diz que a SIPAC, gerado
+ Inventário da unidade possui. É o ponto de partida antes de ir a
+ Unidade da conferência. campo
+
+ Levantamento Registro do que a comissão SIPAC, cadastrado
+ Patrimonial efetivamente encontrou, sala por depois da
+ sala. conferência
+
+ Processamento do Confronto automático entre o que foi SIPAC, executado
+ levantamento encontrado e o que estava pela DIPA
+ registrado. 
+ ------------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+1.3 Quando o levantamento é feito
+
+O SIPAC usa o mesmo módulo para todas as situações em que é preciso
+confirmar a existência física dos bens. O que muda é a finalidade do
+levantamento, escolhida no formulário.
+
+Quadro 3 – Tipos de inventário e finalidade correspondente
+
+ -----------------------------------------------------------------------
+ Tipo de inventário Quando ocorre Finalidade usual
+ no SIPAC
+ ---------------------- ----------------------------- ------------------
+ Anual Todo exercício, com posição Inventário
+ em 31 de dezembro 
+
+ De transferência de Na troca do dirigente ou do Passagem de Cargo
+ responsabilidade responsável pela carga 
+
+ Inicial Na criação de uma unidade Levantamento
+
+ De extinção ou Quando a unidade é extinta, Levantamento
+ transformação fundida ou reestruturada 
+
+ Eventual A qualquer tempo, por Conferência
+ iniciativa do dirigente ou de 
+ órgão de controle 
+ -----------------------------------------------------------------------
+
+Fonte: IN SEDAP nº 205/1988, item 8; finalidades observadas nas
+instâncias SIPAC da UFG, UFCA, UFBA e UFSJ.
+
+1.4 Por que registrar no SIPAC e não em planilhas
+
+- Fonte única. O levantamento fica no mesmo banco de dados da carga
+ patrimonial, sem retrabalho de digitação nem versões paralelas.
+
+- Cruzamento automático. O sistema identifica bens de outra unidade,
+ bens sem cadastro e bens não encontrados, o que em planilha exige
+ conferência manual linha a linha.
+
+- Rastreabilidade. Cada levantamento recebe número e ano, registra o
+ usuário que o cadastrou e gera comprovante.
+
+- Conformidade. Atende à recomendação dos órgãos de controle,
+ registrada por instituições usuárias do SIPAC, de eliminar controles
+ paralelos ao sistema patrimonial oficial.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| Um levantamento sempre se refere a uma única localidade. Uma unidade |
+| com doze salas terá doze levantamentos. Essa granularidade é o que |
+| permite ao sistema apontar não apenas que um bem existe, mas onde ele |
+| está. |
++-----------------------------------------------------------------------+
+
+2 Base legal e normativa
+
+O inventário físico anual decorre de lei e é regulado por instrução
+normativa federal; desde dezembro de 2025, a destinação dos bens
+inservíveis apurados segue o Decreto nº 12.785/2025.
+
+Quadro 4 – Normas aplicáveis ao levantamento patrimonial
+
+ -----------------------------------------------------------------------
+ Norma Dispositivo relevante para o levantamento
+ --------------------- -------------------------------------------------
+ Lei nº 4.320/1964, Registros analíticos dos bens de caráter
+ arts. 94 a 96 permanente, com indicação dos elementos
+ necessários à caracterização de cada um e dos
+ agentes responsáveis; levantamento geral com base
+ no inventário analítico de cada unidade.
+
+ Decreto-Lei nº Responsabilidade de quem guarda bens públicos e
+ 200/1967, art. 87 prestação de contas.
+
+ IN SEDAP nº 205/1988 Normas de controle do material permanente,
+ incluindo o dever de zelo do servidor e, no item
+ 8, os tipos de inventário (anual, inicial, de
+ transferência, de extinção e eventual) e conteúdo
+ mínimo do inventário.
+
+ Lei nº 9.784/1999 Processo administrativo que instrui o inventário,
+ a apuração e a baixa.
+
+ Lei nº 12.305/2010 Política Nacional de Resíduos Sólidos, aplicável
+ ao descarte de bens irrecuperáveis.
+
+ Decreto nº Classificação dos bens inservíveis (ocioso,
+ 12.785/2025 recuperável, antieconômico e irrecuperável),
+ comissão de avaliação e mecanismos de
+ circularidade. Revogou o Decreto nº 9.373/2018.
+
+ Atos internos da UFPB Portaria de abertura do inventário, cronograma,
+ designação de comissões e designação dos Agentes
+ Patrimoniais Locais.
+ -----------------------------------------------------------------------
+
+Fonte: legislação citada, consultada em outubro de 2026.
+
++-----------------------------------------------------------------------+
+| BASE NORMATIVA |
+| |
+| O estado do bem informado no levantamento antecipa a classificação |
+| exigida pelo Decreto nº 12.785/2025. Um bem lançado como ocioso ou |
+| defeituoso é candidato natural à avaliação da comissão de |
+| desfazimento. Por isso o estado deve ser avaliado bem a bem, e não |
+| deixado no valor padrão do campo. |
++-----------------------------------------------------------------------+
+
+2.1 Classificação dos bens pelo Decreto nº 12.785/2025
+
+Quadro 5 – Classes de bens móveis
+
+ ------------------------------------------------------------------------
+ Classe Definição resumida Estado provável
+ no levantamento
+ --------------- -------------------------------------- -----------------
+ Em condições de Bem em uso regular ou apto a ser usado Em uso
+ uso pela unidade. 
+
+ Ocioso Bem em condições de uso, mas sem Ocioso
+ aproveitamento pela unidade. 
+
+ Recuperável Fora de condição de uso, com Defeituoso
+ recuperação de até 50% do valor de 
+ mercado ou justificada por análise de 
+ custo e benefício. 
+
+ Antieconômico Funciona, mas a manutenção ou o uso Em uso ou
+ custam mais do que o valor ou a defeituoso
+ utilidade, por desgaste, obsolescência 
+ ou ineficiência. 
+
+ Irrecuperável Sem condição de uso e sem viabilidade Defeituoso
+ de recuperação. 
+ ------------------------------------------------------------------------
+
+Fonte: Decreto nº 12.785/2025, art. 3º. A coluna da direita é orientação
+da DIPA.
+
+3 Papéis, responsabilidades e perfis de acesso
+
+Quem cadastra o levantamento é o Gestor de Patrimônio Local da unidade;
+quem processa o cruzamento e corrige o cadastro é a Divisão de
+Patrimônio, com perfil global.
+
+3.1 Perfis do SIPAC envolvidos
+
+Quadro 6 – Perfis do módulo Patrimônio Móvel e operações de levantamento
+
+ -----------------------------------------------------------------------
+ Perfil no SIPAC Abrangência Operações de levantamento
+ ------------------- ------------------ --------------------------------
+ Gestor de Todo o patrimônio Todas: cadastrar, listar,
+ Patrimônio Global da instituição alterar, remover, processar,
+ relatórios, finalidades,
+ localidades, usuários do coletor
+
+ Gestor de A unidade gestora As mesmas do perfil global,
+ Patrimônio da e suas restritas à sua unidade gestora
+ Unidade Gestora subordinadas 
+
+ Gestor de Somente a própria Cadastrar, listar, alterar e
+ Patrimônio Local unidade finalizar levantamentos da
+ unidade; gerar inventário;
+ consultar bens
+
+ Usuário do SIPAC Bens da própria Consultar bens e gerar o
+ (consulta) unidade relatório de inventário
+ -----------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Capítulo 1, Perfis envolvidos.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| O perfil muda a primeira tela. O Gestor Global ou de Unidade Gestora |
+| passa pela tela Selecione a Unidade Responsável pelos Bens; o Gestor |
+| Local entra direto no formulário, já preso à sua unidade. Se a sua |
+| tela pede a unidade, você tem perfil ampliado e deve conferir com |
+| atenção a unidade escolhida. |
++-----------------------------------------------------------------------+
+
+3.2 Responsabilidades no processo
+
+Quadro 7 – Quem faz o quê no inventário
+
++-------------------+--------------------------------------------------+
+| Ator | Responsabilidades |
++===================+==================================================+
+| Reitoria | Publicar a portaria do inventário e divulgar o |
+| (autoridade | calendário. |
+| máxima) | |
+| | Aprovar o relatório final e decidir sobre |
+| | divergências não regularizadas. |
+| | |
+| | Determinar a apuração de responsabilidade, |
+| | quando cabível. |
++-------------------+--------------------------------------------------+
+| Dirigente da | Designar a comissão inventariante e garantir |
+| unidade | acesso a todas as salas. |
+| | |
+| | Assinar ou autenticar o resultado do |
+| | levantamento da unidade. |
++-------------------+--------------------------------------------------+
+| Agente | Manter as localidades da unidade cadastradas e |
+| Patrimonial Local | ativas no SIPAC. |
+| (APL) | |
+| | Conduzir ou supervisionar a conferência física. |
+| | |
+| | Cadastrar e finalizar o levantamento de cada |
+| | localidade. |
+| | |
+| | Relacionar bens sem tombamento e bens de |
+| | terceiros. |
++-------------------+--------------------------------------------------+
+| Comissão | Conferir fisicamente todos os bens, com e sem |
+| inventariante | tombamento, em uso ou não. |
+| | |
+| | Elaborar os relatórios sintético e consolidado. |
+| | |
+| | Comunicar ocorrências que impeçam o trabalho. |
++-------------------+--------------------------------------------------+
+| Divisão de | Preparar o sistema: finalidades, localidades, |
+| Patrimônio (DIPA) | perfis e capacitação. |
+| | |
+| | Processar os levantamentos e transferir bens com |
+| | divergência de localidade. |
+| | |
+| | Emitir 2ª via de etiquetas e atualizar termos de |
+| | responsabilidade. |
+| | |
+| | Conduzir a apuração dos bens não localizados e |
+| | consolidar o inventário. |
++-------------------+--------------------------------------------------+
+| Contabilidade | Conciliar os saldos por grupo de material com o |
+| | SIAFI. |
+| | |
+| | Registrar as baixas e ajustes decorrentes do |
+| | inventário. |
++-------------------+--------------------------------------------------+
+| Todos os | Prestar as informações solicitadas pela |
+| servidores | comissão. |
+| | |
+| | Comunicar movimentações e ocorrências com os |
+| | bens sob sua guarda. |
++-------------------+--------------------------------------------------+
+
+Fonte: IN SEDAP nº 205/1988; Manual de Inventário Anual de Bens Móveis
+(UFMA, 2026), adaptado à estrutura da UFPB.
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Na UFPB, o Agente Patrimonial Local é designado por portaria e recebe |
+| da DIPA o perfil de Gestor de Patrimônio Local no SIPAC. Sem esse |
+| perfil, o servidor consegue consultar bens, mas não cadastra |
+| levantamentos. Solicitações de perfil devem ser encaminhadas à DIPA |
+| antes do início do inventário. |
++-----------------------------------------------------------------------+
+
+4 Visão geral do processo
+
+O inventário se organiza em quatro fases e catorze etapas; o SIPAC entra
+em sete delas, e duas concentram o trabalho deste guia: o cadastro do
+levantamento por localidade e o processamento.
+
+Figura 1 – Fases e etapas do inventário anual de bens móveis
+
+[Fases e etapas do inventário anual de bens móveis]
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+A ordem importa. O cadastro do levantamento depende de localidades
+corretas (etapa 3), e o processamento só produz resultado confiável
+depois que todas as localidades da unidade foram levantadas (etapa 7).
+Um relatório de bens não inventariados emitido com metade das salas
+cadastradas mostra como faltantes bens que apenas ainda não foram
+conferidos.
+
+Quadro 8 – Entradas e saídas de cada etapa no SIPAC
+
+ -----------------------------------------------------------------------
+ Etapa Entrada Saída
+ --------------- -------------------------- ----------------------------
+ 3 Localidades Planta ou lista de salas Localidades ativas, com
+ da unidade responsável e vigência
+
+ 5 Comissão Ato de designação Comissão de inventário
+ cadastrada (número/ano)
+
+ 7 Cadastro Fichas de campo Um levantamento finalizado
+ preenchidas por localidade e seu
+ comprovante
+
+ 9 Processamento Levantamentos finalizados Bens inventariados, com
+ divergência, não cadastrados
+ e não inventariados
+
+ 10 Resultado do processamento Transferências, novos
+ Regularização termos, cadastros de bens
+ antigos
+
+ 12 Consolidação Relatórios do sistema Relatório geral do
+ inventário
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+Parte II Preparação
+
+O que precisa estar pronto, no papel e no sistema, antes que a primeira
+sala seja conferida.
+
+5 Planejamento do inventário
+
+6 Preparação no SIPAC
+
+5 Planejamento do inventário
+
+Um levantamento bem cadastrado começa semanas antes, com portaria
+publicada, comissão designada, localidades revisadas e movimentações
+suspensas.
+
+5.1 Atos e documentos de abertura
+
+1. Portaria do inventário. Define o exercício, o calendário de cada
+ etapa, a suspensão de movimentações e a forma de entrega dos
+ resultados.
+
+2. Processo SEI do inventário. Aberto pela DIPA para cada unidade ou
+ agrupamento de unidades, contendo portaria, guia, cronograma, ofício
+ de orientação e carga patrimonial.
+
+3. Designação da comissão inventariante. Ato do dirigente da unidade,
+ com presidente e membros. O tamanho da comissão considera a
+ quantidade de bens, o número de salas e o prazo.
+
+4. Capacitação. Participação obrigatória dos APL e dos presidentes de
+ comissão antes do início do levantamento in loco.
+
+5.2 Dimensionamento da equipe
+
+O ritmo de conferência varia com o tipo de ambiente. Use as referências
+abaixo para estimar o prazo e o número de duplas de campo, ajustando com
+a experiência da própria unidade.
+
+Quadro 9 – Referências para dimensionar a conferência física
+
+ ------------------------------------------------------------------------
+ Tipo de ambiente Características Cuidado principal
+ ----------------- ---------------------------- -------------------------
+ Administrativo Mobiliário e informática Bens de outras unidades
+ padronizados, plaquetas emprestados informalmente
+ visíveis 
+
+ Laboratório Equipamentos de alto valor, Distinguir bem da UFPB de
+ bens de projetos e de bem de convênio ou de
+ terceiros fundação
+
+ Sala de aula e Grande quantidade de itens Usar faixa de tombamento
+ auditório iguais e conferir a contagem
+
+ Depósito ou Bens ociosos, empilhados ou Estado do bem e plaquetas
+ almoxarifado desmontados danificadas
+
+ Ambiente externo Bens em uso fora da sede Confirmar termos de
+ ou de campo acautelamento vigentes
+ ------------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+5.3 Suspensão de movimentações
+
+Durante a conferência física e o cadastro, a carga da unidade deve ficar
+estável. Transferências, recolhimentos e mudanças de sala feitas nesse
+período geram divergências artificiais no processamento. A portaria deve
+prever a suspensão e as exceções autorizadas pela DIPA.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Antes de suspender as movimentações, peça às unidades que recebam no |
+| SIPAC todas as transferências pendentes. Bens enviados e não |
+| recebidos aparecem na unidade de origem e geram falsos não |
+| localizados. |
++-----------------------------------------------------------------------+
+
+5.4 Material de campo
+
+- Relatório de Inventário da Unidade ordenado por localidade, impresso
+ ou em planilha.
+
+- Ficha de Levantamento Patrimonial, uma por localidade (Anexo B).
+
+- Leitor de código de barras, celular institucional ou tablet, se a
+ coleta for eletrônica.
+
+- Etiquetas provisórias ou caneta marcadora para identificar bens já
+ conferidos e números de plaquetas caídas.
+
+- Câmera ou celular para fotografar bens sem plaqueta e números de
+ série.
+
+6 Preparação no SIPAC
+
+Antes do cadastro, quatro elementos precisam existir no sistema: a carga
+da unidade conferida, as localidades ativas, as finalidades de
+levantamento e, quando houver, a comissão de inventário.
+
+6.1 Gerar o Relatório de Inventário da Unidade
+
+O relatório de inventário é a lista oficial de bens sob responsabilidade
+da unidade. Ele orienta a conferência e serve de base para marcar o que
+foi e o que não foi encontrado.
+
+ CAMINHO SIPAC › Portal Administrativo › Patrimônio › Inventário da
+ Unidade
+
+1. Aplique os filtros desejados: período, tipo de aquisição, grupo de
+ material, localidade, marca, denominação ou especificação.
+
+2. Em Ordenar por, escolha Unidade e Localidade. A lista sai agrupada
+ por sala, na ordem em que a comissão vai percorrer o prédio.
+
+3. Gere em PDF para conferência em papel ou em planilha para coleta
+ eletrônica.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Gere o relatório no mesmo dia em que a conferência começa. Uma lista |
+| emitida semanas antes não reflete movimentações recentes. |
++-----------------------------------------------------------------------+
+
+6.2 Revisar e cadastrar localidades
+
+Localidade é uma sala ou parte de uma sala dentro de uma unidade. O
+levantamento é cadastrado por localidade, então ela precisa existir,
+estar ativa e ter responsável antes de qualquer registro. Localidades
+genéricas, como "Bloco A" ou "Departamento", impedem saber onde o bem
+está e devem ser substituídas por espaços reais.
+
+ CAMINHO SIPAC › Patrimônio Móvel › Cadastros › Localidade › Cadastrar
+
+Figura 2 – Formulário Informações da Localidade
+
+[Formulário Informações da Localidade]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+IX.
+
+Quadro 10 – Campos do cadastro de localidade
+
+ ----------------------------------------------------------------------------
+ Campo Obrigatório Como preencher
+ ----------------- ------------- --------------------------------------------
+ Código Sim Código da localidade no padrão adotado pela
+ instituição.
+
+ Nome Sim Nome da placa da sala ou o nome de uso
+ corrente. Ex.: "Laboratório de Física II",
+ "Secretaria do PPGOA".
+
+ Unidade Sim Digite os primeiros caracteres e escolha na
+ Responsável lista sugerida.
+
+ Observações Não Endereço completo: prédio, bloco, andar e
+ número da sala, para que qualquer pessoa a
+ encontre.
+
+ Responsável Sim Servidor que responde pelo espaço, como o
+ docente responsável por um laboratório.
+
+ Início da Sim Data a partir da qual a localidade e o
+ Vigência responsável valem.
+
+ Término da Não Preencha apenas para localidades temporárias
+ Vigência ou desativadas.
+ ----------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+IX. Item 9.2.1.
+
+Listar, alterar e trocar o responsável
+
+ CAMINHO SIPAC › Patrimônio Móvel › Cadastros › Localidade ›
+ Listar/Alterar
+
+A busca aceita nome, responsável, unidade responsável, código, data de
+vigência e a opção Apenas Ativas. Na lista, o ícone Alterar Localidade
+permite mudar código, nome, unidade e a situação Ativo?; o ícone Alterar
+Responsável da Localidade permite cadastrar um novo responsável com
+datas de vigência, alterar ou remover o atual.
+
+Figura 3 – Localidades encontradas, com os ícones de alteração
+
+[Localidades encontradas, com os ícones de alteração]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+IX.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| Em algumas instâncias, localidades criadas no ano corrente não |
+| aparecem para o levantamento do exercício anterior, porque o |
+| levantamento se refere à posição de 31 de dezembro. Cadastre as |
+| localidades antes do início do exercício que será inventariado ou |
+| confirme a regra com a DIPA. |
++-----------------------------------------------------------------------+
+
+6.3 Finalidades de levantamento
+
+A lista do campo Finalidade do Levantamento é mantida pela área central
+de patrimônio. As instâncias analisadas trazem opções como Inventário,
+Conferência, Levantamento e Passagem de Cargo.
+
+ CAMINHO SIPAC › Patrimônio Móvel › Cadastros › Levantamento
+ Patrimonial › Cadastrar
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Para o inventário anual, use sempre a finalidade Inventário. A |
+| uniformidade permite que a DIPA filtre os relatórios do exercício |
+| pela finalidade sem misturar conferências avulsas ou passagens de |
+| cargo. |
++-----------------------------------------------------------------------+
+
+6.4 Comissão de inventário
+
+Versões mais recentes do SIPAC permitem cadastrar a comissão
+inventariante e vinculá-la a cada levantamento. A busca da comissão no
+formulário filtra por número/ano, presidente, integrante e período de
+vigência.
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Cadastrar Comissão de Inventário
+
+6.5 Ficha de Levantamento Patrimonial
+
+O próprio SIPAC oferece a ficha de campo, em DOC e PDF, na aba
+Documentos da tela de Levantamento Patrimonial. A ficha traz cabeçalho
+com centro, unidade, setor, responsável, matrícula SIAPE e finalidade do
+local, a tabela de bens (tombamento, descrição detalhada, marca e
+estado) e campos para data e assinatura do levantamento e da
+conferência.
+
+Figura 4 – Ficha de Levantamento Patrimonial gerada pelo SIPAC
+
+[Ficha de Levantamento Patrimonial gerada pelo SIPAC]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| O Anexo B traz uma versão ampliada da ficha, com colunas para |
+| tombamento legado, número de série e situação, que facilitam o |
+| cadastro posterior e a apuração. |
++-----------------------------------------------------------------------+
+
+6.6 Coletor de dados e aplicativo móvel
+
+A etiqueta patrimonial gerada pelo SIPAC tem código de barras. Um leitor
+USB ou Bluetooth configurado como teclado funciona no próprio formulário
+de levantamento, com a opção Usar Leitor de código de barras? Sim. Para
+coletores de dados dedicados, o SIPAC tem cadastro específico de
+usuários.
+
+ CAMINHO SIPAC › Patrimônio Móvel › Cadastros › Usuário do Coletor de
+ Dados › Cadastrar
+
+A UFRN publica o aplicativo Coletor de Patrimônio, que leva o
+levantamento ao celular para instituições que habilitam o serviço. O uso
+depende de configuração da instância e deve ser autorizado pela DIPA; na
+ausência dele, a coleta pode ser feita na ficha ou em aplicativo de
+apoio, e o lançamento final continua no SIPAC, que é o registro oficial.
+
+Quadro 11 – Checklist de prontidão do sistema
+
+ -------------------------------------------------------------------------
+ Item Responsável Verificado
+ ----------------------------------------- ------------------ ------------
+ Perfis de Gestor de Patrimônio Local DIPA ☐
+ atribuídos aos APL 
+
+ Transferências pendentes recebidas pelas APL ☐
+ unidades 
+
+ Localidades revisadas, ativas e com APL e DIPA ☐
+ responsável 
+
+ Finalidade "Inventário" disponível DIPA ☐
+
+ Comissão inventariante cadastrada, quando Dirigente e DIPA ☐
+ aplicável 
+
+ Relatório de inventário emitido por APL ☐
+ localidade 
+
+ Fichas impressas ou coleta eletrônica APL ☐
+ testada 
+ -------------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+Parte III Execução
+
+A conferência em campo e o registro de cada localidade no SIPAC, com
+todas as situações que o agente encontra na prática.
+
+7 Conferência física em campo
+
+8 Cadastro do levantamento no SIPAC, passo a passo
+
+9 Situações especiais
+
+10 Gerenciar levantamentos cadastrados
+
+7 Conferência física em campo
+
+A conferência física é a etapa que dá valor ao inventário: tudo o que
+estiver na sala entra na ficha, com ou sem plaqueta, em uso ou não, da
+unidade ou de qualquer outra origem.
+
+7.1 Método sala a sala
+
+1. Identifique a sala pela placa e confira se ela corresponde a uma
+ localidade do SIPAC. Se não houver localidade, anote e providencie o
+ cadastro antes de lançar.
+
+2. Percorra a sala em sentido único, por exemplo no sentido horário a
+ partir da porta, para não contar o mesmo bem duas vezes nem esquecer
+ um canto.
+
+3. Leia a plaqueta de cada bem e anote o número completo na ficha.
+ Confira se a descrição do relatório corresponde ao objeto: um número
+ de monitor colado em uma CPU é uma divergência a registrar.
+
+4. Avalie o estado de cada bem no momento da leitura, com os critérios
+ da seção 7.3.
+
+5. Marque o bem conferido com etiqueta provisória ou sinal discreto,
+ para que a dupla seguinte não o conte de novo.
+
+6. Relacione à parte os bens sem plaqueta, os de terceiros e os que
+ parecem pertencer a outra unidade.
+
+7. Ao sair, confronte a ficha com o relatório de inventário da
+ localidade e marque os bens da lista que não foram encontrados.
+
+8. Assine e date a ficha, com o nome de quem levantou e de quem
+ conferiu.
+
+7.2 O que verificar em cada plaqueta
+
+Quadro 12 – Situações da plaqueta patrimonial
+
+ -----------------------------------------------------------------------
+ Situação Como anotar na ficha
+ -------------------------- --------------------------------------------
+ Plaqueta atual legível Número completo do tombamento.
+
+ Plaqueta antiga, de Número antigo na coluna de tombamento
+ sistema anterior legado. No SIPAC, será pesquisado em
+ Bem/Descritor.
+
+ Duas plaquetas no mesmo Os dois números. O cadastro deve ser saneado
+ bem pela DIPA.
+
+ Plaqueta danificada, mas Número identificado e observação "2ª via de
+ número recuperável etiqueta".
+
+ Sem plaqueta, número Número identificado e observação "plaqueta
+ conhecido por termo ou caída". Entra como bem localizado.
+ foto 
+
+ Sem plaqueta e sem "ST" (sem tombamento), descrição detalhada,
+ identificação marca, modelo e número de série.
+
+ Plaqueta de outra Bem de terceiros, com a origem. Não entra no
+ instituição, fundação ou levantamento.
+ projeto 
+ -----------------------------------------------------------------------
+
+Fonte: Manual de Inventário Anual de Bens Móveis (UFMA, 2026), adaptado.
+
+7.3 Critérios para o estado do bem
+
+O campo Estado Atual do Bem do formulário apresenta as opções
+parametrizadas pela instituição. Nas instâncias documentadas aparecem Em
+uso, Ocioso e Defeituoso; o cadastro geral de bens usa ainda estados
+como Em manutenção, Irrecuperável, Recolhido e Indisponível. Use os
+critérios abaixo para escolher com consistência.
+
+Quadro 13 – Critérios para o estado informado no levantamento
+
+ -----------------------------------------------------------------------
+ Estado Quando usar Exemplo
+ ------------ -------------------------------- -------------------------
+ Em uso O bem funciona e é usado Computador da secretaria,
+ regularmente pela unidade. cadeira de sala de aula
+ ocupada.
+
+ Ocioso O bem funciona, mas não tem uso Impressora substituída e
+ na unidade. guardada, mesa sobrando
+ em depósito.
+
+ Defeituoso O bem não funciona ou está Projetor sem imagem,
+ danificado, com ou sem cadeira com encosto
+ possibilidade de conserto. quebrado.
+ -----------------------------------------------------------------------
+
+Fonte: especificação do caso de uso Levantamento Patrimonial (UFRN,
+2006) e Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| O formulário vem com EM USO pré-selecionado. Se o agente não alterar |
+| o campo, todo bem quebrado ou encostado entra como em uso, e o |
+| inventário perde a informação que alimenta o desfazimento. |
++-----------------------------------------------------------------------+
+
+7.4 Bens que exigem atenção especial
+
+- Bens acautelados. Notebooks, câmeras e equipamentos em uso fora da
+ sede com termo de acautelamento vigente são conferidos pelo termo e
+ pela apresentação do bem pelo detentor.
+
+- Bens em manutenção externa. Conferidos pela guia de saída ou ordem
+ de serviço; anote a situação na ficha.
+
+- Conjuntos e kits. Quando o bem foi tombado como conjunto, confira
+ todos os componentes e registre os ausentes em observação.
+
+- Bens de grande porte ou fixados. Bancadas, condicionadores de ar e
+ equipamentos instalados também têm tombamento e entram no
+ levantamento.
+
+- Acervo bibliográfico e semoventes. Seguem rotinas próprias; confirme
+ com a DIPA se fazem parte do inventário da unidade.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Fotografe a plaqueta e o bem sempre que houver dúvida. Uma foto |
+| anexada ao processo SEI resolve, meses depois, discussões que a |
+| memória da comissão já não resolve. |
++-----------------------------------------------------------------------+
+
+8 Cadastro do levantamento no SIPAC, passo a passo
+
+Cada localidade conferida vira um levantamento: o agente preenche os
+dados gerais, informa a localidade, lança os bens encontrados, grava e,
+ao final, finaliza o levantamento e guarda o comprovante.
+
+8.1 Acesso à funcionalidade
+
+Há duas portas de entrada, conforme o perfil. O resultado é o mesmo
+formulário.
+
+ CAMINHO SIPAC › Portal Administrativo › Patrimônio › Levantamento
+ Patrimonial › Cadastrar Levantamento
+
+ CAMINHO SIPAC › Módulos › Patrimônio Móvel › Levantamento Patrimonial
+ › Levantamento Patrimonial › Cadastrar Levantamento
+
+Figura 5 – Tela inicial do Levantamento Patrimonial, com as abas
+Levantamento Patrimonial e Documentos
+
+[Tela inicial do Levantamento Patrimonial, com as abas Levantamento
+Patrimonial e Documentos]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+A tela inicial reúne as operações do agente local: Cadastrar
+Levantamento, Levantamento por Local, Listar Bens dos Levantamentos por
+Local e Listar Bens dos Levantamentos da Unidade; na aba Documentos, o
+manual e a ficha de levantamento. Abaixo, a lista Unidades com
+Levantamentos Cadastrados mostra quantos bens já foram lançados em cada
+unidade.
+
+8.2 Passo 1: selecionar a unidade responsável
+
+Esta tela aparece apenas para quem tem perfil global ou de unidade
+gestora. Informe o código da unidade ou use a lupa Buscar Unidade para
+pesquisar pelo nome; ao selecionar, o nome é carregado automaticamente.
+Clique em Continuar >>.
+
+Figura 6 – Seleção da unidade responsável pelos bens
+
+[Seleção da unidade responsável pelos bens]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| A unidade precisa ter responsável cadastrado no SIPAC. Sem |
+| responsável, o sistema não abre o formulário. Nesse caso, solicite à |
+| DIPA a atualização do cadastro da unidade. |
++-----------------------------------------------------------------------+
+
+8.3 Visão geral do formulário
+
+O formulário de levantamento tem cinco blocos, numerados na figura
+abaixo. Os blocos 1 e 2 são preenchidos uma vez por levantamento; o
+bloco 3 é repetido para cada bem; os blocos 4 e 5 servem para conferir e
+concluir.
+
+Figura 7 – Os cinco blocos do formulário de levantamento patrimonial
+
+[Os cinco blocos do formulário de levantamento patrimonial]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Marcações da DIPA.
+
+Quadro 14 – Blocos do formulário
+
+ -----------------------------------------------------------------------
+ Bloco Conteúdo Preenchimento
+ --------------- ----------------------------------- -------------------
+ 1 Dados gerais Unidade, responsável, finalidade, Uma vez por
+ descrição, observação e comissão levantamento
+
+ 2 Local dos Localidade vinculada à unidade ou Uma vez por
+ bens nova localidade levantamento
+
+ 3 Consulta dos Leitor de código de barras, bem, Uma vez para cada
+ bens estado e marca bem
+
+ 4 Bens Lista dos bens já adicionados, com Conferência
+ informados ícones Alterar e Remover contínua
+
+ 5 Ações Gravar e Continuar, Gravar e Sair, Ao pausar e ao
+ Finalizar Levantamento, Voltar, concluir
+ Cancelar 
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+8.4 Passo 2: preencher os dados gerais
+
+Quadro 15 – Campos dos dados gerais
+
+ ---------------------------------------------------------------------------
+ Campo Obrigatório Orientação
+ --------------------- ------------- ---------------------------------------
+ Unidade e Responsável Automático Preenchidos pelo sistema. Confira antes
+ da Unidade de prosseguir.
+
+ Finalidade do Sim No inventário anual, escolha
+ Levantamento Inventário. Na troca de chefia,
+ Passagem de Cargo.
+
+ Descrição do Não Até 500 caracteres. Registre exercício,
+ Levantamento portaria e processo SEI. Ex.:
+ "Inventário 2026. Portaria nº
+ __/2026-PRA. Processo SEI nº __".
+
+ Observação Não Até 500 caracteres. Data da conferência
+ in loco e nomes de quem a realizou.
+
+ Comissão Inventário Não Use a lupa para selecionar a comissão
+ cadastrada, quando houver.
+ ---------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Item 6.1.1; vídeo de treinamento SIPAC Patrimônio Móvel, ambiente
+treinamentosipac.ufba.br (UFBA, SIPAC 4.43).
+
+8.5 Passo 3: informar o local dos bens
+
+Marque Localidade Vinculada à Unidade e escolha a sala na lista. A opção
+Informar uma Nova Localidade cria uma localidade digitando o nome, mas
+deve ser exceção: localidades criadas por esse campo costumam ficar sem
+código, sem endereço e sem responsável.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| Confira a localidade antes do primeiro bem. Todos os bens do |
+| levantamento ficam associados a ela; lançar uma sala inteira na |
+| localidade vizinha gera dezenas de divergências no processamento. |
++-----------------------------------------------------------------------+
+
+8.6 Passo 4: lançar os bens encontrados
+
+O bloco Consulta dos Bens Encontrados Fisicamente na Localidade
+Informada oferece quatro formas de identificar o bem. Escolha a que
+corresponde ao que está escrito na plaqueta.
+
+Quadro 16 – Formas de lançar um bem
+
+ ------------------------------------------------------------------------
+ Forma Quando usar Como funciona
+ --------------- --------------------- ----------------------------------
+ Bem Plaqueta no padrão Digite o número ou parte da
+ atual descrição. O campo sugere
+ tombamento e descrição; selecione
+ o item correto.
+
+ Leitor de Plaqueta com código Marque Usar Leitor de código de
+ código de de barras legível barras? Sim e leia a etiqueta. O
+ barras número entra no campo Bem.
+
+ Bem/Descritor Plaqueta antiga ou Pesquisa pelos descritores
+ número de sistema globais, inclusive o número de
+ anterior tombamento legado. Retorna o bem
+ com o tombamento atual.
+
+ Faixa de Sequência contínua de Informe o número inicial e o final
+ Tombamento bens iguais na sala e clique em Adicionar Faixa. Todos
+ os números do intervalo entram de
+ uma vez.
+ ------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Item 6.1.1; vídeos de treinamento da UFCA, UFBA e UFSJ.
+
+Depois de identificar o bem:
+
+1. Confira a descrição exibida pelo sistema. Ela deve corresponder ao
+ objeto à sua frente.
+
+2. Escolha o Estado Atual do Bem segundo os critérios da seção 7.3.
+
+3. Confira ou informe a Marca, quando o campo estiver disponível.
+
+4. Clique em Adicionar Bem. O bem passa a constar da lista Bens
+ Informados.
+
+5. Repita para cada bem da sala.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| Use Faixa de Tombamento apenas depois de confirmar fisicamente cada |
+| número do intervalo. Se um número da faixa estiver em outra sala ou |
+| não existir, o sistema o registrará como encontrado nesta localidade. |
++-----------------------------------------------------------------------+
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| Se o número informado não for encontrado, o formulário abre os campos |
+| Tombamento, Descrição Detalhada, Quantidade e Marca, com o aviso de |
+| que será necessário informá-los para incluir o bem no levantamento. |
+| Antes de preencher, tente Bem/Descritor: o número pode ser um |
+| tombamento legado (veja o capítulo 9). |
++-----------------------------------------------------------------------+
+
+8.7 Passo 5: conferir a lista de bens informados
+
+Cada bem adicionado aparece na tabela Bens Informados, com tombamento,
+descrição, marca e estado. Em versões mais recentes, a linha mostra
+também tombamento legado, local legado, termo de responsabilidade
+legado, nota fiscal e número de série.
+
+- Alterar (ícone de lápis): devolve o bem ao bloco de consulta com os
+ dados preenchidos. Corrija o estado ou o bem e clique em Alterar
+ Bem. Mensagem: Bem alterado(a) com sucesso.
+
+- Remover (ícone de lixeira): pede a confirmação Deseja realmente
+ excluir este item? e retira o bem da lista. Mensagem: Bem
+ removido(a) com sucesso.
+
+Figura 8 – Alteração de um bem já informado: os dados voltam ao bloco de
+consulta e o botão passa a ser Alterar Bem
+
+[Alteração de um bem já informado: os dados voltam ao bloco de consulta
+e o botão passa a ser Alterar Bem]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+8.8 Passo 6: gravar
+
+Quadro 17 – Botões de ação do formulário
+
+ ------------------------------------------------------------------------
+ Botão Efeito Quando usar
+ ----------------- ------------------------------- ----------------------
+ Gravar e Salva tudo o que foi lançado e A cada bloco de 20 a
+ Continuar mantém o formulário aberto. Na 30 bens e sempre antes
+ primeira gravação, o de interromper o
+ levantamento recebe número e trabalho.
+ ano. 
+
+ Gravar e Sair Salva e volta ao menu, com o Ao encerrar o
+ levantamento em aberto. expediente com a sala
+ ainda incompleta.
+
+ Finalizar Encerra o levantamento e gera o Quando todos os bens
+ Levantamento comprovante. Depois disso, o da sala foram lançados
+ agente local não edita mais. e conferidos.
+
+ Voltar e Cancelar Retornam sem gravar o que não Somente quando o que
+ foi salvo. estiver na tela puder
+ ser descartado.
+ ------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Itens 6.1.1 e 6.1.2.2; vídeo de treinamento SIPAC Patrimônio Móvel,
+ambiente treinamentosipac.ufba.br (UFBA, SIPAC 4.43).
+
+Ao gravar, o sistema exibe Levantamento Patrimonial cadastrado(a) com
+sucesso! e o título do formulário passa a mostrar o número, por exemplo
+Formulário de Levantamento Patrimonial Nº 10/2010.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| A sessão do SIPAC tem tempo limite, exibido no contador Tempo de |
+| Sessão no topo da tela. Quando ele se esgota, o que não foi gravado |
+| se perde. Grave por blocos, como quem salva um texto longo. |
++-----------------------------------------------------------------------+
+
+8.9 Passo 7: finalizar e guardar o comprovante
+
+1. Confira a lista Bens Informados contra a ficha de campo: mesma
+ quantidade, mesmos números, estados coerentes.
+
+2. Clique em Finalizar Levantamento.
+
+3. Leia a confirmação: Após a finalização do levantamento não será mais
+ possível editá-lo. Tem certeza que deseja finalizá-lo? Clique em OK
+ somente se a sala estiver completa.
+
+4. Quando solicitado, o Gestor de Patrimônio Local informa a senha. A
+ autenticação declara que os bens listados foram identificados na
+ sala e estão sob sua guarda.
+
+5. O sistema exibe o Comprovante do Levantamento Patrimonial. Salve em
+ PDF e anexe ao processo SEI do inventário.
+
+Figura 9 – Comprovante do Levantamento Patrimonial
+
+[Comprovante do Levantamento Patrimonial]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+O comprovante traz unidade, responsável, local dos bens com a finalidade
+do local, descrição do levantamento, comissão associada (quando houver)
+e a lista de bens com tombamento, descrição, marca e estado. Os links
+Lista de Levantamentos e Novo Levantamento levam à próxima sala.
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| O comprovante de cada localidade compõe o processo SEI do inventário |
+| da unidade. Nomeie os arquivos pelo padrão LEV_<número>-<ano>_<sigla |
+| da unidade>_<sala>.pdf para facilitar a conferência pela DIPA. |
++-----------------------------------------------------------------------+
+
+9 Situações especiais
+
+Seis situações respondem pela maior parte das dúvidas em campo; cada uma
+tem uma única forma correta de registro, resumida na árvore de decisão a
+seguir.
+
+Figura 10 – Árvore de decisão para o registro de um bem encontrado
+
+[Árvore de decisão para o registro de um bem encontrado]
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+9.1 Bem de outra unidade
+
+O bem está na sala, mas o tombamento pertence à carga de outra unidade.
+Isso ocorre quando o bem foi movimentado fisicamente sem transferência
+no SIPAC.
+
+- Registre normalmente o tombamento no levantamento da sala onde ele
+ está.
+
+- Anote na ficha a unidade de origem, se ela aparecer na descrição.
+
+- No processamento, o bem aparecerá em Bens com Divergência de
+ Localidade e a DIPA promoverá a transferência.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| Deixar de lançar um bem porque ele "não é da nossa lista" é o erro |
+| mais caro do inventário: a unidade de origem o terá como não |
+| localizado e a unidade onde ele está seguirá sem responder por ele. |
++-----------------------------------------------------------------------+
+
+9.2 Plaqueta antiga ou tombamento legado
+
+Bens incorporados antes da implantação do SIPAC ou de mudanças na
+numeração podem exibir apenas a plaqueta antiga. Quando a migração
+preservou esses números como tombamento legado, o campo Bem/Descritor
+encontra o bem pelo número antigo e devolve o tombamento atual. Na UFSJ,
+por exemplo, o número de uma plaqueta da antiga FUNREI e o de uma
+etiqueta anterior retornam o bem com o tombamento vigente.
+
+1. Marque Bem/Descritor e digite o número da plaqueta antiga.
+
+2. Selecione o resultado que aparece como "Número Tombamento Legado".
+
+3. Confira a descrição, informe o estado e clique em Adicionar Bem.
+
+4. Se nada for encontrado, não use o cadastro de bem sem tombamento.
+ Anote o número antigo na ficha e comunique à DIPA, que pesquisará o
+ cadastro histórico.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Peça a 2ª via da etiqueta para todo bem localizado pelo número |
+| legado. Assim, o próximo inventário encontra o bem pelo número atual |
+| e pelo leitor de código de barras. |
++-----------------------------------------------------------------------+
+
+9.3 Plaqueta caída, número identificado
+
+Se a plaqueta caiu, mas o número pode ser recuperado por foto, termo de
+responsabilidade, nota fiscal ou registro anterior, o bem é localizado:
+lance o número normalmente e registre o pedido de 2ª via. Marque o
+número provisoriamente no bem com etiqueta ou caneta até a reposição.
+
+9.4 Bem sem tombamento
+
+É o bem da UFPB que perdeu a identificação e que, pelas características
+físicas, não pôde ser associado a nenhum item da carga. O registro serve
+de base para que a DIPA pesquise a origem e associe o tombamento.
+
+Figura 11 – Campos para incluir bem sem número de tombamento no
+levantamento
+
+[Campos para incluir bem sem número de tombamento no levantamento]
+
+Fonte: vídeo de treinamento SIPAC Patrimônio Móvel, ambiente
+treinamentosipac.ufba.br (UFBA, SIPAC 4.43).
+
+1. Antes de registrar, compare o bem com os itens da lista que não
+ foram encontrados na mesma sala. Uma cadeira sem plaqueta e uma
+ cadeira da lista não encontrada costumam ser o mesmo bem.
+
+2. Deixe o campo Bem em branco ou informe um número inexistente para
+ abrir os campos complementares.
+
+3. Preencha Descrição Detalhada (até 300 caracteres) com tipo,
+ material, cor, dimensões, modelo e número de série.
+
+4. Informe Quantidade e Marca. Se a marca não existir, use Cadastrar
+ Marcas.
+
+5. Clique em Adicionar Bem.
+
+Algumas instâncias apresentam esse registro em uma aba própria, Bens Sem
+Tombamento, ou na opção Relatar Item Sem Tombamento, em que o bem é
+escolhido no catálogo de materiais e a quantidade é ajustada. A regra é
+a mesma: descrição completa e número de série, e nenhuma alteração
+depois de finalizado.
+
+9.5 Bem de terceiros
+
+Bens adquiridos com recursos de projetos executados por fundações,
+doados por servidores sem incorporação, cedidos por outros órgãos ou de
+proprietário desconhecido não integram a carga da UFPB e não devem ser
+lançados como bens da unidade.
+
+- Relacione-os no formulário de bens de terceiros (Anexo D), com a
+ origem: projeto e financiador, doação de servidor, cessão ou origem
+ desconhecida.
+
+- A DIPA decide a providência: incorporação, devolução, regularização
+ do termo de convênio ou registro como bem de terceiros.
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Bens oriundos de convênios e termos com fundações de apoio seguem o |
+| guia próprio da DIPA para incorporação patrimonial. Na dúvida sobre a |
+| titularidade, relacione o bem como de terceiros e descreva a origem; |
+| não lance tombamento de fundação no levantamento da UFPB. |
++-----------------------------------------------------------------------+
+
+9.6 Sala sem bens e sala inacessível
+
+- Sala sem bens. Se a localidade não tem nenhum bem permanente,
+ registre a constatação no relatório da comissão. Um levantamento
+ vazio não é necessário, mas a ausência deve ser justificada para que
+ a sala não pareça esquecida.
+
+- Sala inacessível. Registre o motivo, a data da tentativa e o
+ responsável pela chave. Comunique ao dirigente e à DIPA; a sala não
+ pode ficar fora do inventário.
+
+10 Gerenciar levantamentos cadastrados
+
+Levantamentos podem ser listados, visualizados, alterados enquanto
+estiverem em aberto e removidos; depois de finalizados, só a área
+central de patrimônio pode reabri-los.
+
+10.1 Listar levantamentos
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Levantamento Patrimonial › Listar Levantamentos
+
+Informe a unidade responsável (ou use a lupa) e clique em Buscar
+Levantamentos. A lista Levantamentos Cadastrados mostra número/ano,
+local, finalidade, descrição e usuário, com três ícones de ação.
+
+Figura 12 – Lista de levantamentos cadastrados de uma unidade
+
+[Lista de levantamentos cadastrados de uma unidade]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Quadro 18 – Ações disponíveis na lista de levantamentos
+
+ -----------------------------------------------------------------------
+ Ícone Ação Observação
+ --------- ------------------ ------------------------------------------
+ Lupa Visualizar Abre o comprovante, com os links Lista de
+ Levantamento Levantamentos e Novo Levantamento.
+
+ Lápis Alterar Reabre o formulário para incluir, alterar
+ Levantamento ou remover bens. Disponível enquanto o
+ levantamento estiver em aberto ou
+ liberado.
+
+ Lixeira Remover Exclui o levantamento inteiro após a
+ Levantamento confirmação Deseja realmente remover o
+ levantamento? Esta operação é
+ irreversível.
+ -----------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Item 6.1.2.
+
+Figura 13 – Confirmação da remoção de um levantamento
+
+[Confirmação da remoção de um levantamento]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| A remoção é irreversível e apaga todos os bens lançados naquela |
+| localidade. Para corrigir um ou dois bens, use Alterar Levantamento. |
+| Remova apenas levantamentos duplicados ou cadastrados na unidade |
+| errada. |
++-----------------------------------------------------------------------+
+
+10.2 Continuar um levantamento em aberto
+
+Na lista, clique em Alterar Levantamento no registro em aberto. Os bens
+gravados com Gravar e Continuar ou Gravar e Sair estarão na lista Bens
+Informados. Prossiga com o lançamento e finalize ao concluir a sala.
+
+10.3 Consultar por local e por unidade
+
+Na tela inicial do Levantamento Patrimonial, Listar Bens dos
+Levantamentos por Local abre a busca Buscar Bens dos Levantamentos:
+escolha a localidade e clique em Buscar. Os locais disponíveis dependem
+da unidade de lotação de quem consulta. Listar Bens dos Levantamentos da
+Unidade apresenta o comprovante consolidado de todos os bens levantados
+na unidade.
+
+Figura 14 – Busca dos bens levantados em uma localidade
+
+[Busca dos bens levantados em uma localidade]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Figura 15 – Comprovante por local, com bens inventariados e bens não
+cadastrados
+
+[Comprovante por local, com bens inventariados e bens não cadastrados]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Esse comprovante já antecipa parte do processamento: separa os Bens
+Inventariados, isto é, os lançados que pertencem à unidade, dos Bens não
+Cadastrados, que foram lançados mas não constam da carga. Bens de
+terceiros aparecem com a indicação "(BEM DE TERCEIRO)" ao lado do
+tombamento.
+
+10.4 Menu Levantamento Patrimonial e pendências
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Levantamento Patrimonial › Menu Levantamento Patrimonial
+
+O menu lista as Unidades com Levantamentos Cadastrados e a quantidade de
+bens lançados em cada uma. Para a DIPA, é o painel de acompanhamento do
+inventário: permite comparar o número de bens lançados com a carga e
+cobrar as unidades sem levantamento. Algumas instâncias oferecem ainda a
+Lista de Locais com Pendências de Levantamento da Unidade, que mostra as
+salas ainda sem levantamento e permite iniciar o cadastro por ali.
+
+10.5 Reabrir um levantamento finalizado
+
+Depois de finalizado, o levantamento não é editado pelo agente local. Se
+for preciso incluir ou retirar bens, a unidade solicita a reabertura à
+área central de patrimônio, em geral por chamado patrimonial com o
+motivo. A reabertura só é possível enquanto o calendário do inventário
+estiver aberto.
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Pedidos de reabertura são dirigidos à DIPA, com número do |
+| levantamento, localidade e motivo. Após o prazo de cadastro fixado na |
+| portaria, correções passam a ser tratadas como regularização no |
+| processamento. |
++-----------------------------------------------------------------------+
+
+Parte IV Processamento e encerramento
+
+Como o SIPAC cruza os levantamentos com a carga patrimonial, como ler os
+relatórios e como cada divergência é tratada até a conciliação contábil.
+
+11 Processar o levantamento
+
+12 Relatórios do levantamento
+
+13 Tratamento das divergências
+
+14 Encerramento do inventário
+
+11 Processar o levantamento
+
+O processamento confronta cada levantamento finalizado com o cadastro e
+separa os bens em grupos; a partir dessa tela, a DIPA cadastra bens
+antigos e transfere, em lote, os bens encontrados fora da unidade de
+registro.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| O processamento é operação de Gestor de Patrimônio Global ou de |
+| Unidade Gestora. O agente local não a executa, mas precisa |
+| entendê-la: é ela que transforma o levantamento em correção do |
+| cadastro. |
++-----------------------------------------------------------------------+
+
+11.1 Selecionar o levantamento
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Levantamento Patrimonial › Processar Levantamento Patrimonial
+
+1. A tela Unidades com Levantamentos Cadastrados mostra cada unidade e
+ a quantidade de bens lançados. Clique em Selecionar Levantamento na
+ unidade desejada.
+
+2. Na lista Levantamentos Cadastrados da unidade (número/ano, local,
+ finalidade, descrição e usuário), clique em Processar Levantamento.
+
+Figura 16 – Levantamentos cadastrados de uma unidade, prontos para
+processamento
+
+[Levantamentos cadastrados de uma unidade, prontos para processamento]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+11.2 Ler o resultado
+
+O sistema exibe o Comprovante do Levantamento Patrimonial Nº x/aaaa
+organizado em grupos. Cada grupo indica uma situação e uma providência
+diferente.
+
+Figura 17 – Resultado do processamento: bens não cadastrados, bens com
+divergência de localidade e bens não inventariados
+
+[Resultado do processamento: bens não cadastrados, bens com divergência
+de localidade e bens não inventariados]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Quadro 19 – Grupos do resultado do processamento
+
+ -----------------------------------------------------------------------
+ Grupo Significado Providência
+ ------------------ ----------------------------- ----------------------
+ Bens Não Lançados no levantamento sem Pesquisar a origem. Se
+ Cadastrados correspondência no cadastro: for bem da instituição
+ número inexistente, bem anterior ao sistema,
+ antigo nunca migrado ou bem Cadastrar Bem Antigo
+ sem tombamento. pelo ícone da linha.
+
+ Bens com Encontrados nesta localidade, Transferir Bens com
+ Divergência de mas registrados em outra Divergência de
+ Localidade unidade, agrupados pela Localidade (seção
+ unidade de registro. 11.3).
+
+ Bens Não Registrados na carga e não Verificar se foram
+ Inventariados lançados no levantamento. O lançados em outra
+ estado aparece como sala. Persistindo,
+ INDEFINIDO. seguir o capítulo 13.
+ -----------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Item 6.1.4.
+
+Figura 18 – O que o processamento revela e a providência para cada
+resultado
+
+[O que o processamento revela e a providência para cada resultado]
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+11.3 Transferir bens com divergência de localidade
+
+No rodapé do resultado, o botão Transferir Bens com Divergência de
+Localidade abre a tela Movimentação dos Bens Avulsos, que regulariza a
+carga sem exigir que cada bem seja transferido manualmente.
+
+1. Na lista Bens Avulsos, marque os bens a transferir. Cada linha
+ mostra tombamento, denominação, marca, tipo de tombamento, estado e
+ localização atual. O número do tombamento, em azul, abre o histórico
+ completo do bem.
+
+2. Em Informações referentes à nova Localização dos Bens, escolha a
+ Unidade de Origem. A Unidade de Destino é a do levantamento e vem
+ preenchida.
+
+3. Decida o termo de responsabilidade: marque Transferir para um Termo
+ de Responsabilidade já existente ou use Cadastrar Novo Termo.
+
+4. Clique em Transferir Bens. O sistema confirma com Operação realizada
+ com sucesso! e mostra a movimentação gerada (número/ano, data,
+ termo, origem, destino e bens).
+
+5. Para transferir outros bens do mesmo levantamento, use Transferir
+ Bens com Divergência de Localidade novamente; para seguir, Processar
+ Outro Levantamento.
+
+Figura 19 – Movimentação dos bens avulsos, com seleção dos bens e da
+unidade de origem
+
+[Movimentação dos bens avulsos, com seleção dos bens e da unidade de
+origem]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Figura 20 – Confirmação da transferência, com os dados da movimentação e
+do termo
+
+[Confirmação da transferência, com os dados da movimentação e do termo]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| ATENÇÃO |
+| |
+| Transfira apenas bens cuja presença na sala foi confirmada |
+| fisicamente. Uma faixa de tombamento lançada sem conferência pode |
+| trazer para a unidade bens que estão em outro prédio. |
++-----------------------------------------------------------------------+
+
+12 Relatórios do levantamento
+
+Três relatórios sustentam a análise do inventário: Dados do
+Levantamento, para examinar um levantamento por tipo de situação; Acervo
+Patrimonial Levantado, para ver o que foi e o que não foi inventariado;
+e Bens Não Inventariados, para listar as faltas de um período.
+
+12.1 Dados do Levantamento
+
+ CAMINHO SIPAC › Patrimônio Móvel › Relatórios › Levantamento
+ Patrimonial › Dados do Levantamento
+
+Figura 21 – Critérios do relatório Dados do Levantamento Patrimonial
+
+[Critérios do relatório Dados do Levantamento Patrimonial]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Informe o Número/Ano do levantamento ou, alternativamente, o Período do
+Levantamento e a Unidade. Ao preencher número/ano, os demais filtros são
+desabilitados. Escolha o Tipo do Relatório e o Formato (HTML, PDF, DOC
+ou XLS) e clique em Buscar Levantamentos; na listagem, selecione o
+levantamento.
+
+Quadro 20 – Tipos do relatório Dados do Levantamento
+
+ ------------------------------------------------------------------------
+ Tipo O que lista Uso no inventário
+ --------------------- ---------------------------- ---------------------
+ Todos os Bens do Todos os grupos, com totais Visão completa de uma
+ Levantamento localidade
+
+ Bens Inventariados Bens lançados que pertencem Base do relatório
+ à unidade sintético
+
+ Bens Não Bens da carga não lançados Ponto de partida da
+ Inventariados busca dirigida
+
+ Bens Não Encontrados Itens lançados sem Pesquisa de origem e
+ correspondência no cadastro, incorporação
+ como bens sem tombamento ou 
+ sem unidade responsável 
+
+ Bens Avulsos Bens lançados que estão Transferências a
+ registrados em outra unidade promover
+
+ Bens Bens lançados que já constam Alerta: baixa
+ Alienados/Baixados como baixados indevida ou plaqueta
+ reaproveitada
+ ------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Item 6.2.1.
+
+Figura 22 – Relatório Dados do Levantamento Patrimonial, com bens
+inventariados, avulsos e não encontrados
+
+[Relatório Dados do Levantamento Patrimonial, com bens inventariados,
+avulsos e não encontrados]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| BOA PRÁTICA |
+| |
+| Emita em XLS quando for consolidar números de várias localidades no |
+| relatório sintético. Os totais por grupo de material e os valores |
+| unitários vêm prontos para soma. |
++-----------------------------------------------------------------------+
+
+12.2 Acervo Patrimonial Levantado
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Relatórios › Acervo Patrimonial Levantado
+
+A Unidade Gestora é obrigatória; unidade, localidade, finalidade, grupo
+de material e período são filtros opcionais. Clique em Buscar, e na
+lista Levantamentos Encontrados use Emitir Relatório de Bens Levantados.
+
+Figura 23 – Opções de busca do relatório Acervo Patrimonial Levantado
+
+[Opções de busca do relatório Acervo Patrimonial Levantado]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Figura 24 – Relatório Acervo Patrimonial Levantado de uma localidade
+
+[Relatório Acervo Patrimonial Levantado de uma localidade]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
++-----------------------------------------------------------------------+
+| NO SISTEMA |
+| |
+| O relatório de uma localidade compara aquela sala com toda a carga da |
+| unidade. No exemplo, um laboratório com 2 bens inventariados mostra |
+| 3.727 não inventariados, que são os bens das demais salas. Leia a |
+| lista de não inventariados somente depois que todas as localidades da |
+| unidade tiverem levantamento finalizado. |
++-----------------------------------------------------------------------+
+
+12.3 Bens Não Inventariados
+
+ CAMINHO SIPAC › Patrimônio Móvel › Levantamento Patrimonial ›
+ Relatórios › Bens Não Inventariados
+
+O relatório considera todos os levantamentos de um período e lista os
+bens que não apareceram em nenhum deles. Filtros: Período do
+Levantamento (obrigatório), Finalidade, Unidade, Não Exibir Bens de
+Terceiros e Agrupar por Grupo de Material ou Unidade/Localidade. Clique
+em Gerar Relatório.
+
+Figura 25 – Critérios do Relatório de Bens Não Inventariados
+
+[Critérios do Relatório de Bens Não Inventariados]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+Figura 26 – Relatório de Bens Não Inventariados agrupado por grupo de
+material
+
+[Relatório de Bens Não Inventariados agrupado por grupo de material]
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI.
+
+O número do tombamento, em azul, abre o Histórico de um Bem, com
+movimentações, termos e ajustes contábeis. Use o histórico para
+descobrir a última localidade registrada e o último responsável antes de
+iniciar a busca.
+
++-----------------------------------------------------------------------+
+| NA UFPB |
+| |
+| Para o inventário anual, emita o relatório com o período integral da |
+| conferência, a finalidade Inventário, a opção Não Exibir Bens de |
+| Terceiros marcada e agrupamento por Unidade/Localidade. Assim, cada |
+| unidade recebe sua lista organizada por sala. |
++-----------------------------------------------------------------------+
+
+13 Tratamento das divergências
+
+Toda situação encontrada em campo cai em uma de seis categorias, e cada
+categoria tem um registro próprio no SIPAC, um responsável e um desfecho
+definido.
+
+Quadro 21 – Matriz de tratamento das divergências
+
+ --------------------------------------------------------------------------
+ Situação Registro no SIPAC Responsável Desfecho
+ ----------------- ------------------- ------------- ----------------------
+ Bem localizado na Tombamento lançado APL Nenhum. Se a sala
+ unidade de na sala, com estado divergir, alterar a
+ registro localidade do bem
+
+ Bem localizado em Tombamento lançado DIPA Transferência pelo
+ outra unidade normalmente processamento e novo
+ termo
+
+ Plaqueta caída, Lançado como bem APL e DIPA 2ª via da etiqueta
+ número localizado 
+ identificado 
+
+ Bem da UFPB sem Bem sem tombamento, DIPA Associação ao
+ identificação com número de série tombamento ou cadastro
+ de bem antigo
+
+ Bem da carga não Nada a lançar; DIPA e Busca, notificação,
+ encontrado aparece em Bens Não autoridade apuração e, se for o
+ Inventariados caso, baixa
+
+ Bem de terceiros Não lançar; relação DIPA Incorporação,
+ à parte devolução ou
+ regularização
+ --------------------------------------------------------------------------
+
+Fonte: Manual de Inventário Anual de Bens Móveis (UFMA, 2026), adaptado
+ao SIPAC e à estrutura da UFPB.
+
+13.1 Antes de declarar um bem não localizado
+
+1. Confirme que todas as salas da unidade têm levantamento finalizado.
+
+2. Consulte o Histórico de um Bem para identificar a última localidade,
+ o último termo e movimentações recentes.
+
+3. Verifique se o bem foi lançado em outra unidade (ele aparecerá como
+ avulso lá) ou se há transferência pendente de recebimento.
+
+4. Compare as características do bem com os bens sem tombamento da
+ unidade. Havendo compatibilidade, associe o tombamento e peça a 2ª
+ via da etiqueta.
+
+5. Verifique termos de acautelamento e saídas para manutenção.
+
+13.2 Apuração e baixa
+
+Figura 27 – Etapas da apuração dos bens não localizados
+
+[Etapas da apuração dos bens não localizados]
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+Esgotada a busca, a DIPA notifica o responsável pela carga e concede
+prazo para manifestação. Persistindo a falta, dá ciência ao dirigente e
+submete o caso à autoridade competente, que decide sobre a apuração de
+responsabilidade. Autorizada a baixa, ela é feita no SIPAC e o processo
+segue à Contabilidade com o termo de baixa, para o ajuste contábil
+correspondente.
+
++-----------------------------------------------------------------------+
+| BASE NORMATIVA |
+| |
+| A apuração segue a Lei nº 9.784/1999 e as normas disciplinares |
+| aplicáveis. O levantamento patrimonial é a prova documental da falta: |
+| por isso a importância de que cada sala tenha levantamento finalizado |
+| e comprovante anexado ao processo. |
++-----------------------------------------------------------------------+
+
+13.3 Bens inservíveis identificados no levantamento
+
+Bens lançados como ociosos ou defeituosos formam a lista de partida do
+desfazimento. A comissão de avaliação classifica cada bem segundo o
+Decreto nº 12.785/2025 (ocioso, recuperável, antieconômico ou
+irrecuperável) e propõe a destinação: redistribuição interna, cessão,
+transferência, alienação ou, para os irrecuperáveis, descarte
+ambientalmente adequado.
+
+14 Encerramento do inventário
+
+O inventário da unidade termina com os relatórios da comissão anexados
+ao processo SEI; o da instituição, com o relatório geral aprovado e a
+conciliação contábil.
+
+14.1 Conteúdo do processo SEI da unidade
+
+- Ato de designação da comissão inventariante.
+
+- Comprovantes do levantamento de cada localidade, em PDF.
+
+- Relatório sintético do inventário (Anexo E) e relatório consolidado,
+ com a análise da comissão.
+
+- Relação de bens não localizados (Anexo C) e de bens sem tombamento e
+ de terceiros (Anexo D).
+
+- Relação de bens para 2ª via de etiqueta.
+
+- Ficha de identificação das localidades e responsáveis.
+
+14.2 Indicadores do inventário
+
+Os indicadores abaixo permitem comparar unidades e exercícios.
+Calcule-os a partir dos relatórios do SIPAC e registre-os no relatório
+sintético.
+
+Quadro 22 – Indicadores recomendados
+
+ -----------------------------------------------------------------------
+ Indicador Cálculo Leitura
+ ------------------- ---------------------------- ----------------------
+ Cobertura de Localidades com levantamento Deve chegar a 100%
+ localidades finalizado ÷ localidades antes do processamento
+ ativas 
+
+ Taxa de localização Bens inventariados ÷ bens da Quanto da carga foi
+ carga encontrado
+
+ Taxa de divergência Bens avulsos ÷ bens lançados Movimentações feitas
+ de localidade fora do sistema
+
+ Bens sem Bens sem tombamento ÷ bens Necessidade de 2ª via
+ identificação lançados e de pesquisa de
+ origem
+
+ Bens inservíveis Bens ociosos e defeituosos ÷ Volume para a comissão
+ bens inventariados de desfazimento
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+14.3 Consolidação, aprovação e conciliação
+
+A DIPA consolida os resultados das unidades no relatório geral do
+inventário, com as inconsistências identificadas e as providências
+adotadas. A autoridade máxima aprova o relatório ou o devolve para
+ajustes. A Contabilidade compara os saldos por grupo de material do
+relatório com os registros do SIAFI e registra os ajustes decorrentes
+das baixas e reclassificações. Encerrado o ciclo, a DIPA emite os novos
+termos de responsabilidade das unidades regularizadas.
+
+Parte V Apoio ao usuário
+
+Boas práticas, erros que mais geram retrabalho, respostas às dúvidas
+frequentes e o vocabulário do levantamento patrimonial.
+
+15 Boas práticas e erros comuns
+
+16 Perguntas frequentes
+
+17 Glossário
+
+15 Boas práticas e erros comuns
+
+A maior parte do retrabalho do inventário vem de três falhas: localidade
+errada, levantamento finalizado antes da hora e bem de outra unidade
+deixado de fora.
+
+15.1 Boas práticas
+
+- Uma sala, um levantamento. Nunca reúna salas diferentes em um só
+ registro.
+
+- Gere o relatório de inventário ordenado por localidade no dia em que
+ a conferência começa.
+
+- Leve a ficha impressa mesmo usando leitor: ela registra o que o
+ sistema não aceita no momento.
+
+- Grave a cada bloco de bens e antes de qualquer interrupção.
+
+- Avalie o estado bem a bem; não aceite o valor padrão do campo.
+
+- Fotografe bens sem plaqueta, números de série e plaquetas antigas.
+
+- Antes de finalizar, confira a quantidade de bens lançados com a
+ ficha.
+
+- Guarde o comprovante em PDF de cada localidade, nomeado de forma
+ padronizada.
+
+- Só leia a lista de não inventariados depois que todas as salas
+ estiverem finalizadas.
+
+15.2 Erros comuns e como evitá-los
+
+Quadro 23 – Erros frequentes no levantamento
+
+ ------------------------------------------------------------------------
+ Erro Consequência Como evitar
+ --------------------- ------------------------- ------------------------
+ Lançar bens na Divergências artificiais Conferir a localidade no
+ localidade errada e movimentações bloco 2 antes do
+ desnecessárias primeiro bem
+
+ Não lançar bem de Bem segue "não Lançar todo tombamento
+ outra unidade localizado" na origem e encontrado, sem filtrar
+ sem responsável no pela lista
+ destino 
+
+ Finalizar com a sala Necessidade de reabertura Usar Gravar e Continuar
+ incompleta pela DIPA até a conferência final
+
+ Registrar plaqueta Duplicidade de bens e Recuperar o número por
+ caída como sem falsa falta foto, termo ou histórico
+ tombamento 
+
+ Registrar plaqueta Bem antigo segue fora da Pesquisar em
+ antiga como sem carga Bem/Descritor
+ tombamento 
+
+ Usar faixa de Bens de outras salas Conferir fisicamente
+ tombamento sem trazidos para esta antes de lançar a faixa
+ conferir cada número 
+
+ Deixar o estado em Perda da informação para Escolher o estado a cada
+ "Em uso" por padrão o desfazimento bem
+
+ Remover levantamento Perda de todos os bens Usar Alterar
+ para corrigir um bem lançados Levantamento
+
+ Ler não inventariados Falsos faltantes e Aguardar 100% de
+ antes do fim notificações indevidas cobertura de localidades
+ ------------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+16 Perguntas frequentes
+
+Respostas diretas às dúvidas que mais chegam à Divisão de Patrimônio
+durante o inventário.
+
+01 Encontrei um bem que não está na lista da minha sala. Lanço?
+
+ Sim. Lance todo tombamento encontrado. O processamento indica a que
+ unidade ele pertence e a DIPA faz a transferência.
+
+02 Um bem da lista não está na sala. O que faço no SIPAC?
+
+ Nada. Anote "não localizado" na ficha e no Anexo C. O bem aparecerá em
+ Bens Não Inventariados se não for lançado em nenhuma outra sala.
+
+03 Posso fazer o levantamento de várias salas em um só registro?
+
+ Não. O levantamento é por localidade. Misturar salas impede a correção
+ de localização dos bens.
+
+04 A sala não existe como localidade no SIPAC. E agora?
+
+ Cadastre a localidade antes do levantamento, com nome, endereço e
+ responsável, ou solicite o cadastro à DIPA. Use "Informar uma Nova
+ Localidade" apenas em último caso.
+
+05 O bem tem só a plaqueta antiga. Como lanço?
+
+ Pesquise o número em Bem/Descritor. Se o sistema não encontrar, anote
+ na ficha e comunique à DIPA; não registre como bem sem tombamento.
+
+06 A plaqueta caiu, mas sei o número. Lanço como sem tombamento?
+
+ Não. Lance o número como bem localizado e peça a 2ª via da etiqueta.
+
+07 Posso usar a faixa de tombamento em uma sala de aula com 50 cadeiras?
+
+ Pode, desde que cada número do intervalo tenha sido conferido
+ fisicamente na sala.
+
+08 Qual a diferença entre Gravar e Continuar e Finalizar Levantamento?
+
+ Gravar salva e mantém o levantamento aberto para edição. Finalizar
+ encerra, gera o comprovante e impede novas alterações pelo agente
+ local.
+
+09 Finalizei com erro. Perdi o levantamento?
+
+ Não. Solicite a reabertura à DIPA dentro do prazo do inventário,
+ informando número do levantamento, localidade e motivo.
+
+10 Removi um levantamento por engano. Dá para recuperar?
+
+ Não. A remoção é irreversível. Cadastre novamente a localidade a
+ partir da ficha de campo.
+
+11 Notebook acautelado com servidor em trabalho externo entra no
+levantamento?
+
+ Sim. Confira pelo termo de acautelamento vigente e pela apresentação
+ do bem pelo detentor, e lance na localidade de registro.
+
+12 Equipamento comprado por projeto de fundação está no meu laboratório.
+Lanço?
+
+ Não como bem da UFPB. Relacione-o como bem de terceiros, com a origem,
+ para que a DIPA defina a providência.
+
+13 Quem pode cadastrar levantamento?
+
+ Servidor com perfil de Gestor de Patrimônio Local na unidade,
+ atribuído pela DIPA, ou a própria DIPA com perfil global.
+
+14 O relatório da minha sala mostra milhares de bens não inventariados.
+Algo deu errado?
+
+ Não. O relatório de uma localidade compara a sala com toda a carga da
+ unidade. Os demais bens aparecem até que as outras salas sejam
+ levantadas.
+
+15 Quem assina o resultado?
+
+ O Gestor de Patrimônio Local autentica a finalização no SIPAC; a
+ comissão assina as fichas e os relatórios anexados ao processo SEI.
+
+17 Glossário
+
+ -----------------------------------------------------------------------
+ Termo Definição
+ --------------------- -------------------------------------------------
+ Agente Patrimonial Servidor designado para responder pela gestão
+ Local (APL) patrimonial de uma unidade, com perfil de Gestor
+ de Patrimônio Local no SIPAC.
+
+ Bem avulso Bem lançado em um levantamento, mas registrado em
+ outra unidade. Equivale a bem com divergência de
+ localidade.
+
+ Bem de terceiros Bem em uso na instituição que não integra seu
+ patrimônio: projetos executados por fundações,
+ cessões, doações não incorporadas.
+
+ Bem inventariado Bem lançado no levantamento e registrado na
+ própria unidade.
+
+ Bem não cadastrado Item lançado no levantamento sem correspondência
+ no cadastro patrimonial.
+
+ Bem não inventariado Bem registrado na carga da unidade e não lançado
+ em nenhum levantamento do período.
+
+ Bem sem tombamento Bem da instituição que perdeu a identificação e
+ não pôde ser associado a um item da carga.
+
+ Carga patrimonial Conjunto de bens sob responsabilidade de uma
+ unidade ou servidor, formalizado em termo de
+ responsabilidade.
+
+ Comissão Grupo de servidores designado para conferir os
+ inventariante bens e elaborar os relatórios do inventário.
+
+ Comprovante do Documento emitido pelo SIPAC ao finalizar ou
+ levantamento visualizar um levantamento, com a lista de bens e
+ seus estados.
+
+ Descritor Atributo cadastrado para um grupo de material,
+ usado na busca por Bem/Descritor, que inclui o
+ tombamento legado.
+
+ Estado do bem Condição física e de uso informada no
+ levantamento: em uso, ocioso ou defeituoso,
+ conforme parametrização.
+
+ Finalidade do Motivo do levantamento: inventário, conferência,
+ levantamento levantamento, passagem de cargo.
+
+ Localidade Sala ou parte de uma sala de uma unidade,
+ cadastrada no SIPAC, onde os bens ficam alocados.
+
+ Processamento Operação da área central que confronta o
+ levantamento com a carga e permite transferências
+ e cadastros.
+
+ Termo de Documento que vincula os bens a uma unidade e ao
+ responsabilidade seu responsável.
+
+ Tombamento Número patrimonial único atribuído ao bem na
+ incorporação, impresso na plaqueta com código de
+ barras.
+
+ Tombamento legado Número de identificação anterior ao sistema
+ atual, preservado no cadastro do bem.
+
+ Unidade gestora Unidade com autonomia de gestão patrimonial sobre
+ si e suas subordinadas.
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+Anexos
+
+Formulários, listas de verificação e material de consulta rápida para
+uso em campo e na DIPA.
+
+A Checklist do Agente Patrimonial Local
+
+B Ficha de levantamento por localidade
+
+C Relação de bens não localizados
+
+D Relação de bens sem tombamento e de terceiros
+
+E Modelo de relatório sintético
+
+F Mapa de caminhos no SIPAC
+
+G Parametrização local: verificações da DIPA
+
+H Referências
+
+A Checklist do Agente Patrimonial Local
+
+ -----------------------------------------------------------------------
+ Fase Item Feito
+ ----------- ------------------------------------------------- ---------
+ Antes Perfil de Gestor de Patrimônio Local ativo no ☐
+ SIPAC 
+
+ Antes Transferências pendentes recebidas no SIPAC ☐
+
+ Antes Localidades da unidade revisadas, ativas e com ☐
+ responsável 
+
+ Antes Relatório de inventário emitido, ordenado por ☐
+ unidade e localidade 
+
+ Antes Fichas impressas, uma por localidade ☐
+
+ Em campo Todas as salas percorridas, inclusive depósitos e ☐
+ ambientes externos 
+
+ Em campo Estado avaliado bem a bem ☐
+
+ Em campo Bens sem plaqueta fotografados, com número de ☐
+ série anotado 
+
+ Em campo Bens de terceiros relacionados à parte, com ☐
+ origem 
+
+ Em campo Fichas assinadas por quem levantou e por quem ☐
+ conferiu 
+
+ No SIPAC Um levantamento por localidade, com finalidade ☐
+ Inventário 
+
+ No SIPAC Descrição com portaria e processo SEI ☐
+
+ No SIPAC Quantidade de bens lançados conferida com a ficha ☐
+
+ No SIPAC Levantamentos finalizados e comprovantes salvos ☐
+ em PDF 
+
+ Depois Comprovantes e relações anexados ao processo SEI ☐
+
+ Depois Pedidos de 2ª via de etiqueta encaminhados ☐
+ -----------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+B Ficha de levantamento por localidade
+
+Preencha uma ficha por localidade. Use a coluna "Situação" com as
+siglas: L localizado, OU de outra unidade, PC plaqueta caída (número
+identificado), LG tombamento legado, ST sem tombamento.
+
+ -----------------------------------------------------------------------
+ Campo Preenchimento
+ ------------------------ ----------------------------------------------
+ Unidade / sigla 
+
+ Localidade (nome e 
+ código SIPAC) 
+
+ Endereço (prédio, bloco, 
+ andar, sala) 
+
+ Agente Patrimonial Local 
+ / SIAPE 
+
+ Data da conferência 
+
+ Finalidade do local ( ) Ensino ( ) Pesquisa ( ) Extensão ( )
+ Administração
+ -----------------------------------------------------------------------
+
+ --------------------------------------------------------------------------------
+ Tombamento Tomb. Descrição detalhada Marca / nº Estado Situação
+ legado de série 
+ ------------ --------- ------------------------ ------------ -------- ----------
+
+ --------------------------------------------------------------------------------
+
+ ----------------------------------- -----------------------------------
+ Responsável pelo levantamento (nome Responsável pela conferência (nome
+ e SIAPE) e SIAPE)
+
+ ----------------------------------- -----------------------------------
+
+C Relação de bens não localizados
+
+ -----------------------------------------------------------------------
+ Campo Preenchimento
+ ------------------------ ----------------------------------------------
+ Unidade / sigla 
+
+ Localidade (nome e 
+ código SIPAC) 
+
+ Endereço (prédio, bloco, 
+ andar, sala) 
+
+ Agente Patrimonial Local 
+ / SIAPE 
+
+ Data da conferência 
+ -----------------------------------------------------------------------
+
+ -----------------------------------------------------------------------------
+ Tombamento Descrição (conforme Última Providências de Resultado
+ relatório) localidade busca 
+ registrada 
+ ------------ --------------------- -------------- --------------- -----------
+
+ -----------------------------------------------------------------------------
+
+ ----------------------------------- -----------------------------------
+ Responsável pelo levantamento (nome Responsável pela conferência (nome
+ e SIAPE) e SIAPE)
+
+ ----------------------------------- -----------------------------------
+
+D Relação de bens sem tombamento e de terceiros
+
+ -----------------------------------------------------------------------
+ Campo Preenchimento
+ ------------------------ ----------------------------------------------
+ Unidade / sigla 
+
+ Localidade (nome e 
+ código SIPAC) 
+
+ Endereço (prédio, bloco, 
+ andar, sala) 
+
+ Agente Patrimonial Local 
+ / SIAPE 
+
+ Data da conferência 
+
+ Finalidade do local ( ) Ensino ( ) Pesquisa ( ) Extensão ( )
+ Administração
+ -----------------------------------------------------------------------
+
+ -------------------------------------------------------------------------
+ Tipo (ST Descrição detalhada Marca / Nº de Origem (para Qtd.
+ ou BT) modelo série BT) 
+ -------- ---------------------- ----------- --------- ------------ ------
+
+ -------------------------------------------------------------------------
+
+ST: bem da UFPB sem tombamento. BT: bem de terceiros. Na origem, indique
+"Projeto + financiador", "Doação de servidor", "Cessão" ou
+"Desconhecida".
+
+ ----------------------------------- -----------------------------------
+ Responsável pelo levantamento (nome Responsável pela conferência (nome
+ e SIAPE) e SIAPE)
+
+ ----------------------------------- -----------------------------------
+
+E Modelo de relatório sintético
+
+O relatório sintético apresenta, em uma página, os números do inventário
+da unidade. Ele acompanha o relatório consolidado, em que a comissão
+descreve a metodologia, as dificuldades e as recomendações.
+
+ ------------------------------------------------------------------------
+ Item Quantidade Valor (R$)
+ ------------------------------------------ -------------- --------------
+ Localidades ativas da unidade –
+
+ Localidades com levantamento finalizado –
+
+ Bens na carga da unidade (relatório de 
+ inventário) 
+
+ Bens inventariados 
+
+ Bens não inventariados após busca 
+
+ Bens avulsos (de outras unidades) 
+ encontrados 
+
+ Bens sem tombamento –
+
+ Bens de terceiros –
+
+ Bens para 2ª via de etiqueta –
+
+ Bens ociosos 
+
+ Bens defeituosos 
+ ------------------------------------------------------------------------
+
+Conteúdo mínimo do relatório consolidado: identificação da unidade e da
+comissão; período dos trabalhos; metodologia; resultados com os
+indicadores do capítulo 14; dificuldades encontradas; recomendações;
+anexos.
+
+F Mapa de caminhos no SIPAC
+
+Caminhos conforme o Manual do Usuário SIPAC Patrimônio Móvel. Os nomes
+podem variar ligeiramente entre versões; procure pela última palavra do
+caminho.
+
+ ------------------------------------------------------------------------
+ Operação Caminho Perfil
+ ----------------- ------------------------------------------ -----------
+ Inventário da Portal Administrativo › Patrimônio › Local,
+ Unidade Inventário da Unidade usuário
+
+ Cadastrar Patrimônio Móvel › Cadastros › Localidade Global, UG
+ localidade › Cadastrar 
+
+ Listar/alterar Patrimônio Móvel › Cadastros › Localidade Global, UG
+ localidade › Listar/Alterar 
+
+ Cadastrar Patrimônio Móvel › Cadastros › Global, UG
+ finalidade Levantamento Patrimonial › Cadastrar 
+
+ Usuário do Patrimônio Móvel › Cadastros › Usuário do Global, UG
+ coletor Coletor de Dados › Cadastrar 
+
+ Cadastrar Patrimônio Móvel › Levantamento Local,
+ levantamento Patrimonial › Levantamento Patrimonial › Global, UG
+ Cadastrar Levantamento 
+
+ Cadastrar Portal Administrativo › Patrimônio › Local
+ levantamento Levantamento Patrimonial › Cadastrar 
+ (portal) Levantamento 
+
+ Listar Patrimônio Móvel › Levantamento Local,
+ levantamentos Patrimonial › Levantamento Patrimonial › Global, UG
+ Listar Levantamentos 
+
+ Menu do Patrimônio Móvel › Levantamento Global, UG
+ levantamento Patrimonial › Levantamento Patrimonial › 
+ Menu Levantamento Patrimonial 
+
+ Processar Patrimônio Móvel › Levantamento Global, UG
+ levantamento Patrimonial › Levantamento Patrimonial › 
+ Processar Levantamento Patrimonial 
+
+ Comissão de Patrimônio Móvel › Levantamento Global, UG
+ inventário Patrimonial › Cadastrar/Listar Comissão de 
+ Inventário 
+
+ Dados do Patrimônio Móvel › Relatórios › Global, UG
+ levantamento Levantamento Patrimonial › Dados do 
+ Levantamento 
+
+ Acervo levantado Patrimônio Móvel › Levantamento Global, UG
+ Patrimonial › Relatórios › Acervo 
+ Patrimonial Levantado 
+
+ Bens não Patrimônio Móvel › Levantamento Global, UG
+ inventariados Patrimonial › Relatórios › Bens Não 
+ Inventariados 
+
+ Histórico de um Patrimônio Móvel › Consultas › Bens › Global, UG,
+ bem Histórico de um Bem consulta
+ ------------------------------------------------------------------------
+
+Fonte: Manual do Usuário SIPAC: Patrimônio Móvel (UFG/PRODIRH), Parte
+VI. Partes VI, VII e IX; vídeos de treinamento da UFBA. UG: Gestor de
+Patrimônio da Unidade Gestora.
+
+G Parametrização local: verificações da DIPA
+
+Os manuais de referência descrevem o SIPAC em versões e instituições
+diferentes. Antes de cada inventário, a DIPA confere na instância da
+UFPB os pontos abaixo e atualiza este guia se algum comportamento for
+distinto.
+
+ ------------------------------------------------------------------------
+ Ponto a verificar Onde verificar Situação
+ ----------------------------- ------------------------------- ----------
+ Nomes e caminhos de menu Módulo Patrimônio Móvel e ☐
+ (Anexo F) Portal Administrativo 
+
+ Finalidades de levantamento Cadastros › Levantamento ☐
+ disponíveis Patrimonial 
+
+ Opções do campo Estado Atual Formulário de levantamento ☐
+ do Bem 
+
+ Busca por tombamento legado Formulário, com uma plaqueta ☐
+ em Bem/Descritor antiga conhecida 
+
+ Disponibilidade de Faixa de Formulário de levantamento ☐
+ Tombamento 
+
+ Exigência de senha ao Finalização de um levantamento ☐
+ finalizar de teste 
+
+ Aba ou opção para bens sem Formulário de levantamento ☐
+ tombamento 
+
+ Regra para localidades Cadastro de levantamento após ☐
+ criadas no exercício nova localidade 
+
+ Fluxo de reabertura de Chamado patrimonial e perfil ☐
+ levantamento finalizado global 
+
+ Serviço do Coletor de Superintendência de Tecnologia ☐
+ Patrimônio habilitado da Informação 
+ ------------------------------------------------------------------------
+
+Fonte: elaborado pela DIPA/PRA/UFPB com base nos manuais e normas
+citados.
+
+H Referências
+
+BRASIL. Lei nº 4.320, de 17 de março de 1964. Estatui normas gerais de
+direito financeiro.
+
+BRASIL. Decreto-Lei nº 200, de 25 de fevereiro de 1967. Dispõe sobre a
+organização da Administração Federal.
+
+BRASIL. Secretaria de Administração Pública. Instrução Normativa SEDAP
+nº 205, de 8 de abril de 1988.
+
+BRASIL. Lei nº 9.784, de 29 de janeiro de 1999. Regula o processo
+administrativo no âmbito da Administração Pública Federal.
+
+BRASIL. Lei nº 12.305, de 2 de agosto de 2010. Institui a Política
+Nacional de Resíduos Sólidos.
+
+BRASIL. Decreto nº 12.785, de 19 de dezembro de 2025. Dispõe sobre
+mecanismos para promoção da circularidade de bens móveis no âmbito da
+administração pública federal direta, autárquica e fundacional.
+Disponível em:
+https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12785.htm.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DE GOIÁS. Manual do Usuário SIPAC: Patrimônio
+Móvel. Goiânia: DMP/PROAD. Disponível em:
+https://files.cercomp.ufg.br/weby/up/452/o/SIPAC_Patrimonio_DMP.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DE GOIÁS. Manual Patrimônio Móvel, item 4.9
+Levantamento Patrimonial. Disponível em:
+https://files.cercomp.ufg.br/weby/up/355/o/Pagina_68_a_74_Manual_Patrimonio.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO MARANHÃO. Manual Gerenciamento de Bens Móveis:
+SIPAC. São Luís: CPAT, 2026. Disponível em:
+https://portalpadrao.ufma.br/ppgt/diretorias/coordenacao-de-patrimonio-cpat/inventario-anual-de-bens-moveis-2026-1/manual-sistema-sipac-gerenciamento-de-bens-moveis.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO MARANHÃO. Manual Inventário Anual de Bens
+Móveis. São Luís: CPAT, 2026. Disponível em:
+http://portalpadrao.ufma.br/ppgt/diretorias/coordenacao-de-patrimonio-cpat/inventario-anual-de-bens-moveis-2026-1/manual-procedimentos-de-inventario-na-ufma.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE. Levantamento Patrimonial:
+especificação de caso de uso do SIPAC. Natal: SINFO, 2006. Disponível
+em:
+https://wiki.dtic.ifpr.edu.br/lib/exe/fetch.php/desenvolvimento:especificacoes:sipac:patrimonio:casos_de_uso:gerencia:levantamento_patrimonial:levantamentopatrimonial.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE. Manuais do SIPAC: Módulo
+Patrimônio Móvel. Disponível em:
+https://docs.info.ufrn.br/doku.php?id=suporte%3Amanuais%3Asipac%3Apatrimonio_movel%3Alista.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO PIAUÍ. Wiki STI: manuais do SIPAC Patrimônio
+(Levantamento Patrimonial, Usuário do Coletor de Dados). Disponível em:
+https://wikisti.ufpi.br/doku.php?id=suporte%3Amanuais%3Asipac%3Apatrimonio%3Alista.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DE SERGIPE. Manual Levantamento Patrimonial: SIPAC
+Portal Administrativo. Disponível em:
+https://manuais.ufs.br/conteudo/55587-levantamento-patrimonial. Acesso
+em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO SUL E SUDESTE DO PARÁ. Cadastrar Levantamento
+Patrimonial. Disponível em:
+https://helpdesk.unifesspa.edu.br/wiki-unifesspa/cadastrar-levantamento-patrimonial/.
+Acesso em: out. 2026.
+
+INSTITUTO FEDERAL DO PARANÁ. Manual para cadastro de levantamento
+patrimonial: bens tombados e não localizados. 2018. Disponível em:
+https://ifpr.edu.br/wp-content/uploads/2018/10/MANUAL_Levantamento-patrimonial_bens-tombados-nao-localizados_BTNL_2018.pdf.
+Acesso em: out. 2026.
+
+INSTITUTO FEDERAL DE ALAGOAS. Dúvidas frequentes sobre o inventário
+patrimonial. Disponível em:
+https://www2.ifal.edu.br/o-ifal/administracao/patrimonio/arquivos-patrimonio/DvidasFrequentessobreoInventrioPatrimonial.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE DE BRASÍLIA. Plano de curso do Workshop do Inventário do
+Patrimônio Móvel. 2025. Disponível em:
+https://www.capacitacao.unb.br/images/2025-Workshop_do_Inventário-_Plano_de_Curso.pdf.
+Acesso em: out. 2026.
+
+UNIVERSIDADE FEDERAL DO CARIRI. Videoaula do SIPAC: Módulo de
+Patrimônio, Levantamento Patrimonial. DTI/UFCA.
+
+UNIVERSIDADE FEDERAL DA BAHIA. SIPAC Patrimônio Móvel: treinamento em
+ambiente treinamentosipac.ufba.br.
+
+UNIVERSIDADE FEDERAL DE SÃO JOÃO DEL-REI. Levantamento Patrimonial no
+SIPAC. Setor de Patrimônio, 2022.

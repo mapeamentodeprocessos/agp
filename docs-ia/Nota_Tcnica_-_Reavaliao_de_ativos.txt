@@ -1,0 +1,129 @@
+MINISTÉRIO DA EDUCAÇÃO
+ UNIVERSIDADE FEDERAL DA PARAÍBA
+
+ NORMA Nº 1 / 2023 - PRA - DP (11.01.08.02.07)
+
+ Nº do Protocolo: 23074.097786/2023-82
+ João Pessoa-PB, 02 de Outubro de 2023
+
+ Considerando o processo de convergência das Normas Brasileiras de Contabilidade aos padrões internacionais e que, por
+ meio de um acordo firmado com a Ifac, a autorização para a tradução, publicação e distribuição das normas internacionais e
+ demais pronunciamentos em formato eletrônico no Brasil foi concedida ao CFC, com a outorga dos direitos para tal, no
+ exercício de suas atribuições legais e regimentais e com base no disposto na alínea “f” do Art. 6º do Decreto-Lei n.º
+ 9.295/1946, alterado pela Lei n.º 12.249/2010, é informado que a seguinte Norma Brasileira de Contabilidade (NBC) foi
+ aprovada em seu Plenário, elaborada de acordo com a IPSAS 17 - Property, Plant, and Equipment, editada pelo
+ International Public Sector Accounting Standards Board da International Federation of Accountants (IPSASB/Ifac):
+ Com o intuito de atendimento aos órgãos externos e de controle, bem como propiciar que o ativo reflita a sua essência
+ econômica, segue as diretrizes estabelecidas pela NORMA BRASILEIRA DE CONTABILIDADE, NBC TSP 07, DE 22 DE
+ SETEMBRO DE 2017 - NBC TSP 07 - ATIVO IMOBILIZADO, a ser utilizada pela Universidade Federal da Paraíba:
+ Mensuração após o reconhecimento
+ A entidade deve escolher o modelo do custo ou o modelo da reavaliação do item como sua política contábil e deve
+ aplicar tal política para a classe inteira de ativos imobilizados.
+ Modelo do custo
+
+ Após o reconhecimento como ativo, o item do ativo imobilizado deve ser apresentado pelo custo menos qualquer
+ depreciação e perda por redução ao valor recuperável acumuladas.
+ Modelo da reavaliação
+ Após o reconhecimento como ativo, o item do ativo imobilizado cujo valor justo possa ser mensurado
+ confiavelmente deve ser apresentado pelo seu valor reavaliado, correspondente ao seu valor justo na data da
+ reavaliação menos qualquer depreciação e perda por redução ao valor recuperável acumuladas subsequentes. A
+ reavaliação deve ser realizada com suficiente regularidade para assegurar que o valor contábil do ativo não difira
+ materialmente daquele que seria determinado, utilizando-se seu valor justo na data das demonstrações contábeis.
+ O valor justo de terrenos e edificações é normalmente determinado a partir de evidências baseadas no mercado, por meio
+ de avaliações. O valor justo de itens de instalações e equipamentos é geralmente o seu valor de mercado determinado por
+ avaliação. A avaliação do valor de ativo é normalmente feita por avaliadores profissionalmente qualificados, que ostentam
+ qualificação profissional reconhecida e relevante. Para diversos ativos, o valor justo é prontamente determinável com
+ referência a preços cotados em mercado ativo e líquido. Por exemplo, preços correntes de mercado podem normalmente
+ ser obtidos para terrenos, edificação não especializada, veículos e diversos outros tipos de instalações e equipamentos.
+ Para certos ativos públicos, pode ser difícil estabelecer seus valores de mercado pela ausência de transações de mercado
+ para esses ativos. Algumas entidades do setor público podem possuir uma quantidade considerável de tais ativos.
+
+ Caso não haja nenhuma evidência disponível para determinar o valor de mercado em mercado ativo e líquido de item de
+ terrenos e edificações, o valor justo do item pode ser estabelecido com referência a outros itens com características
+ semelhantes, em circunstâncias e locais semelhantes. Por exemplo, o valor justo de terreno desocupado do Governo que
+ tenha sido mantido por um período no qual poucas transformações tenham ocorrido, pode ser estimado com referência ao
+ valor de mercado de terreno com características e topologia semelhantes em localização semelhante, na qual evidências de
+ mercado estejam disponíveis. No caso de edificações especializadas e outras estruturas feitas artesanalmente, o valor justo
+ pode ser estimado, utilizando-se o custo de reposição depreciado, ou o custo de restauração ou abordagem de unidades de
+ serviço (ver a NBC TSP 09). Em diversos casos, o custo de reposição depreciado de ativo pode ser estabelecido com
+ referência ao preço de compra de ativo similar com semelhante potencial de serviços remanescentes em mercado ativo e
+ líquido. Em alguns casos, o custo de reprodução de ativo vai ser o melhor indicador de seu custo de reposição. Por
+ exemplo, no caso de ocorrer uma perda, o edifício parlamentar pode ser reconstruído em vez de ser substituído com
+ acomodações alternativas, por conta da sua importância para a comunidade.
+ Caso não haja evidências baseadas no mercado do valor justo pelo fato da natureza especializada do item do ativo
+ imobilizado, a entidade pode precisar estimar o valor justo utilizando, por exemplo, custo de reprodução, custo de reposição
+ depreciado ou custo de restauração ou abordagem de unidades de serviço (ver a NBC TSP 09). O custo de reposição
+ depreciado de item do ativo imobilizado pode ser estabelecido com referência ao preço de mercado de compra dos
+ componentes utilizados para produzir o ativo ou um índice de preço para ativos iguais ou semelhantes, baseados no preço
+ de períodos passados. Quando o método do índice de preço é utilizado, um julgamento é requerido para determinar se a
+ tecnologia de produção mudou significativamente ao longo do período e se a capacidade do referido ativo é a mesma que a
+ do ativo sendo avaliado.
+ A frequência das reavaliações depende das mudanças no valor justo dos itens do ativo imobilizado que estão sendo
+ reavaliados. Quando o valor justo de ativo reavaliado difere, materialmente, do seu valor contábil, é necessária outra
+ reavaliação. Alguns itens do ativo imobilizado sofrem mudanças frequentes e significativas no seu valor justo, necessitando,
+ portanto, de reavaliação anual. Tais reavaliações frequentes são desnecessárias para itens do ativo imobilizado sem
+ variações significativas no seu valor justo. Em vez disso, pode ser necessário reavaliar o item apenas a cada três ou cinco
+ anos.
+ Quando o item do ativo imobilizado é reavaliado, o valor contábil do ativo deve ser ajustado para o valor reavaliado. Na data
+ da reavaliação, o ativo deve ser tratado de uma das seguintes formas:
+
+ (a) o valor contábil bruto deve ser ajustado de forma que seja consistente com a reavaliação do valor contábil do ativo. Por
+ exemplo, o valor contábil bruto pode ser ajustado em função dos dados de mercado observáveis, ou pode ser ajustado
+ proporcionalmente à variação no valor contábil. A depreciação acumulada à data da reavaliação deve ser ajustada para
+ igualar a diferença entre o valor contábil bruto e o valor contábil do ativo, após considerar as perdas por redução ao valor
+ recuperável acumuladas; ou
+ (b) a depreciação acumulada deve ser eliminada contra o valor contábil bruto do ativo.
+ O valor do ajuste da depreciação acumulada deve fazer parte do aumento ou da diminuição no valor contábil registrado, de
+ acordo com os itens 54 e 55.
+ Se o item do ativo imobilizado for reavaliado, toda a classe do ativo imobilizado à qual pertence esse ativo deve ser
+ reavaliada.
+ Classe de ativo imobilizado é um agrupamento de ativos de natureza e uso semelhantes nas operações da entidade. São
+ exemplos de classes:
+
+ (a) terrenos;
+ (b) edifícios operacionais;
+ (c) estradas;
+ (d) maquinários;
+ (e) redes de transmissão de energia elétrica;
+ (f) navios;
+
+ (g) aeronaves;
+ (h) equipamentos militares especiais;
+ (i) veículos motorizados;
+ (j) móveis e utensílios;
+ (k) equipamentos de escritório; e
+ (l) plataformas de petróleo.
+ Os itens de cada classe do ativo imobilizado devem ser reavaliados simultaneamente, a fim de ser evitada a reavaliação
+ seletiva de ativos e a divulgação de montantes nas demonstrações contábeis que sejam uma combinação de custos e
+ valores em datas diferentes. Entretanto, uma classe de ativos pode ser reavaliada de forma rotativa desde que a reavaliação
+ da classe de ativos seja concluída em curto período e desde que as reavaliações sejam mantidas atualizadas.
+
+ Se o valor contábil da classe do ativo aumentar em virtude da reavaliação, esse aumento deve ser contabilizado
+ diretamente à conta de reserva de reavaliação. No entanto, o aumento deve ser reconhecido no resultado do
+ período quando se tratar da reversão de decréscimo por reavaliação do mesmo ativo anteriormente reconhecido no
+ resultado.
+ Se o valor contábil da classe do ativo diminuir em virtude da reavaliação, essa diminuição deve ser reconhecida no
+ resultado do período. No entanto, se houver saldo de reserva de reavaliação, a diminuição do ativo deve ser
+ contabilizada diretamente à conta de reserva de reavaliação até o limite de qualquer saldo existente na reserva de
+ reavaliação referente àquela classe de ativo.
+ Aumentos ou diminuições de reavaliação relativa a ativos individuais dentro de uma classe do ativo imobilizado
+ devem ser contrapostos uns com os outros dentro da classe, mas não devem ser contrapostos com ativos de
+ classes diferentes.
+ Parte ou todo o saldo da reserva de reavaliação do patrimônio líquido decorrente do ativo imobilizado pode ser transferido
+ diretamente para resultados acumulados quando o ativo é desreconhecido. Isso pode envolver a transferência de parte ou
+ toda a reserva de reavaliação quando os ativos, dentro da classe do ativo imobilizado à qual a reserva de reavaliação se
+ refira, são baixados ou alienados. Entretanto, parte da reserva pode ser transferida enquanto o ativo é utilizado pela
+ entidade. Nesse caso, o valor da reserva de reavaliação a ser transferido é a diferença entre a depreciação baseada no
+ valor contábil reavaliado do ativo e a depreciação que teria sido reconhecida com base no custo histórico original do ativo.
+ As transferências da reserva de reavaliação para resultados acumulados não transitam pelo resultado do período.
+ Orientações acerca dos efeitos tributários sobre os ganhos, se houver, resultantes da reavaliação do ativo imobilizado,
+ podem ser encontradas nas normas aplicáveis que tratam de tributos sobre a renda.
+
+ (Assinado digitalmente em 02/10/2023 15:13 )
+ DENNIS THADEU FREITAS
+ DIRETOR(A)
+ Matrícula: 2353370
+
+ Para verificar a autenticidade deste documento entre em https://sipac.ufpb.br/documentos/ informando seu
+ número: 1, ano: 2023, documento(espécie): NORMA, data de emissão: 02/10/2023 e o código de verificação:
+ 0a629ed7e8

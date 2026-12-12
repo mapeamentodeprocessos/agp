@@ -278,6 +278,27 @@ function indexarDocumentos() {
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
 }
+// Copia para a pasta do Drive os textos dos normativos públicos publicados junto do AGP
+// (pasta docs-ia do site). Substitui o arquivo de mesmo nome. Depois, indexe os documentos.
+const URL_DOCS_SITE = "https://mapeamentodeprocessos.github.io/agp/docs-ia/";
+function importarDocumentosDoSite() {
+  const id = PropertiesService.getScriptProperties().getProperty("PASTA_DOCUMENTOS");
+  if (!id) throw new Error("Informe PASTA_DOCUMENTOS nas Propriedades do script.");
+  const pasta = DriveApp.getFolderById(id);
+  const lista = JSON.parse(UrlFetchApp.fetch(URL_DOCS_SITE + "lista.json?t=" + Date.now()).getContentText());
+  const resps = UrlFetchApp.fetchAll(lista.map(d => ({ url: URL_DOCS_SITE + encodeURIComponent(d.arquivo) + "?t=" + Date.now(), muteHttpExceptions: true })));
+  let ok = 0; const falhas = [];
+  lista.forEach((d, i) => {
+    if (resps[i].getResponseCode() !== 200) { falhas.push(d.nome); return; }
+    const nome = d.nome + ".txt", velhos = pasta.getFilesByName(nome);
+    while (velhos.hasNext()) velhos.next().setTrashed(true);
+    pasta.createFile(nome, resps[i].getContentText("UTF-8"), MimeType.PLAIN_TEXT);
+    ok++;
+  });
+  const msg = ok + " documento(s) copiado(s) para a pasta." + (falhas.length ? "\nFalharam: " + falhas.join(", ") : "");
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
+  return msg;
+}
 // PDF e Word são lidos por uma cópia temporária convertida em Documento Google
 // (serviço avançado "Drive API" ativado no projeto). A cópia vai para a lixeira logo depois.
 const TIPOS_CONVERSIVEIS = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword"];
