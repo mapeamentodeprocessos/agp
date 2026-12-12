@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor da base do AGP</title>
+<style>
+  :root{--azul:#0b3a6e;--azul2:#1560a8;--claro:#e8f1fb;--fundo:#eef2f6;--texto:#1d2733;--cinza:#6b7785;--borda:#dbe2ea;--verde:#2fb36d;--verm:#c0392b;--amar:#fff6d6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);font-size:15px}
+  header{background:var(--azul);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  header .linha{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0}
+  #estado{font-size:12.5px;opacity:.9;margin-left:auto}
+  nav{max-width:960px;margin:0 auto;display:flex;gap:4px;padding:10px 16px 0;flex-wrap:wrap}
+  nav button{background:#fff;border:1px solid var(--borda);border-bottom:0;border-radius:10px 10px 0 0;padding:9px 14px;font:inherit;cursor:pointer;color:var(--azul)}
+  nav button[aria-selected="true"]{background:var(--azul2);color:#fff;border-color:var(--azul2)}
+  main{max-width:960px;margin:0 auto;padding:0 16px 60px}
+  .painel{background:#fff;border:1px solid var(--borda);border-radius:0 10px 10px 10px;padding:16px}
+  .aviso{background:var(--amar);border:1px solid #ecd58a;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px;line-height:1.45}
+  .aviso.ok{background:#e9f7ef;border-color:#9fd9b5}
+  .aviso.erro{background:#fdecea;border-color:#f1b0a8}
+  .barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  input[type=text],input[type=search],input[type=date],textarea,select{font:inherit;border:1px solid #c9d3de;border-radius:8px;padding:8px 10px;width:100%;background:#fff;color:inherit}
+  textarea{resize:vertical;line-height:1.45}
+  input:focus,textarea:focus,select:focus{outline:2px solid #9cc3ea;border-color:var(--azul2)}
+  label{display:block;font-weight:600;margin:14px 0 4px;font-size:14px}
+  .ajuda{font-size:12.5px;color:var(--cinza);margin:3px 0 0;line-height:1.4}
+  button.b{background:var(--azul2);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+  button.b:hover{filter:brightness(1.08)}
+  button.sec{background:#fff;color:var(--azul2);border:1.5px solid #bcd3ec}
+  button.perigo{background:#fff;color:var(--verm);border:1.5px solid #f1b0a8}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{border:1px solid var(--borda);border-radius:10px;padding:10px 12px;margin:6px 0;display:flex;gap:10px;align-items:center;cursor:pointer;background:#fff}
+  .lista li:hover{border-color:var(--azul2);background:#f7fbff}
+  .lista .t{flex:1;min-width:0}
+  .lista .t b{display:block}
+  .lista .t small{color:var(--cinza)}
+  .selo{font-size:11.5px;border-radius:999px;padding:2px 8px;white-space:nowrap;font-weight:600}
+  .selo.novo{background:#e9f7ef;color:#1d6b3c}
+  .selo.alterado{background:#fff3cd;color:#7a5b00}
+  .selo.removido{background:#fdecea;color:var(--verm)}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:640px){.grade{grid-template-columns:1fr}}
+  .previa{background:var(--fundo);border-radius:10px;padding:10px;margin-top:8px}
+  .bolha{background:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:9px 12px;margin:4px 0;max-width:90%;line-height:1.5;font-size:14.5px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .bolha p{margin:0 0 6px}.bolha p:last-child{margin:0}
+  .bolha ol,.bolha ul{margin:4px 0;padding-left:20px}
+  .msgs{margin:10px 0}
+  .msgs div{padding:4px 0;font-size:14px}
+  .msgs .e::before{content:"⛔ ";}
+  .msgs .a::before{content:"⚠️ ";}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .chip{background:var(--claro);border:1px solid #bcd3ec;border-radius:999px;padding:4px 10px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+  .chip button{border:0;background:none;color:var(--verm);cursor:pointer;font-size:15px;padding:0}
+  .fixo{background:#f6f8fb;border:1px dashed #c9d3de;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--cinza);margin-top:12px}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--borda)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid var(--borda);padding:7px 6px;text-align:left;vertical-align:top}
+  #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%}
+  #toast.mostra{opacity:.95}
+  ol.passos li{margin:6px 0;line-height:1.5}
+  code{background:#f1f4f8;border-radius:4px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="linha"><h1>✏️ Editor da base do AGP</h1><span id="estado"></span></div></header>
+<nav role="tablist">
+  <button role="tab" data-aba="assuntos" aria-selected="true">Assuntos</button>
+  <button role="tab" data-aba="glossario">Glossário</button>
+  <button role="tab" data-aba="aviso">Aviso e versão</button>
+  <button role="tab" data-aba="sugestoes">Sugestões da IA</button>
+  <button role="tab" data-aba="publicar">Testar e publicar</button>
+</nav>
+<main>
+  <div id="topo"></div>
+  <section class="painel" id="painel"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="base.js"></script>
+<script src="ajustes.js" onerror="window.AJUSTES = window.AJUSTES || null"></script>
+<script>
+"use strict";
+/* =====================================================================
+   EDITOR DA BASE DO AGP
+   Não altera o base.js. Gera o arquivo ajustes.js, que o AGP aplica por
+   cima da base: assuntos novos ou editados, assuntos removidos, glossário,
+   aviso, versão e perguntas de teste.
+   ===================================================================== */
+
+// Assuntos que o motor do AGP usa diretamente: podem ser editados, mas não removidos.
+const PROTEGIDOS_MOTOR = new Set(["acautelamento", "almoxarifado", "apl", "bem-danificado", "bem-nao-localizado", "bem-permanente-consumo", "bem-sem-plaqueta", "bens-ociosos", "bens-projeto", "classificar-bem", "conserto-externo", "contato", "doacao-recebida", "equipe", "etiqueta", "falar-servidor", "furto", "garantia", "inventario", "inventario-2026", "iptu-imovel", "mudanca-sala", "nada-consta", "o-que-e-dipa", "outros-setores", "recebimento-compra", "recolhimento", "sipac", "solicitar-compra", "tombamento", "transferencia", "troca-responsavel"]);
+
+const ORIG_BASE = window.BASE || [];
+const ORIG_IDS = new Set(ORIG_BASE.map(i => i.id));
+const ORIG_POR_ID = Object.fromEntries(ORIG_BASE.map(i => [i.id, i]));
+const ORIG_GLOSS = window.GLOSSARIO || [];
+const ORIG_DEM = window.DEMANDAS || {};
+const ORIG_TESTES = window.TESTES || [];
+const CFG0 = window.CONFIG || {};
+const REQ = window.REQUISITOS || {};
+const CHAVE_RASC = "agp-editor-rascunho", CHAVE_PREVIA = "agp-ajustes-previa";
+const R_EXECUTOU = /\b(eu (ja )?(enviei|protocolei|registrei|cadastrei|abri o processo|dei baixa)|foi enviad[oa] com sucesso|protocolad[oa] com sucesso|seu processo foi aberto)\b/;
+
+const vazio = () => ({ versaoBase:"", aviso:"", avisoAte:"", assuntos:[], removidos:[], glossario:[], demandas:{}, testes:[], fechamentos:[] });
+const completar = a => Object.assign(vazio(), JSON.parse(JSON.stringify(a || {})));
+const PUBLICADO = completar(window.AJUSTES);
+let A = completar(window.AJUSTES);
+let aba = "assuntos", editando = null, filtro = "", glossEdit = null;
+let prefill = null, sugAtual = null, sugestoes = null;   // sugestão da IA aberta para revisão
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+const slug = t => norm(t).split(" ").filter(w => w.length > 1 && !["de","da","do","das","dos","e","o","a","os","as","um","uma","para","com","em","no","na"].includes(w)).slice(0, 5).join("-");
+const linhas = t => String(t || "").split("\n").map(x => x.trim()).filter(Boolean);
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("mostra"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("mostra"), 3200); }
+function md(t){
+  const ls = esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").split("\n");
+  let out = "", lista = null;
+  for (const l of ls){
+    const mo = l.match(/^\s*\d+\.\s+(.*)/), mu = l.match(/^\s*[-•]\s+(.*)/), tipo = mo ? "ol" : mu ? "ul" : null;
+    if (tipo !== lista){ if (lista) out += "</" + lista + ">"; if (tipo) out += "<" + tipo + ">"; lista = tipo; }
+    if (tipo) out += "<li>" + (mo ? mo[1] : mu[1]) + "</li>"; else if (l.trim()) out += "<p>" + l + "</p>";
+  }
+  return out + (lista ? "</" + lista + ">" : "");
+}
+
+/* ---------- estado e rascunho ---------- */
+function assuntosAtuais(){
+  const rem = new Set(A.removidos);
+  const lista = ORIG_BASE.map(i => { const aj = A.assuntos.find(x => x.id === i.id); return { item: aj || i, estado: rem.has(i.id) ? "removido" : aj ? "alterado" : "original" }; });
+  A.assuntos.filter(x => !ORIG_IDS.has(x.id)).forEach(x => lista.push({ item:x, estado:"novo" }));
+  return lista;
+}
+const ativos = () => assuntosAtuais().filter(x => x.estado !== "removido").map(x => x.item);
+const porId = id => ativos().find(i => i.id === id);
+const naoPublicado = () => JSON.stringify(A) !== JSON.stringify(PUBLICADO);
+function salvar(){
+  try { localStorage.setItem(CHAVE_RASC, JSON.stringify({ A, em: Date.now() })); localStorage.setItem(CHAVE_PREVIA, JSON.stringify(A)); } catch(e){ toast("Não consegui salvar neste navegador: baixe o ajustes.js para não perder."); }
+  mostrarEstado();
+}
+function mostrarEstado(){
+  const n = A.assuntos.length + A.removidos.length + A.glossario.length + (A.aviso ? 1 : 0);
+  $("#estado").textContent = naoPublicado() ? "● " + n + " ajuste(s) · há alterações não publicadas" : (n ? n + " ajuste(s) publicados" : "sem ajustes");
+}
+
+/* ---------- validação de um assunto ---------- */
+function validar(obj, testes, novo){
+  const e = [], a = [];
+  if (!obj.titulo) e.push("Dê um **título** ao assunto.");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(obj.id || "")) e.push("O **identificador** deve ter só letras minúsculas, números e hífens (ex.: bem-emprestado).");
+  else if (novo && (ORIG_IDS.has(obj.id) || A.assuntos.some(x => x.id === obj.id))) e.push("Já existe um assunto com o identificador **" + obj.id + "**.");
+  if ((obj.exemplos || []).length < 2) e.push("Escreva pelo menos **2 exemplos** de como as pessoas perguntam.");
+  else if (obj.exemplos.length < 4) a.push("Quanto mais jeitos diferentes de perguntar, melhor o AGP reconhece. O ideal é ter 4 ou mais exemplos.");
+  if (!(obj.respostas || [])[0]) e.push("Escreva a **resposta**.");
+  if (!obj.fonte) e.push("Informe a **fonte** (norma, manual ou página oficial).");
+  if (R_EXECUTOU.test(norm((obj.respostas || []).join(" ") + " " + (obj.detalhes || "")))) e.push("A resposta diz que o AGP **enviou, protocolou ou registrou** algo. Ele só orienta e prepara minutas.");
+  (obj.relacionadas || []).forEach(r => { if (!porId(r)) e.push("O assunto relacionado **" + r + "** não existe."); });
+  const primeiro = String((obj.respostas || [""])[0]).split("||")[0];
+  if (primeiro.length > 350) a.push("O primeiro balão está longo (" + primeiro.length + " caracteres). Comece pela resposta direta e deixe os detalhes para os balões seguintes.");
+  const meus = new Set((obj.exemplos || []).map(norm));
+  ativos().forEach(i => { if (i.id === obj.id) return; (i.exemplos || []).forEach(x => { if (meus.has(norm(x))) a.push("O exemplo “" + x + "” também está no assunto **" + i.titulo + "**. O AGP pode confundir os dois."); }); });
+  if (!testes.length) a.push("Inclua 2 ou 3 **perguntas de teste** para o autoteste conferir este assunto.");
+  return { e, a };
+}
+
+/* ---------- referências que impedem remover ---------- */
+function referencias(id){
+  const r = [];
+  if (PROTEGIDOS_MOTOR.has(id)) r.push("é usado diretamente pelo motor do AGP");
+  ativos().forEach(i => ((i.pergunta || {}).opcoes || []).forEach(o => { if (o.ir === id && i.id !== id) r.push("é destino de uma opção do assunto “" + i.titulo + "”"); }));
+  if (REQ[id]) r.push("tem conferência de requisitos (REQUISITOS)");
+  glossarioAtual().forEach(g => { if (g.ver === id) r.push("é citado no glossário (termo “" + g.termo + "”)"); });
+  return r;
+}
+
+/* ---------- telas ---------- */
+function render(){
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === aba));
+  mostrarEstado();
+  if (aba === "assuntos") return editando ? telaAssunto() : telaLista();
+  if (aba === "glossario") return telaGlossario();
+  if (aba === "aviso") return telaAviso();
+  if (aba === "sugestoes") return telaSugestoes();
+  return telaPublicar();
+}
+
+function telaLista(){
+  const lista = assuntosAtuais().filter(x => !filtro || norm(x.item.titulo + " " + x.item.id + " " + (x.item.exemplos || []).join(" ")).includes(norm(filtro)));
+  const ordem = { novo:0, alterado:1, removido:2, original:3 };
+  lista.sort((x, y) => ordem[x.estado] - ordem[y.estado] || x.item.titulo.localeCompare(y.item.titulo));
+  $("#painel").innerHTML = `
+    <div class="barra">
+      <input type="search" id="busca" placeholder="Procurar assunto (título, exemplo ou identificador)…" value="${esc(filtro)}" aria-label="Procurar assunto" style="flex:1;min-width:200px">
+      <button class="b" id="novo">+ Novo assunto</button>
+    </div>
+    <p class="ajuda">${ativos().length} assuntos ativos. Toque em um assunto para editar.</p>
+    <ul class="lista">${lista.map(x => `
+      <li data-id="${esc(x.item.id)}" tabindex="0">
+        <div class="t"><b>${esc(x.item.titulo)}</b><small>${esc(x.item.categoria || "")} · ${esc(x.item.id)}</small></div>
+        ${x.estado !== "original" ? `<span class="selo ${x.estado}">${x.estado}</span>` : ""}
+      </li>`).join("")}</ul>`;
+  const busca = $("#busca");
+  busca.oninput = () => { filtro = busca.value; const pos = busca.selectionStart; telaLista(); const b = $("#busca"); b.focus(); b.setSelectionRange(pos, pos); };
+  $("#novo").onclick = () => { editando = "__novo__"; render(); scrollTo(0, 0); };
+  document.querySelectorAll(".lista li").forEach(li => { li.onclick = li.onkeydown = ev => { if (ev.type === "keydown" && ev.key !== "Enter") return; editando = li.dataset.id; render(); scrollTo(0, 0); }; });
+}
+
+function telaAssunto(){
+  const novo = editando === "__novo__";
+  const reg = novo ? null : assuntosAtuais().find(x => x.item.id === editando);
+  let it = novo ? { id:"", titulo:"", categoria:"", exemplos:[], palavras:[], respostas:[""], fonte:"", relacionadas:[] } : reg.item;
+  const estado = novo ? "novo" : reg.estado;
+  let demanda = A.demandas[it.id] !== undefined ? A.demandas[it.id] : (ORIG_DEM[it.id] || "");
+  let aviSug = "";
+  if (prefill){
+    // veio de uma sugestão da IA: mostra o rascunho para revisão (nada é salvo sem o "Salvar")
+    const p = prefill; prefill = null;
+    it = JSON.parse(JSON.stringify(it));
+    if (p.titulo && novo){ it.titulo = p.titulo; it.id = slug(p.titulo); }
+    if (p.exemplos) it.exemplos = [...new Set((it.exemplos || []).concat(p.exemplos))];
+    if (p.resposta) it.respostas = [p.resposta].concat((it.respostas || []).slice(1));
+    if (p.fonte) it.fonte = p.fonte;
+    if (p.demanda) demanda = p.demanda;
+    aviSug = `<div class="aviso">🤖 <b>Rascunho sugerido pela IA</b>, a partir das perguntas reais e dos documentos oficiais. <b>Revise tudo</b>: confira a resposta na fonte citada antes de salvar.${p.atencao ? "<br>⚠️ <b>Pontos de atenção:</b> " + esc(p.atencao) : ""}</div>`;
+  }
+  const testesOrig = ORIG_TESTES.filter(t => t[1] === it.id).map(t => t[0]);
+  const testesNovos = A.testes.filter(t => t[1] === it.id).map(t => t[0]);
+  const cats = [...new Set(ORIG_BASE.map(i => i.categoria))];
+  let rel = (it.relacionadas || []).slice();
+  const fixos = [];
+  if (it.pergunta) fixos.push("pergunta antes de responder (" + ((it.pergunta.opcoes || []).length) + " opções)");
+  if (it.modelo) fixos.push("formulário “" + it.modelo + "”");
+  if (it.assistente) fixos.push("assistente de classificação");
+  if ((it.respostas || []).length > 1) fixos.push((it.respostas.length - 1) + " variação(ões) extra da resposta");
+
+  $("#painel").innerHTML = `
+    <div class="barra"><button class="b sec" id="voltar">← Voltar à lista</button>
+      ${estado !== "original" && !novo ? `<span class="selo ${estado}">${estado}</span>` : ""}</div>
+    ${estado === "removido" ? `<div class="aviso erro">Este assunto está <b>removido</b>: o AGP não vai mais usá-lo depois de publicar. <button class="b sec" id="restaurar">Restaurar</button></div>` : ""}
+    ${aviSug}
+    <h2 style="margin:4px 0 0;font-size:18px">${novo ? "Novo assunto" : esc(it.titulo)}</h2>
+    <div class="grade">
+      <div><label for="f-titulo">Título</label><input type="text" id="f-titulo" value="${esc(it.titulo)}" placeholder="Ex.: Empréstimo de bem para evento">
+        <p class="ajuda">Aparece nas sugestões e nas confirmações.</p></div>
+      <div><label for="f-cat">Categoria</label><input type="text" id="f-cat" list="cats" value="${esc(it.categoria)}">
+        <datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
+    </div>
+    <label for="f-id">Identificador</label>
+    <input type="text" id="f-id" value="${esc(it.id)}" ${novo ? "" : "readonly"} placeholder="gerado a partir do título">
+    <p class="ajuda">${novo ? "Gerado do título; pode ajustar. Depois de publicado, não muda." : "Não pode ser alterado."}</p>
+
+    <label for="f-ex">Exemplos: como as pessoas perguntam <small>(um por linha)</small></label>
+    <textarea id="f-ex" rows="6" placeholder="como empresto um projetor para um evento&#10;posso emprestar a caixa de som para outro setor?">${esc((it.exemplos || []).join("\n"))}</textarea>
+    <p class="ajuda">Use as palavras que o público usa de verdade, com variações (verbos diferentes, sinônimos, jeito informal). É daqui que o AGP aprende a reconhecer o assunto.</p>
+
+    <label for="f-pal">Palavras-chave <small>(uma por linha, opcional)</small></label>
+    <textarea id="f-pal" rows="3" placeholder="emprestimo&#10;evento+projetor">${esc((it.palavras || []).join("\n"))}</textarea>
+    <p class="ajuda">Palavras ou expressões que indicam bem o assunto. Use <code>a+b</code> quando as duas juntas indicam o assunto (ex.: <code>sala+outro</code>). Escreva sem acentos.</p>
+
+    <label for="f-resp">Resposta</label>
+    ${it.pergunta && it.pergunta.primeiro ? `<div class="fixo" style="margin:0 0 6px">Este assunto <b>pergunta antes de responder</b> (${(it.pergunta.opcoes||[]).map(o => esc(o.rotulo)).join(" · ")}). A resposta de cada opção fica na própria opção e é mantida como está. O texto abaixo é só a frase de abertura.</div>` : ""}
+    <textarea id="f-resp" rows="10" placeholder="Resposta direta no primeiro balão.&#10;---&#10;1. Primeiro passo&#10;2. Segundo passo">${esc(String((it.respostas || [""])[0]).split("||").join("\n---\n"))}</textarea>
+    <p class="ajuda">Cada balão separado por uma linha com <code>---</code>. Use <code>**negrito**</code>, listas com <code>1.</code> ou <code>-</code>, e ⚠️ para alertas. Comece pela resposta direta.</p>
+    <div class="previa" id="previa" aria-label="Prévia da resposta"></div>
+
+    <label for="f-det">Passo a passo completo <small>(opcional: aparece em "Ver o passo a passo completo")</small></label>
+    <textarea id="f-det" rows="4">${esc(it.detalhes || "")}</textarea>
+
+    <div class="grade">
+      <div><label for="f-fonte">Fonte</label><input type="text" id="f-fonte" value="${esc(it.fonte || "")}" placeholder="Ex.: Manual de Procedimentos Patrimoniais, cap. 3"></div>
+      <div><label for="f-prox">Próximo passo <small>(opcional)</small></label><input type="text" id="f-prox" value="${esc(it.proximo || "")}" placeholder="Ex.: abrir o processo no SIPAC"></div>
+    </div>
+
+    <label for="f-dem">Frase de confirmação da demanda <small>(opcional)</small></label>
+    <input type="text" id="f-dem" value="${esc(demanda)}" placeholder="Ex.: pedir o **empréstimo de um bem** para outro setor">
+    <p class="ajuda">O AGP confirma assim antes de responder: “Entendi que você quer <i>[frase]</i>. É isso?”</p>
+    <label style="font-weight:400"><input type="checkbox" id="f-conc" ${it.conceito ? "checked" : ""}> É uma pergunta conceitual (ex.: “o que é…”): responder direto, sem confirmar a demanda</label>
+
+    <label>Assuntos relacionados</label>
+    <div class="chips" id="rel"></div>
+    <select id="addrel" aria-label="Adicionar assunto relacionado"><option value="">+ adicionar assunto relacionado…</option>${ativos().filter(i => i.id !== it.id).sort((x,y) => x.titulo.localeCompare(y.titulo)).map(i => `<option value="${esc(i.id)}">${esc(i.titulo)}</option>`).join("")}</select>
+
+    <label for="f-testes">Perguntas de teste <small>(uma por linha)</small></label>
+    <textarea id="f-testes" rows="3" placeholder="Escreva perguntas diferentes dos exemplos, como alguém escreveria">${esc(testesNovos.join("\n"))}</textarea>
+    <p class="ajuda">O autoteste confere se essas perguntas chegam a este assunto. ${testesOrig.length ? "Já existem " + testesOrig.length + " na base: " + testesOrig.map(esc).map(q => "“" + q + "”").join(", ") + "." : ""}</p>
+
+    ${fixos.length ? `<div class="fixo">Mantidos como estão (só podem ser alterados no código): ${fixos.join("; ")}.</div>` : ""}
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="acoes">
+      <button class="b" id="salvar">💾 Salvar alteração</button>
+      ${estado === "alterado" ? `<button class="b sec" id="desfazer">↩️ Desfazer alterações deste assunto</button>` : ""}
+      ${!novo && estado !== "removido" ? `<button class="b perigo" id="remover">🗑️ Remover assunto</button>` : ""}
+    </div>`;
+
+  const desenharRel = () => {
+    $("#rel").innerHTML = rel.length ? rel.map(r => `<span class="chip">${esc((porId(r) || {}).titulo || r)}<button type="button" aria-label="Tirar" data-r="${esc(r)}">×</button></span>`).join("") : `<span class="ajuda">Nenhum.</span>`;
+    document.querySelectorAll("#rel button").forEach(b => b.onclick = () => { rel = rel.filter(x => x !== b.dataset.r); desenharRel(); });
+  };
+  desenharRel();
+  $("#addrel").onchange = ev => { const v = ev.target.value; if (v && !rel.includes(v)) rel.push(v); ev.target.value = ""; desenharRel(); };
+  const prev = () => { $("#previa").innerHTML = $("#f-resp").value.split(/\n\s*---\s*\n/).filter(x => x.trim()).map(b => `<div class="bolha">${md(b.trim())}</div>`).join("") || `<span class="ajuda">A prévia da resposta aparece aqui.</span>`; };
+  $("#f-resp").oninput = prev; prev();
+  if (novo) $("#f-titulo").oninput = () => { if (!$("#f-id").dataset.mexido) $("#f-id").value = slug($("#f-titulo").value); };
+  $("#f-id").oninput = () => { $("#f-id").dataset.mexido = "1"; };
+  $("#voltar").onclick = () => { editando = null; sugAtual = null; render(); };
+
+  $("#salvar").onclick = () => {
+    const obj = JSON.parse(JSON.stringify(it));
+    obj.id = $("#f-id").value.trim();
+    obj.titulo = $("#f-titulo").value.trim();
+    obj.categoria = $("#f-cat").value.trim() || "Atendimento";
+    obj.exemplos = linhas($("#f-ex").value);
+    obj.palavras = linhas($("#f-pal").value).map(norm2);
+    obj.respostas = (it.respostas || [""]).slice();
+    obj.respostas[0] = $("#f-resp").value.split(/\n\s*---\s*\n/).map(x => x.trim()).filter(Boolean).join("||");
+    obj.fonte = $("#f-fonte").value.trim();
+    obj.relacionadas = rel.slice();
+    const det = $("#f-det").value.trim(), prox = $("#f-prox").value.trim();
+    if (det) obj.detalhes = det; else delete obj.detalhes;
+    if (prox) obj.proximo = prox; else delete obj.proximo;
+    if ($("#f-conc").checked) obj.conceito = true; else delete obj.conceito;
+    const testes = linhas($("#f-testes").value);
+    const v = validar(obj, testes.concat(testesOrig), novo);
+    $("#msgs").innerHTML = v.e.map(x => `<div class="e">${md(x).replace(/<\/?p>/g,"")}</div>`).join("") + v.a.map(x => `<div class="a">${md(x).replace(/<\/?p>/g,"")}</div>`).join("");
+    if (v.e.length){ toast("Corrija os itens marcados com ⛔ para salvar."); return; }
+    // grava: se ficou igual ao original, não guarda ajuste
+    A.assuntos = A.assuntos.filter(x => x.id !== obj.id);
+    if (novo || JSON.stringify(obj) !== JSON.stringify(ORIG_POR_ID[obj.id])) A.assuntos.push(obj);
+    const dem = $("#f-dem").value.trim();
+    if (dem && dem !== ORIG_DEM[obj.id]) A.demandas[obj.id] = dem; else delete A.demandas[obj.id];
+    A.testes = A.testes.filter(t => t[1] !== obj.id).concat(testes.map(q => [q, obj.id]));
+    salvar();
+    editando = obj.id;
+    if (sugAtual){ marcarSugestao(sugAtual, "aceita"); sugAtual = null; }
+    toast(v.a.length ? "Salvo, com observações (⚠️). Confira antes de publicar." : "Salvo neste navegador. Para publicar, vá em “Testar e publicar”.");
+    render();
+    if (v.a.length) $("#msgs").innerHTML = v.a.map(x => `<div class="a">${md(x).replace(/<\/?p>/g,"")}</div>`).join("");
+  };
+  if ($("#desfazer")) $("#desfazer").onclick = () => {
+    A.assuntos = A.assuntos.filter(x => x.id !== it.id); delete A.demandas[it.id]; A.testes = A.testes.filter(t => t[1] !== it.id);
+    salvar(); toast("Alterações desfeitas: voltou ao texto da base."); render();
+  };
+  if ($("#remover")) $("#remover").onclick = () => {
+    const refs = referencias(it.id);
+    if (refs.length){ $("#msgs").innerHTML = `<div class="e">Este assunto não pode ser removido porque ${refs.map(esc).join("; ")}. Você pode editar o texto dele.</div>`; return; }
+    confirmarNaTela("Remover “" + it.titulo + "”? O AGP deixa de usá-lo depois de publicar.", () => {
+      if (ORIG_IDS.has(it.id)){ if (!A.removidos.includes(it.id)) A.removidos.push(it.id); }
+      A.assuntos = A.assuntos.filter(x => x.id !== it.id); delete A.demandas[it.id]; A.testes = A.testes.filter(t => t[1] !== it.id);
+      salvar(); toast("Assunto removido."); editando = ORIG_IDS.has(it.id) ? it.id : null; render();
+    });
+  };
+  if ($("#restaurar")) $("#restaurar").onclick = () => { A.removidos = A.removidos.filter(x => x !== it.id); salvar(); toast("Assunto restaurado."); render(); };
+}
+const norm2 = p => p.split("+").map(norm).join("+");
+function confirmarNaTela(texto, sim){
+  $("#msgs").innerHTML = `<div class="aviso erro">${esc(texto)}<div class="barra" style="margin:8px 0 0"><button class="b perigo" id="cs">Sim, remover</button><button class="b sec" id="cn">Cancelar</button></div></div>`;
+  $("#cs").onclick = sim; $("#cn").onclick = () => { $("#msgs").innerHTML = ""; };
+  return true;
+}
+
+/* ---------- glossário ---------- */
+function glossarioAtual(){
+  const L = ORIG_GLOSS.map(g => Object.assign({}, g));
+  A.glossario.forEach(g => { const k = L.findIndex(x => x.termo.toLowerCase() === g.termo.toLowerCase()); if (g.remover){ if (k >= 0) L.splice(k, 1); } else if (k >= 0) L[k] = g; else L.push(g); });
+  return L;
+}
+function telaGlossario(){
+  const L = glossarioAtual().sort((a, b) => a.termo.localeCompare(b.termo));
+  const g = glossEdit || { termo:"", def:"", marcar:true };
+  $("#painel").innerHTML = `
+    <p class="ajuda" style="margin-top:0">Termos técnicos explicados em linguagem simples. Na primeira vez que aparecem numa resposta, ficam sublinhados e, ao tocar, mostram a explicação. Também respondem a “o que é…”.</p>
+    <div class="painel" style="border-radius:10px;background:#f9fbfd">
+      <b>${glossEdit ? "Editar termo" : "Novo termo"}</b>
+      <div class="grade">
+        <div><label for="g-termo">Termo ou sigla</label><input type="text" id="g-termo" value="${esc(g.termo)}" ${glossEdit ? "readonly" : ""}></div>
+        <div><label for="g-ver">Assunto que explica em detalhe <small>(opcional)</small></label><select id="g-ver"><option value="">—</option>${ativos().sort((x,y)=>x.titulo.localeCompare(y.titulo)).map(i => `<option value="${esc(i.id)}" ${g.ver === i.id ? "selected" : ""}>${esc(i.titulo)}</option>`).join("")}</select></div>
+      </div>
+      <label for="g-def">Explicação <small>(completa a frase “[termo] é …”)</small></label>
+      <input type="text" id="g-def" value="${esc(g.def)}" placeholder="Ex.: a Seção de Classificação e Tombamento, da Divisão de Patrimônio">
+      <label style="font-weight:400"><input type="checkbox" id="g-marcar" ${g.marcar === false ? "" : "checked"}> Sublinhar nas respostas (desmarque para termos que todos conhecem)</label>
+      <div class="msgs" id="msgs"></div>
+      <div class="barra" style="margin-top:10px"><button class="b" id="g-salvar">💾 Salvar termo</button>${glossEdit ? `<button class="b sec" id="g-cancelar">Cancelar</button>` : ""}</div>
+    </div>
+    <table style="margin-top:14px"><thead><tr><th>Termo</th><th>Explicação</th><th></th></tr></thead><tbody>
+    ${L.map(x => `<tr><td><b>${esc(x.termo)}</b>${x.marcar === false ? "<br><small class='ajuda'>não sublinha</small>" : ""}</td><td>${esc(x.def)}</td>
+      <td style="white-space:nowrap"><button class="b sec" data-ed="${esc(x.termo)}">Editar</button> <button class="b perigo" data-rm="${esc(x.termo)}" aria-label="Remover ${esc(x.termo)}">×</button></td></tr>`).join("")}
+    </tbody></table>`;
+  $("#g-salvar").onclick = () => {
+    const termo = $("#g-termo").value.trim(), def = $("#g-def").value.trim().replace(/\.$/, "");
+    if (!termo || !def){ $("#msgs").innerHTML = `<div class="e">Preencha o termo e a explicação.</div>`; return; }
+    if (!glossEdit && glossarioAtual().some(x => x.termo.toLowerCase() === termo.toLowerCase())){ $("#msgs").innerHTML = `<div class="e">Esse termo já existe. Use “Editar”.</div>`; return; }
+    const orig = ORIG_GLOSS.find(x => x.termo.toLowerCase() === termo.toLowerCase());
+    const novo = Object.assign({}, orig || {}, { termo, def });
+    const ver = $("#g-ver").value; if (ver) novo.ver = ver; else delete novo.ver;
+    if ($("#g-marcar").checked) delete novo.marcar; else novo.marcar = false;
+    A.glossario = A.glossario.filter(x => x.termo.toLowerCase() !== termo.toLowerCase());
+    if (!orig || JSON.stringify(novo) !== JSON.stringify(orig)) A.glossario.push(novo);
+    glossEdit = null; salvar(); toast("Termo salvo."); render();
+  };
+  if ($("#g-cancelar")) $("#g-cancelar").onclick = () => { glossEdit = null; render(); };
+  document.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { glossEdit = glossarioAtual().find(x => x.termo === b.dataset.ed); render(); scrollTo(0, 0); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {
+    const t = b.dataset.rm, orig = ORIG_GLOSS.some(x => x.termo === t);
+    A.glossario = A.glossario.filter(x => x.termo.toLowerCase() !== t.toLowerCase());
+    if (orig) A.glossario.push({ termo:t, remover:true });
+    salvar(); toast("Termo removido."); render();
+  });
+}
+
+/* ---------- aviso e versão ---------- */
+function telaAviso(){
+  $("#painel").innerHTML = `
+    <label for="a-versao">Versão da base</label>
+    <input type="text" id="a-versao" value="${esc(A.versaoBase)}" placeholder="Atual: ${esc(CFG0.versaoBase || "—")}">
+    <p class="ajuda">Troque a cada publicação (ex.: <code>dezembro/2026</code> ou <code>15/12/2026</code>). Aparece no rodapé e permite comparar uma versão com a outra no Resumo da planilha.</p>
+    <label for="a-aviso">Aviso no topo do AGP <small>(opcional)</small></label>
+    <textarea id="a-aviso" rows="3" placeholder="Ex.: O **Levantamento Patrimonial 2026** vai até 19/12. Envie a planilha da sua unidade pelo SIPAC.">${esc(A.aviso)}</textarea>
+    <p class="ajuda">Para prazos e comunicados da DIPA. Use <code>**negrito**</code> se quiser. Deixe em branco para não mostrar aviso.</p>
+    <label for="a-ate">Mostrar até <small>(opcional)</small></label>
+    <input type="date" id="a-ate" value="${esc(A.avisoAte)}" style="max-width:220px">
+    <p class="ajuda">Depois dessa data, o aviso some sozinho.</p>
+    <div class="previa"><div class="aviso" id="a-previa" style="margin:0"></div></div>
+    <h2 style="margin:22px 0 4px;font-size:17px">📅 Dias sem expediente</h2>
+    <p class="ajuda">O AGP usa esta lista para responder “a DIPA funciona amanhã?” ou “abre no dia 24?”. Registre pontos facultativos, recesso e feriados locais. Os feriados nacionais fixos (Natal, Ano Novo, Tiradentes etc.) já são considerados automaticamente.</p>
+    <div class="grade">
+      <div><label for="f-data">Data</label><input type="date" id="f-data"></div>
+      <div><label for="f-motivo">Motivo</label><input type="text" id="f-motivo" maxlength="80" placeholder="Ex.: ponto facultativo (véspera de Natal)"></div>
+    </div>
+    <div class="barra" style="margin-top:10px"><button class="b sec" id="f-add">+ Registrar dia sem expediente</button></div>
+    <table style="margin-top:8px"><tbody id="f-lista"></tbody></table>
+    <h2 style="margin:22px 0 4px;font-size:17px">🔔 Enviar como notificação</h2>
+    <p class="ajuda">Chega no celular de quem instalou o AGP e ativou os avisos no sino. Use para prazos e comunicados importantes, sem exagero, para as pessoas não desativarem.</p>
+    <div class="grade">
+      <div><label for="n-titulo">Título</label><input type="text" id="n-titulo" maxlength="60" value="DIPA/UFPB"></div>
+    </div>
+    <label for="n-texto">Texto <small>(até 220 caracteres)</small></label>
+    <textarea id="n-texto" rows="2" maxlength="220">${esc(String(A.aviso || "").replace(/\*\*/g, "").slice(0, 220))}</textarea>
+    <div class="barra" style="margin-top:10px"><button class="b" id="n-enviar">🔔 Enviar notificação</button></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>`;
+  const atualizar = () => {
+    A.versaoBase = $("#a-versao").value.trim(); A.aviso = $("#a-aviso").value.trim(); A.avisoAte = $("#a-ate").value;
+    $("#a-previa").innerHTML = A.aviso ? "📢 " + esc(A.aviso).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") : "<span class='ajuda'>Sem aviso.</span>";
+    salvar();
+  };
+  ["#a-versao", "#a-aviso", "#a-ate"].forEach(s => $(s).oninput = atualizar);
+  const origFech = ((CFG0.expediente || {}).fechamentos) || [];
+  const fechAtuais = () => origFech.filter(f => !A.fechamentos.some(g => g.data === f.data)).concat(A.fechamentos.filter(f => !f.remover)).sort((x,y) => x.data.localeCompare(y.data));
+  const desenharFech = () => {
+    const L = fechAtuais(), hoje = new Date().toISOString().slice(0,10);
+    $("#f-lista").innerHTML = L.length ? L.map(f => `<tr><td style="white-space:nowrap"><b>${esc(f.data.split("-").reverse().join("/"))}</b>${f.data < hoje ? " <small class='ajuda'>(já passou)</small>" : ""}</td><td>${esc(f.motivo || "")}</td><td style="text-align:right"><button class="b perigo" data-fx="${esc(f.data)}" aria-label="Tirar ${esc(f.data)}">×</button></td></tr>`).join("")
+      : `<tr><td class="ajuda">Nenhum dia registrado.</td></tr>`;
+    document.querySelectorAll("[data-fx]").forEach(b => b.onclick = () => {
+      const d = b.dataset.fx;
+      A.fechamentos = A.fechamentos.filter(f => f.data !== d);
+      if (origFech.some(f => f.data === d)) A.fechamentos.push({ data:d, remover:true });
+      salvar(); desenharFech();
+    });
+  };
+  desenharFech();
+  $("#f-add").onclick = () => {
+    const data = $("#f-data").value, motivo = $("#f-motivo").value.trim();
+    if (!data || !motivo){ toast("Informe a data e o motivo."); return; }
+    A.fechamentos = A.fechamentos.filter(f => f.data !== data).concat([{ data, motivo }]);
+    salvar(); $("#f-data").value = ""; $("#f-motivo").value = ""; desenharFech(); toast("Dia sem expediente registrado.");
+  };
+  $("#n-enviar").onclick = () => {
+    const titulo = $("#n-titulo").value.trim() || "DIPA/UFPB", texto = $("#n-texto").value.trim(), c = confSug(), url = urlSug();
+    if (!texto){ $("#msgs").innerHTML = `<div class="e">Escreva o texto da notificação.</div>`; return; }
+    if (!url || !c.chave){ $("#msgs").innerHTML = `<div class="e">Informe o endereço do Apps Script e a chave do editor na aba “Sugestões da IA” (Conexão com a planilha).</div>`; return; }
+    $("#msgs").innerHTML = `<div class="aviso">Enviar “${esc(titulo)}: ${esc(texto)}” para <b>todos os aparelhos inscritos</b>? Depois de enviado, não dá para desfazer.<div class="barra" style="margin:8px 0 0"><button class="b" id="ns">Sim, enviar</button><button class="b sec" id="nn">Cancelar</button></div></div>`;
+    $("#nn").onclick = () => { $("#msgs").innerHTML = ""; };
+    $("#ns").onclick = async () => {
+      $("#msgs").innerHTML = `<p class="ajuda">Enviando…</p>`;
+      try {
+        const r = await (await fetch(url, { method:"POST", body: JSON.stringify({ acao:"notificar", chave:c.chave, titulo, texto, link:"./" }) })).json();
+        $("#msgs").innerHTML = r.ok ? `<div class="aviso ok">Notificação enviada para <b>${r.enviados}</b> aparelho(s).${r.falhas ? " Não chegou em " + r.falhas + " (aparelhos que desinstalaram ou bloquearam: " + r.removidos + " removidos da lista)." : ""}</div>`
+          : `<div class="aviso erro">Não foi enviada: ${esc(r.erro === "chave" ? "chave do editor incorreta" : r.erro)}.</div>`;
+      } catch(x){ $("#msgs").innerHTML = `<div class="aviso erro">Não consegui falar com o Apps Script. Confira o endereço e a implantação.</div>`; }
+    };
+  };
+  $("#a-previa").innerHTML = A.aviso ? "📢 " + esc(A.aviso).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>") : "<span class='ajuda'>Sem aviso.</span>";
+}
+
+/* ---------- sugestões da IA (análise semanal) ---------- */
+const CHAVE_SUG = "agp-editor-sugestoes";
+function confSug(){ try { return JSON.parse(localStorage.getItem(CHAVE_SUG) || "{}"); } catch(e){ return {}; } }
+function urlSug(){ const c = confSug(); return c.url || (CFG0.ia || {}).url || (CFG0.registro || {}).url || ""; }
+async function buscarSugestoes(){
+  const c = confSug(), url = urlSug();
+  if (!url || !c.chave){ sugestoes = { erro:"Informe o endereço do Apps Script e a chave do editor." }; return render(); }
+  sugestoes = { carregando:true }; render();
+  try {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "acao=sugestoes&chave=" + encodeURIComponent(c.chave));
+    const j = await r.json();
+    sugestoes = j.ok ? { lista:j.sugestoes } : { erro: j.erro === "chave" ? "Chave do editor incorreta." : "O Apps Script respondeu com erro: " + j.erro };
+  } catch(e){ sugestoes = { erro:"Não consegui falar com o Apps Script. Confira o endereço e se a implantação está como “Qualquer pessoa”." }; }
+  render();
+}
+async function marcarSugestao(linha, status){
+  const c = confSug(), url = urlSug();
+  if (sugestoes && sugestoes.lista) sugestoes.lista = sugestoes.lista.filter(s => s.linha !== linha);
+  try { await fetch(url, { method:"POST", body: JSON.stringify({ acao:"sugestao_status", chave:c.chave, linha, status }) }); } catch(e){ toast("Não consegui atualizar a planilha; a sugestão pode aparecer de novo."); }
+}
+const TIPO_SUG = { exemplos:"🔤 Jeito novo de perguntar", novo_assunto:"🆕 Assunto novo", outro_setor:"🧭 Outro setor", dados_insuficientes:"❓ Pergunta vaga" };
+function telaSugestoes(){
+  const c = confSug();
+  let lista = "";
+  if (!sugestoes) lista = `<p class="ajuda">Toque em “Buscar sugestões” para ver o que a análise semanal encontrou.</p>`;
+  else if (sugestoes.carregando) lista = `<p class="ajuda">Buscando…</p>`;
+  else if (sugestoes.erro) lista = `<div class="aviso erro">${esc(sugestoes.erro)}</div>`;
+  else if (!sugestoes.lista.length) lista = `<div class="aviso ok">Nenhuma sugestão pendente. 🎉</div>`;
+  else lista = sugestoes.lista.map(s => {
+    const p = s.proposta || {}, ras = p.rascunho, alvo = p.assunto_id && porId(p.assunto_id);
+    const ps = (p.perguntas || []);
+    let acao = "";
+    if (p.tipo === "exemplos" && alvo) acao = `<button class="b" data-ac="exemplos" data-l="${s.linha}">Adicionar ao assunto “${esc(alvo.titulo)}”</button>`;
+    else if (p.tipo === "novo_assunto") acao = `<button class="b" data-ac="novo" data-l="${s.linha}">${ras ? "Revisar o rascunho e criar o assunto" : "Criar assunto"}</button>`;
+    else if (p.tipo === "outro_setor" && porId("outros-setores")) acao = `<button class="b" data-ac="setor" data-l="${s.linha}">Adicionar a “${esc(porId("outros-setores").titulo)}”</button>`;
+    return `<div class="painel" style="border-radius:10px;margin:10px 0">
+      <div class="barra" style="margin:0"><b>${TIPO_SUG[p.tipo] || esc(p.tipo)}</b>
+        <span class="selo alterado">${ps.length} pergunta(s)</span>
+        ${p.tipo === "novo_assunto" ? `<span class="selo ${s.base_legal === "sim" ? "novo" : "removido"}">base legal: ${esc(s.base_legal || "não avaliada")}</span>` : ""}</div>
+      ${p.titulo ? `<p style="margin:8px 0 4px"><b>${esc(p.titulo)}</b>${p.setor ? " · " + esc(p.setor) : ""}</p>` : ""}
+      <ul style="margin:6px 0">${ps.slice(0,6).map(q => `<li>${esc(q)}</li>`).join("")}${ps.length > 6 ? `<li class="ajuda">e mais ${ps.length - 6}…</li>` : ""}</ul>
+      ${ras ? `<details><summary>Ver o rascunho da resposta</summary><div class="previa">${String(ras.resposta || "").split("||").map(b => `<div class="bolha">${md(b.trim())}</div>`).join("")}<p class="ajuda">Fonte: ${esc(ras.fonte || "—")}</p>${ras.pontos_de_atencao ? `<p class="ajuda">⚠️ ${esc(ras.pontos_de_atencao)}</p>` : ""}</div></details>` : ""}
+      ${p.tipo === "novo_assunto" && s.base_legal !== "sim" ? `<p class="ajuda">A IA não encontrou base suficiente nos documentos. Se a DIPA tiver a orientação, crie o assunto com a fonte correta; se não, vale avaliar uma instrução ou norma interna.</p>` : ""}
+      <div class="barra" style="margin:10px 0 0">${acao}<button class="b sec" data-ac="descartar" data-l="${s.linha}">Descartar</button></div>
+    </div>`;
+  }).join("");
+  $("#painel").innerHTML = `
+    <p class="ajuda" style="margin-top:0">Toda semana, a IA agrupa as perguntas que o AGP não resolveu e propõe soluções com base nos documentos oficiais. <b>Nada entra no AGP sem a sua revisão</b>: ao aceitar, o assunto abre preenchido para você conferir e salvar.</p>
+    <details ${urlSug() && c.chave && !(sugestoes && sugestoes.erro) ? "" : "open"}><summary>Conexão com a planilha</summary>
+      <label for="s-url">Endereço do Apps Script</label><input type="text" id="s-url" value="${esc(urlSug())}" placeholder="https://script.google.com/macros/s/…/exec">
+      <label for="s-chave">Chave do editor <small>(a CHAVE_EDITOR das Propriedades do script)</small></label><input type="text" id="s-chave" value="${esc(c.chave || "")}" autocomplete="off">
+      <p class="ajuda">Fica guardada só neste navegador.</p>
+    </details>
+    <div class="barra" style="margin-top:12px"><button class="b" id="s-buscar">🔄 Buscar sugestões</button></div>
+    ${lista}`;
+  const salvarConf = () => { try { localStorage.setItem(CHAVE_SUG, JSON.stringify({ url: $("#s-url").value.trim(), chave: $("#s-chave").value.trim() })); } catch(e){} };
+  $("#s-url").onchange = $("#s-chave").onchange = salvarConf;
+  $("#s-buscar").onclick = () => { salvarConf(); buscarSugestoes(); };
+  document.querySelectorAll("[data-ac]").forEach(b => b.onclick = () => {
+    const s = sugestoes.lista.find(x => x.linha === Number(b.dataset.l)), p = s.proposta, ras = p.rascunho || {};
+    if (b.dataset.ac === "descartar"){ marcarSugestao(s.linha, "descartada"); toast("Sugestão descartada."); return render(); }
+    sugAtual = s.linha; aba = "assuntos";
+    if (b.dataset.ac === "exemplos"){ editando = p.assunto_id; prefill = { exemplos:p.perguntas }; }
+    else if (b.dataset.ac === "setor"){ editando = "outros-setores"; prefill = { exemplos:p.perguntas }; }
+    else { editando = "__novo__"; prefill = { titulo: ras.titulo || p.titulo, demanda: ras.demanda || p.demanda, exemplos: (ras.exemplos || []).concat(p.perguntas), resposta: ras.resposta, fonte: ras.fonte, atencao: ras.pontos_de_atencao }; }
+    render(); scrollTo(0, 0);
+  });
+}
+
+/* ---------- testar e publicar ---------- */
+function limpo(a){
+  const o = {};
+  if (a.versaoBase) o.versaoBase = a.versaoBase;
+  if (a.aviso) o.aviso = a.aviso;
+  if (a.aviso && a.avisoAte) o.avisoAte = a.avisoAte;
+  ["assuntos", "removidos", "glossario", "testes", "fechamentos"].forEach(k => { if (a[k].length) o[k] = a[k]; });
+  if (Object.keys(a.demandas).length) o.demandas = a.demandas;
+  return o;
+}
+function gerarArquivo(){
+  return "/* AJUSTES DA BASE DO AGP\n" +
+    "   Gerado pelo editor (editor.html) em " + new Date().toLocaleString("pt-BR") + ".\n" +
+    "   Publique este arquivo no GitHub, na mesma pasta do index.html, substituindo o anterior.\n" +
+    "   Não edite à mão: abra o editor, faça as alterações e baixe de novo. */\n" +
+    "window.AJUSTES = " + JSON.stringify(limpo(A), null, 2) + ";\n";
+}
+function resumoAlteracoes(){
+  const L = [];
+  A.assuntos.forEach(x => L.push((ORIG_IDS.has(x.id) ? "✏️ Editado: " : "🆕 Novo: ") + x.titulo));
+  A.removidos.forEach(id => L.push("🗑️ Removido: " + ((ORIG_POR_ID[id] || {}).titulo || id)));
+  A.glossario.forEach(g => L.push((g.remover ? "🗑️ Termo removido: " : "📖 Termo: ") + g.termo));
+  if (A.aviso) L.push("📢 Aviso: " + A.aviso.slice(0, 80) + (A.avisoAte ? " (até " + A.avisoAte.split("-").reverse().join("/") + ")" : ""));
+  if (A.versaoBase) L.push("🏷️ Versão: " + A.versaoBase);
+  A.fechamentos.forEach(f => L.push((f.remover ? "📅 Dia volta a ter expediente: " : "📅 Sem expediente: ") + f.data.split("-").reverse().join("/") + (f.motivo ? " – " + f.motivo : "")));
+  const nt = A.testes.length; if (nt) L.push("🧪 " + nt + " pergunta(s) de teste");
+  return L;
+}
+function telaPublicar(){
+  const L = resumoAlteracoes();
+  const mudouConteudo = A.assuntos.length || A.removidos.length || A.glossario.length || A.fechamentos.length;
+  // a versão precisa mudar a cada publicação com alteração de conteúdo
+  const versaoOk = !mudouConteudo || !naoPublicado() || (A.versaoBase && A.versaoBase !== CFG0.versaoBase && A.versaoBase !== PUBLICADO.versaoBase);
+  $("#painel").innerHTML = `
+    <h2 style="margin:0 0 8px;font-size:18px">Alterações</h2>
+    ${L.length ? `<ul>${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ajuda">Nenhuma alteração em relação à base.</p>`}
+    ${naoPublicado() ? `<div class="aviso">Há alterações <b>ainda não publicadas</b>. Elas estão salvas só neste navegador.</div>` : `<div class="aviso ok">Tudo o que está aqui já é o que está publicado.</div>`}
+    ${!versaoOk ? `<div class="aviso">🏷️ Antes de publicar, troque a <b>versão da base</b> na aba “Aviso e versão”.</div>` : ""}
+    <h2 style="margin:18px 0 8px;font-size:18px">Como publicar</h2>
+    <ol class="passos">
+      <li><b>Teste antes.</b> <button class="b sec" id="p-teste">🧪 Rodar o autoteste com as alterações</button> <button class="b sec" id="p-conversa">💬 Conversar com o AGP alterado</button><br>
+        <span class="ajuda">Abrem numa nova aba, com uma faixa verde de “Prévia”. Nada é registrado na planilha. Se o autoteste mostrar falha, ajuste os exemplos do assunto indicado.</span></li>
+      <li><b>Baixe o arquivo.</b> <button class="b" id="p-baixar">⬇️ Baixar ajustes.js</button> <button class="b sec" id="p-copiar">📋 Copiar o conteúdo</button></li>
+      <li><b>Envie ao GitHub.</b> No repositório do AGP, clique em <b>Add file → Upload files</b>, arraste o <code>ajustes.js</code> (ele substitui o anterior) e clique em <b>Commit changes</b>.<br>
+        <span class="ajuda">Se preferir, abra o <code>ajustes.js</code> no GitHub, clique no lápis ✏️, apague tudo, cole o conteúdo copiado e salve com <b>Commit changes</b>.</span></li>
+      <li><b>Confira no ar</b> depois de 1 ou 2 minutos: abra o endereço do AGP com <code>?teste</code> no fim.</li>
+    </ol>
+    <div class="acoes"><button class="b perigo" id="p-descartar" ${naoPublicado() ? "" : "disabled"}>Descartar alterações não publicadas</button></div>
+    <div class="msgs" id="msgs"></div>`;
+  $("#p-teste").onclick = () => { salvar(); open("index.html?previa&teste", "_blank"); };
+  $("#p-conversa").onclick = () => { salvar(); open("index.html?previa", "_blank"); };
+  $("#p-baixar").onclick = () => {
+    const blob = new Blob([gerarArquivo()], { type:"text/javascript;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ajustes.js"; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast("Arquivo ajustes.js baixado. Agora envie ao GitHub (passo 3).");
+  };
+  $("#p-copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(gerarArquivo()); toast("Conteúdo copiado."); }
+    catch(e){ $("#msgs").innerHTML = `<textarea rows="10" readonly>${esc(gerarArquivo())}</textarea><p class="ajuda">Selecione tudo e copie (Ctrl+C).</p>`; }
+  };
+  $("#p-descartar").onclick = () => {
+    $("#msgs").innerHTML = `<div class="aviso erro">Descartar todas as alterações não publicadas e voltar ao que está publicado?<div class="barra" style="margin:8px 0 0"><button class="b perigo" id="ds">Sim, descartar</button><button class="b sec" id="dn">Cancelar</button></div></div>`;
+    $("#ds").onclick = () => { A = completar(PUBLICADO); salvar(); toast("Alterações descartadas."); render(); };
+    $("#dn").onclick = () => { $("#msgs").innerHTML = ""; };
+  };
+}
+
+/* ---------- início ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { aba = b.dataset.aba; editando = null; glossEdit = null; sugAtual = null; render(); });
+(function iniciar(){
+  if (!ORIG_BASE.length){ $("#painel").innerHTML = `<div class="aviso erro">Não encontrei o <code>base.js</code>. O editor precisa estar na mesma pasta do AGP.</div>`; return; }
+  let r = null; try { r = JSON.parse(localStorage.getItem(CHAVE_RASC) || "null"); } catch(e){}
+  if (r && r.A && JSON.stringify(completar(r.A)) !== JSON.stringify(PUBLICADO)){
+    A = completar(r.A);
+    $("#topo").innerHTML = `<div class="aviso">Continuando as alterações salvas neste navegador em ${esc(new Date(r.em).toLocaleString("pt-BR"))}, que ainda não foram publicadas. <button class="b sec" id="t-desc">Começar do que está publicado</button></div>`;
+    $("#t-desc").onclick = () => { A = completar(PUBLICADO); salvar(); $("#topo").innerHTML = ""; render(); };
+  }
+  try { localStorage.setItem(CHAVE_PREVIA, JSON.stringify(A)); } catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>

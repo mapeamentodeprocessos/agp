@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGP · Assistente de Gestão Patrimonial – DIPA/UFPB</title>
+<meta name="description" content="Assistente virtual da Divisão de Patrimônio (DIPA/PRA) da UFPB">
+<meta name="theme-color" content="#0E2240" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1322" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fontes/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  /* fontes hospedadas junto do site (funcionam sem internet; licença livre em fontes/LICENCAS.txt) */
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(fontes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:italic;font-display:swap;src:url(fontes/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2")}
+  @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(fontes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:700;font-style:normal;font-display:swap;src:url(fontes/bricolage-grotesque-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Bricolage Grotesque";font-weight:800;font-style:normal;font-display:swap;src:url(fontes/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+  :root{
+    --tinta:#0E2240; --azul:#12509A; --azul-esc:#0d3f7c; --ambar:#F2B33D; --verde:#3DBE7A;
+    --fundo-app:#ECEFF3; --fundo-fora:#D5DCE4; --cabecalho:#0E2240;
+    --bolha-bot:#FFFFFF; --bolha-user:#12509A; --texto-user:#FFFFFF;
+    --texto:#1B2A3D; --forte:#0E2240; --ardosia:#5D6E82; --hora:#8091A5;
+    --linha:#D3DBE4; --superficie:#FFFFFF; --realce:#EEF4FB; --suave:#E3E9EF;
+    --f-texto:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --f-marca:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;
+    /* nomes antigos, mantidos por compatibilidade */
+    --claro:#DCE8F7; --borda:var(--linha); --cinza:var(--ardosia); --azul2:var(--azul);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --fundo-app:#0F1724; --fundo-fora:#0A111C; --cabecalho:#0B1322;
+      --bolha-bot:#1A2534; --bolha-user:#2A66B8; --texto:#E3EAF2; --forte:#FFFFFF; --ardosia:#9AABBF; --hora:#8597AD;
+      --linha:#2B3A4F; --superficie:#1A2534; --realce:#22324A; --suave:#223047; --claro:#22324A; --azul:#5AA0F0; --azul-esc:#7DB4F5;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:var(--f-texto);background:var(--fundo-fora);color:var(--texto);display:flex;justify-content:center;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .app{width:100%;max-width:760px;height:100dvh;display:flex;flex-direction:column;background:var(--fundo-app);position:relative}
+
+  /* cabeçalho */
+  header{background:var(--cabecalho);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 8px 10px 14px;display:flex;align-items:center;gap:12px;z-index:2}
+  .avatar{width:42px;height:42px;border-radius:50%;background:#fff;color:#0E2240;display:grid;place-items:center;font:800 13.5px/1 var(--f-marca);letter-spacing:-.3px;flex:none;position:relative}
+  .avatar::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:var(--verde);border:2.5px solid var(--cabecalho)}
+  .titulo{min-width:0;flex:1}
+  header h1{font:700 18px/1.15 var(--f-marca);letter-spacing:-.2px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header p{font-size:12.5px;margin:1px 0 0;color:#B8C6D8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #status{font-size:12px;color:#8FE0B4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hacoes{display:flex;gap:2px;flex:none}
+  .hbtn{width:42px;height:42px;border-radius:50%;background:none;border:0;color:#DCE6F2;display:grid;place-items:center;cursor:pointer;position:relative;padding:0}
+  .hbtn:hover{background:rgba(255,255,255,.1);color:#fff}
+  .hbtn[hidden]{display:none}
+  .hbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .hbtn.ativo::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--ambar);border:1.5px solid var(--cabecalho)}
+
+  /* faixa de aviso da DIPA */
+  .aviso{background:#FFF3D1;color:#5A4300;font-size:14px;line-height:1.45;padding:10px 44px 10px 14px;position:relative;border-bottom:1px solid #F0D893}
+  .aviso.previa{background:#E3F5EA;border-color:#A8DDBD;color:#1D5B35}
+  .aviso button{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:inherit;cursor:pointer;padding:2px 8px;border-radius:8px}
+
+  /* conversa */
+  #chat{flex:1;overflow-y:auto;padding:14px 12px 12px;scroll-behavior:smooth;overscroll-behavior:contain}
+  .dia{text-align:center;margin:2px 0 10px}
+  .dia span{color:var(--ardosia);font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--suave)}
+  .msg{display:flex;margin:3px 0;animation:entra .2s ease-out;align-items:flex-end;gap:7px}
+  .msg.novo{margin-top:14px}
+  @keyframes entra{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .msg.user{justify-content:flex-end}
+  .mini{display:none}
+  .bolha{max-width:min(86%,600px);padding:10px 14px 9px;border-radius:18px;line-height:1.5;font-size:16px;word-wrap:break-word;position:relative}
+  .bot .bolha{background:var(--bolha-bot);color:var(--texto);box-shadow:0 1px 2px rgba(14,34,64,.07)}
+  .msg.novo.bot .bolha{border-top-left-radius:6px}
+  .user .bolha{background:var(--bolha-user);color:var(--texto-user)}
+  .msg.novo.user .bolha{border-top-right-radius:6px}
+  .user .bolha a{color:#fff}
+  .hora{float:right;font-size:11.5px;color:var(--hora);margin:7px -2px -4px 12px;line-height:1;white-space:nowrap;user-select:none}
+  .bot .hora{float:none;display:block;text-align:right;margin:2px -4px -3px 0}
+  .user .hora{color:rgba(255,255,255,.75)}
+  .hora.oculta{display:none}
+  .ticks{letter-spacing:-3px;margin-left:3px;padding-right:3px}
+  .ticks.lido{color:#A8D8FF}
+  .digitando .hora{display:none}
+  .bolha ul,.bolha ol{margin:6px 0;padding-left:22px}
+  .bolha li{margin:4px 0}
+  .bolha li::marker{color:var(--azul);font-weight:700}
+  .user .bolha li::marker{color:#fff}
+  .bolha p{margin:0 0 8px}.bolha p:last-child{margin:0}
+  .bolha strong{font-weight:700;color:var(--forte)}
+  .user .bolha strong{color:#fff}
+  .bolha a{color:var(--azul);font-weight:700;text-underline-offset:2px}
+  .fonte{font-size:12px;color:var(--ardosia);margin:4px 0 4px 10px}
+  .termo{border-bottom:2px dotted var(--azul);cursor:help}
+  .termo:focus{outline:none;background:var(--realce);border-radius:3px}
+  .def{display:inline;font-size:.9em;color:var(--forte);background:var(--realce);border-radius:6px;padding:1px 7px;margin-left:3px}
+  .progresso{font-size:12px;color:var(--ardosia);margin:0 0 4px;font-weight:700}
+
+  /* digitando */
+  .digitando .bolha{display:flex;gap:5px;align-items:center;padding:15px 16px}
+  .digitando span{width:7px;height:7px;border-radius:50%;background:var(--ardosia);animation:pulo 1.1s infinite ease-in-out}
+  .digitando span:nth-child(2){animation-delay:.15s}.digitando span:nth-child(3){animation-delay:.3s}
+  @keyframes pulo{0%,80%,100%{opacity:.3;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+
+  /* opções */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px 2px;transition:opacity .2s}
+  .chips.usado{opacity:.45}
+  .chip{background:var(--superficie);color:var(--azul);border:1.5px solid var(--linha);padding:9px 15px;border-radius:999px;font:700 14.5px/1.25 var(--f-texto);cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:var(--azul);background:var(--realce)}
+  .chip:active{transform:scale(.98)}
+  .chips.usado .chip{cursor:default}
+  .avaliar{display:flex;align-items:center;gap:6px;margin:4px 0 8px 8px;font-size:13px;color:var(--ardosia)}
+  .avaliar button{border:1.5px solid var(--linha);background:var(--superficie);border-radius:999px;padding:3px 11px;font-size:14px;cursor:pointer}
+  .avaliar button:hover{border-color:var(--azul)}
+  .avaliar.feito button{display:none}
+
+  /* documento gerado */
+  .doc{background:var(--fundo-app);border:1.5px dashed var(--linha);border-radius:12px;padding:12px 14px;font-family:var(--f-texto);font-size:14px;white-space:pre-wrap;line-height:1.5;max-height:360px;overflow:auto;margin-top:8px;user-select:text;color:var(--texto)}
+  .acoesdoc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .acoesdoc button{background:var(--azul);color:#fff;border:0;border-radius:999px;padding:9px 15px;font:700 14px/1 var(--f-texto);cursor:pointer}
+  .acoesdoc button.sec{background:transparent;color:var(--azul);border:1.5px solid var(--linha)}
+
+  /* voltar ao fim da conversa */
+  .descer{position:absolute;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:0;background:var(--superficie);color:var(--azul);box-shadow:0 2px 10px rgba(14,34,64,.22);display:grid;place-items:center;cursor:pointer;z-index:3}
+  .descer[hidden]{display:none}
+  .descer svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .descer.nova::after{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:var(--ambar)}
+
+  /* caixa de mensagem */
+  .barra{display:flex;gap:6px;align-items:center;margin:2px 10px calc(6px + env(safe-area-inset-bottom));padding:6px;background:var(--superficie);border-radius:26px;box-shadow:0 0 0 1px var(--linha),0 8px 24px -16px rgba(14,34,64,.5)}
+  .barra:focus-within{box-shadow:0 0 0 2px var(--azul),0 8px 24px -16px rgba(14,34,64,.5)}
+  input{flex:1;min-width:0;border:0;border-radius:20px;padding:11px 12px 11px 14px;font:16px var(--f-texto);outline:none;background:transparent;color:var(--texto)}
+  input::placeholder{color:var(--hora)}
+  .barra input:focus-visible{outline:none}
+  .barra button{width:44px;height:44px;flex:none;border-radius:50%;background:var(--azul);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;padding:0}
+  .barra button svg{width:21px;height:21px}
+  .barra button:hover{background:var(--azul-esc)}
+  .barra button:disabled{opacity:.55}
+  .barra button[hidden]{display:none}
+  .barra .mic{background:var(--suave);color:var(--forte);font-size:0}
+  .barra .mic:hover{background:var(--linha)}
+  .barra .mic.ouvindo{background:#C62828;color:#fff;animation:pulsar 1.2s infinite}
+  @keyframes pulsar{50%{opacity:.65}}
+  footer{font-size:11.5px;line-height:1.4;color:var(--ardosia);text-align:center;padding:0 16px 8px}
+
+  @media (prefers-color-scheme:dark){
+    .aviso{background:#3A2F10;color:#FBE3A0;border-color:#5A4A1C}
+    .bot .bolha{box-shadow:none}
+    .barra button{color:#0B1322}.barra .mic{color:var(--forte)}
+    .acoesdoc button{color:#0B1322}
+  }
+  @media (min-width:760px){ .app{border-left:1px solid var(--linha);border-right:1px solid var(--linha)} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important;transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="avatar" aria-hidden="true">AGP</div>
+    <div class="titulo">
+      <h1 id="nomeBot">AGP</h1>
+      <p id="subtitulo">Assistente de Gestão Patrimonial</p>
+      <div id="status">online</div>
+    </div>
+    <div class="hacoes">
+      <button type="button" id="btnInstalar" class="hbtn" title="Instalar o AGP no celular" aria-label="Instalar o AGP no celular" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
+      <button type="button" id="btnAvisos" class="hbtn" title="Receber avisos da DIPA" aria-label="Receber avisos da DIPA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
+      <button type="button" id="btnNova" class="hbtn" title="Começar uma nova conversa" aria-label="Começar uma nova conversa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg></button>
+    </div>
+  </header>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <main id="chat" aria-live="polite"></main>
+
+  <button type="button" id="btnDescer" class="descer" title="Ir para a última mensagem" aria-label="Ir para a última mensagem" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="form" class="barra">
+    <input id="entrada" type="text" placeholder="Escreva sua mensagem…" aria-label="Escreva sua mensagem" maxlength="400">
+    <button type="button" id="btnMic" class="mic" title="Falar a pergunta" aria-label="Falar a pergunta" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    <button type="button" id="btnEnviar" title="Enviar" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.1 15 12 3.4 13.9z" fill="currentColor"/></svg></button>
+  </div>
+  <footer>Assistente virtual da DIPA/UFPB com respostas automáticas. Para casos específicos, fale com a equipe.<span id="versaoBase"></span><span id="avisoRegistro" hidden> As perguntas são registradas de forma anônima para melhorar o assistente: não informe dados pessoais.</span></footer>
+</div>
+
+<script src="base.js"></script>
+<script src="ajustes.js" onerror="window.AJUSTES = window.AJUSTES || null"></script>
+<script>
+"use strict";
+/* =====================================================================
+   0. AJUSTES DO EDITOR (ajustes.js) – aplicados por cima da base.js
+   Com ?previa no endereço, usa as alterações ainda não publicadas que o
+   editor guardou neste navegador (e não registra nada na planilha).
+   ===================================================================== */
+const PREVIA = typeof location !== "undefined" && /[?&]previa\b/.test(location.search);
+(function aplicarAjustes(){
+  let A = window.AJUSTES;
+  if (PREVIA){ try { const p = JSON.parse(localStorage.getItem("agp-ajustes-previa") || "null"); if (p) A = p; } catch(e){} }
+  window.CONFIG = window.CONFIG || {};
+  if (PREVIA) window.CONFIG.registro = { url:"" };
+  if (!A) return;
+  const rem = new Set(A.removidos || []);
+  const B = (window.BASE || []).filter(i => !rem.has(i.id));
+  (A.assuntos || []).forEach(n => { const novo = Object.assign({}, n, { _ajuste:true }); const k = B.findIndex(i => i.id === n.id); if (k >= 0) B[k] = novo; else B.push(novo); });
+  const ids = new Set(B.map(i => i.id));
+  B.forEach(i => { if (i.relacionadas) i.relacionadas = i.relacionadas.filter(r => ids.has(r)); });
+  window.BASE = B;
+  const G = window.GLOSSARIO = (window.GLOSSARIO || []).slice();
+  (A.glossario || []).forEach(g => {
+    const k = G.findIndex(x => x.termo.toLowerCase() === String(g.termo).toLowerCase());
+    if (g.remover){ if (k >= 0) G.splice(k, 1); } else if (k >= 0) G[k] = g; else G.push(g);
+  });
+  window.DEMANDAS = Object.assign({}, window.DEMANDAS || {}, A.demandas || {});
+  rem.forEach(id => { delete window.DEMANDAS[id]; });
+  window.TESTES = (window.TESTES || []).filter(([q, id]) => !rem.has(id)).concat(A.testes || []);
+  ["versaoBase", "aviso", "avisoAte"].forEach(k => { if (A[k] !== undefined && A[k] !== "") window.CONFIG[k] = A[k]; });
+  if (Array.isArray(A.fechamentos) && A.fechamentos.length){
+    const ex = window.CONFIG.expediente = Object.assign({}, window.CONFIG.expediente || {});
+    ex.fechamentos = (ex.fechamentos || []).filter(f => !A.fechamentos.some(g => g.data === f.data)).concat(A.fechamentos.filter(f => !f.remover));
+  }
+  window.AJUSTES_APLICADOS = A;
+})();
+
+/* =====================================================================
+   1. TEXTO E BUSCA
+   ===================================================================== */
+const STOP = new Set(("a o e de da do das dos em no na nos nas um uma uns umas para pra pro por pelo pela com sem que deste desta neste nesta desse dessa nesse nessa agora hoje ontem ai aqui la consigo conseguequal quais " +
+  "como onde quando se eu meu minha meus minhas me mim voce vc tem ter tenho ha ao aos as os " +
+  "isso isto esse essa este esta estao preciso precisa quero queria gostaria saber fazer faco pode posso devo deve " +
+  "sobre mais muito ja ou ser sao foi ele ela eles elas seu sua nosso nossa nossos la ai agora entao tipo " +
+  "oi ola bom dia boa tarde noite favor porfavor obrigado obrigada duvida ajuda ajudar alguem algum alguma " +
+  "fiz faz feito vai vou ta tah esta estou estava hoje aqui gente pessoal coisa coisas caso quanto qto " +
+  "tudo todo toda todos todas cada mesmo ainda so somente apenas olha entao certo tbm tambem pedir pedi peco solicitar solicito saber").split(" "));
+
+function normalizar(t){
+  return (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+}
+function radical(w){
+  if (w.length > 5 && w.endsWith("coes")) return w.slice(0,-4)+"cao";
+  if (w.length > 5 && w.endsWith("soes")) return w.slice(0,-4)+"sao";
+  if (w.length > 4 && w.endsWith("ais")) return w.slice(0,-3)+"al";
+  if (w.length > 4 && w.endsWith("eis")) return w.slice(0,-3)+"el";
+  if (w.length > 4 && w.endsWith("res")) return w.slice(0,-2);
+  if (w.length > 3 && w.endsWith("s")) return w.slice(0,-1);
+  return w;
+}
+const tokensBrutos = t => normalizar(t).split(" ").filter(w => w && !STOP.has(w)).map(radical);
+
+const CANON = {};
+(window.SINONIMOS||[]).forEach(g=>{
+  const p = radical(normalizar(g[0]));
+  g.forEach(x => { CANON[radical(normalizar(x))] = p; });
+});
+const canon = w => CANON[w] || w;
+
+function lev(a,b){
+  if (Math.abs(a.length-b.length) > 2) return 9;
+  const m = Array.from({length:a.length+1},(_,i)=>[i]);
+  for (let j=1;j<=b.length;j++) m[0][j]=j;
+  for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++){
+    m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if (i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) m[i][j]=Math.min(m[i][j],m[i-2][j-2]+1);
+  }
+  return m[a.length][b.length];
+}
+
+const BASE = window.BASE || [];
+const POR_ID = Object.fromEntries(BASE.map(i=>[i.id,i]));
+// Nomes de objetos (computador, cadeira, ar-condicionado...) vindos dos exemplos não decidem o assunto:
+// quem decide é a ação ("sumiu", "transferir"). Só contam forte se estiverem em "palavras".
+const NOMES_OBJETO = new Set();
+(window.CLASSIFICADOR||[]).forEach(g => [g.item, ...(g.sinonimos||[])].forEach(n => tokensBrutos(n).forEach(w => NOMES_OBJETO.add(canon(w)))));
+["bem","patrimonio","material","equipamento","sala","setor"].forEach(w => NOMES_OBJETO.delete(canon(w)));
+const INDICE = BASE.map(item=>{
+  const termos = new Map();
+  const add = (w,p) => { const c = canon(w); termos.set(c, Math.max(termos.get(c)||0, p)); };
+  [item.titulo, ...(item.exemplos||[])].forEach(t => tokensBrutos(t).forEach(w => add(w, NOMES_OBJETO.has(canon(w)) ? 0.35 : 1)));
+  // palavra-chave simples soma no índice; expressão de várias palavras vale como frase inteira
+  const chaves = [];
+  const pal = new Set();
+  const combos = []; // "velho+trocar": todas as partes precisam aparecer, em qualquer ordem
+  (item.palavras||[]).forEach(t => {
+    if (t.includes("+")){ combos.push(t.split("+").map(p => tokensBrutos(p).map(canon)).flat()); return; }
+    const tk = tokensBrutos(t); if (tk.length <= 1) tk.forEach(w => { add(w,1.4); pal.add(canon(w)); }); else chaves.push(" " + tk.map(canon).join(" ") + " ");
+  });
+  tokensBrutos(item.categoria).forEach(w => add(w,0.5));
+  return { item, termos, chaves, pal, combos, titulo: new Set(tokensBrutos(item.titulo).map(canon)), frases: [item.titulo, ...(item.exemplos||[])].map(normalizar) };
+});
+const VOCAB = new Set(Object.keys(CANON));
+INDICE.forEach(x => x.termos.forEach((_,k)=>VOCAB.add(k)));
+BASE.forEach(i => [i.titulo, ...(i.exemplos||[]), ...(i.palavras||[])].forEach(t => tokensBrutos(t).forEach(w=>VOCAB.add(w))));
+const DF = {}; INDICE.forEach(x => x.termos.forEach((_,k)=>{ DF[k]=(DF[k]||0)+1; }));
+const idf = k => Math.log(1 + INDICE.length / (DF[k]||1));
+
+function corrigir(w){
+  if (VOCAB.has(w) || NOMES_OBJETO.has(w) || w.length < 6 || /^\d+$/.test(w)) return w;
+  let melhor = w, dist = w.length >= 9 ? 2 : 1;
+  VOCAB.forEach(v => { if (v[0] !== w[0]) return; const d = lev(w,v); if (d <= dist && d > 0){ dist = d; melhor = v; } });
+  return melhor;
+}
+const termosDe = t => [...new Set(tokensBrutos(t).map(corrigir).map(canon))];
+
+function buscar(texto, bonus){
+  const q = termosDe(texto), qn = normalizar(texto);
+  if (!q.length) return [];
+  return INDICE.map(x=>{
+    let s = 0, max = 0;
+    // nome de objeto pesa pouco, exceto no assunto que o declara como palavra-chave (ex.: "papel" no almoxarifado)
+    q.forEach(w => { const conhecido = VOCAB.has(w); const i = idf(w) * (NOMES_OBJETO.has(w) && !x.pal.has(w) ? 0.4 : 1); max += conhecido ? i : 0.35; if (x.termos.has(w)) s += i * x.termos.get(w); });
+    let score = max ? s / max : 0;
+    if (qn.length > 8 && x.frases.some(f => f === qn || (f.length > 10 && qn.includes(f)))) score += 0.5;
+    if (score > 0 && x.titulo.size){ let c = 0; x.titulo.forEach(w => { if (q.includes(w)) c++; }); score += 0.3 * c / x.titulo.size; }
+    if (x.chaves.length){ const qs = " " + q.join(" ") + " "; const qt = " " + tokensBrutos(texto).map(canon).join(" ") + " "; if (x.chaves.some(c => qs.includes(c) || qt.includes(c))) score += 0.35; }
+    if (x.combos.length && x.combos.some(c => c.every(w => q.includes(w)))) score += 0.45;
+    if (bonus && bonus[x.item.id]) score += bonus[x.item.id];
+    const cob = q.length ? q.filter(w => x.termos.has(w)).length / q.length : 0;
+    return { item: x.item, score, cob };
+  }).filter(r => r.score > 0.05).sort((a,b)=>b.score-a.score);
+}
+
+
+/* ---------- classificador consumo x permanente ---------- */
+const normRad = s => normalizar(s).split(" ").filter(Boolean).map(radical).join(" ");
+const CLASSES = [];
+(window.CLASSIFICADOR||[]).forEach(g => [g.item, ...(g.sinonimos||[])].forEach(nome => {
+  const n = normRad(nome); if (n) CLASSES.push({ nome, n, g, palavras: n.split(" ").length });
+}));
+function acharProdutos(texto){
+  const msg = " " + normRad(texto) + " ";
+  const achados = [];
+  CLASSES.slice().sort((a,b)=>b.n.length-a.n.length).forEach(c => {
+    const i = msg.indexOf(" "+c.n+" ");
+    if (i < 0) return;
+    const ini = i, fim = i + c.n.length + 1;
+    if (achados.some(a => ini < a.fim && fim > a.ini)) return;
+    achados.push({ ...c, ini, fim });
+  });
+  if (!achados.length){
+    // tolera erro de digitação em nomes de uma palavra com 6+ letras
+    msg.trim().split(" ").forEach(w => {
+      if (w.length < 7 || achados.length || VOCAB.has(w) || CANON[w]) return;
+      const c = CLASSES.find(c => c.palavras === 1 && c.n.length >= 7 && c.n[0] === w[0] && lev(w, c.n) === 1);
+      if (c) achados.push({ ...c, ini:0, fim:0 });
+    });
+  }
+  const vistos = new Set();
+  return achados.sort((a,b)=>a.ini-b.ini).filter(a => { const k = a.g.item; if (vistos.has(k)) return false; vistos.add(k); return true; });
+}
+function cardClassificacao(a){
+  const g = a.g, sub = (window.SUBITENS||{})[g.tipo]?.[g.sub] || "";
+  const nome = a.nome.charAt(0).toUpperCase() + a.nome.slice(1);
+  if (g.tipo === "C")
+    return "**" + nome + "** é **material de consumo** 🧾\n- Natureza de despesa: **3.3.90.30." + g.sub + "** · " + sub + "\n- **Não é tombado** e não recebe plaqueta" + (g.obs ? "\n\n⚠️ " + g.obs : "");
+  return "**" + nome + "** é **material permanente** 🏷️\n- Natureza de despesa: **4.4.90.52." + g.sub + "** · " + sub + "\n- **É tombado**: recebe número de tombo e plaqueta e entra no termo de responsabilidade do setor" + (g.obs ? "\n\n⚠️ " + g.obs : "");
+}
+// extrai o nome do item de perguntas como "MOP é considerado material permanente?"
+const GENERICO_ITEM = /^(bem|bens|material|materiais|item|itens|isso|isto|esse|essa|este|esta|qual|quais|o que|que|como|todo|tudo|ele|ela|equipamento|equipamentos|produto|produtos|coisa)$/;
+function extrairItem(texto){
+  const t = normalizar(texto).replace(/^(oi|ola|bom dia|boa tarde|boa noite|me diz|me diga|diz ai|por favor|pfv|queria saber|quero saber|gostaria de saber|sabe me dizer|voce sabe)\s+/,"").replace(/^(se|o|a|os|as|um|uma)\s+/,"");
+  const m = t.match(/^(.{2,45}?)\s+(e|eh|sao|seria|sera|fica|entra|conta|vira|precisa|precisam|deve|devem|tem que|vai|recebe|recebem|leva)\b/);
+  if (!m) return null;
+  const nome = m[1].replace(/^(o|a|os|as|um|uma)\s+/,"").trim();
+  if (!nome || GENERICO_ITEM.test(nome) || nome.split(" ").length > 6) return null;
+  // recupera a grafia original do usuário (com acentos e maiúsculas)
+  const orig = texto.split(/\s+/).filter(w => normalizar(w));
+  const normW = orig.map(w => normalizar(w));
+  const alvo = nome.split(" ");
+  for (let k = 0; k + alvo.length <= normW.length; k++)
+    if (alvo.every((w,x) => normW[k+x] === w)) return orig.slice(k, k+alvo.length).join(" ").replace(/[?!.,;:]+$/,"");
+  return nome;
+}
+async function itemDesconhecido(nome){
+  registrar("item_desconhecido", { assunto: nome });
+  if (registrarFalha()) return encaminharAtendimento();
+  E.falhas = 0; E.ultimo = "bem-permanente-consumo"; E.pendente = null; E.aguardandoMais = true;
+  await falar("Ainda não tenho **" + nome + "** na minha lista de itens. 😕 Mas dá para chegar à resposta com estas perguntas:||1. Em uso normal, ele **dura mais de 2 anos**?\n2. Ele **mantém a forma** com o uso, sem quebrar fácil, sem se desgastar e sem ser transformado?\n3. Ele funciona **sozinho**, sem ser peça incorporada a outro bem?\n\n**Sim para as três:** tende a ser **permanente** (4.4.90.52), e é tombado.\n**Não para alguma:** tende a ser **consumo** (3.3.90.30), e não é tombado.||Se você me disser o **nome mais comum** do item ou **para que ele serve** (ex.: \"esfregão de limpeza\", \"peça de computador\"), eu tento de novo. Se a dúvida continuar, a equipe da DIPA confirma: **" + (CFG.contato?.email||"") + "** · **" + (CFG.contato?.telefone||"") + "**.");
+  linhaFonte("MCASP; Portaria STN nº 448/2002");
+  chips([{ texto:"Ver os 5 critérios do MCASP", acao:()=>{ balao("user","Ver os 5 critérios do MCASP"); responderIntencao(POR_ID["bem-permanente-consumo"],{comoClique:true}); } },
+         { texto:"Falar com a equipe", acao:()=>{ balao("user","Falar com a equipe"); responderIntencao(POR_ID["contato"]||POR_ID["falar-servidor"],{comoClique:true}); } }]);
+}
+// quantas palavras relevantes sobram na mensagem além dos itens encontrados
+function sobra(texto, achados){
+  let m = " " + normRad(texto) + " ";
+  achados.forEach(a => { m = m.split(" "+a.n+" ").join(" "); });
+  return tokensBrutos(m).filter(w => !["e","o","a","eh","sobre","tambem","esse","essa","isso","dele","dela","material","item"].includes(w)).length;
+}
+async function responderClassificacao(achados){
+  E.falhas = 0; E.ultimo = "bem-permanente-consumo"; E.pendente = null; E.aguardandoMais = true;
+  const lista = achados.slice(0,4);
+  let txt = lista.map(cardClassificacao).join("||");
+  const temP = lista.some(a => a.g.tipo === "P"), temC = lista.some(a => a.g.tipo === "C");
+  let fim = "";
+  if (temP) fim += "Se o bem permanente **chegou agora** e ainda não tem plaqueta, a unidade solicita o tombamento à DIPA. ";
+  if (temC && !temP) fim += "O material de consumo é controlado pelo **almoxarifado** e pela própria unidade, sem registro patrimonial. ";
+  fim += "Em caso-limite (item muito barato, frágil ou incorporado a outro bem), quem decide é a DIPA com base nos critérios do MCASP.";
+  await falar(txt + "||" + fim);
+  linhaFonte("MCASP; MTO; Portaria STN nº 448/2002");
+  registrar("classificacao", { assunto: lista.map(a=>a.nome+"="+a.g.tipo+a.g.sub).join("; ") });
+  avaliacao("bem-permanente-consumo");
+  const ops = [{ texto:"Quais são os critérios?", acao:()=>{ balao("user","Quais são os critérios?"); responderIntencao(POR_ID["bem-permanente-consumo"],{comoClique:true}); } }];
+  if (temP && POR_ID["tombamento"]) ops.push({ texto:"Como solicitar o tombamento?", acao:()=>{ balao("user","Como solicitar o tombamento?"); responderIntencao(POR_ID["tombamento"],{comoClique:true}); } });
+  ops.push({ texto:"Consultar outro item", acao:()=>{ balao("user","Consultar outro item"); falar("Pode mandar! Escreva o nome do item, por exemplo: *\"cafeteira é permanente?\"* 🙂"); } });
+  chips(ops);
+}
+const R_CLASSIF = /\b(permanente|permanentes|consumo|classifica\w*|natureza de despesa|elemento de despesa|339030|449052|3390\d*|4490\d*|custeio|capital)\b/;
+const R_CLASSIF2 = /\b(precisa|precisam|deve|devem|devo|tem que|tenho que|vai|vao|recebe|recebem|leva|levam|e|eh|sao|sera|seria|considerad\w*|entra|entram|conta como|posso)\b.{0,30}\b(tomba\w*|tombo|plaqueta\w*|patrimonio|patrimonial|incorporad\w*)\b/;
+// contexto que muda o assunto: "comprado com verba de projeto precisa de plaqueta" não é dúvida de classificação
+const R_CONTEXTO = /\b(software|licenc\w*|programa|projeto|verba|recurso|convenio|fundacao|comprad\w*|compramos|chegou|chegaram|nota fiscal|embutid\w*|instalad\w*|fixad\w*|fixo|biblioteca|doad\w*|doacao|ganhamos|emprestad\w*|comodato|particular|pessoal|meu proprio)\b/;
+const R_PEDIDO = /\b(preciso|precisamos|quero|queria|pedir|peco|solicitar|onde|comprar|conseguir|falta|acabou)\b/;
+
+/* =====================================================================
+   SEMÂNTICA DA DEMANDA: o que a pessoa diz que ACONTECEU ou QUER FAZER.
+   O AGP só responde um assunto compatível com a ação que a pessoa expressou.
+   Se ela citou só o objeto ("o projetor"), pergunta o que aconteceu.
+   ===================================================================== */
+const ACOES = {
+  sumir:      { desc:"o bem não foi encontrado", re:/\b(sumi\w*|desapare\w*|perd(i|eu|emos|eram)|extravi\w*|nao (encontr\w*|ach\w*|localiz\w*)|cade|onde (esta|foi parar)|nao aparece|nao sei onde)\b/, ids:["bem-nao-localizado","furto","levantamento-situacoes","divergencia-sipac","responsabilizacao"] },
+  furto:      { desc:"houve furto ou roubo", re:/\b(roub\w*|furt\w*|assalt\w*|arromb\w*|levaram|invadiram|foi levad\w* por|alguem levou|peg(ou|aram) .{0,40}nao devolve\w*)\b/, ids:["bem-particular","furto","responsabilizacao","bem-nao-localizado"] },
+  quebrar:    { desc:"o bem está com problema", re:/\b(quebr\w*|defeit\w*|pifo\w*|estrag\w*|queim\w*|danific\w*|rach\w*|trinc\w*|apita\w*|nao (liga|funciona|acende|esfria|imprime)|parou de funcionar|com problema|travando|barulho)\b/, ids:["bem-danificado","garantia","conserto-externo","recolhimento","bem-perigoso","responsabilizacao","trocar-movel-velho"] },
+  perigo:     { desc:"há risco de acidente", re:/\b(choque|fogo|fumaca|vazand\w*|vazamento|faisca|cheiro de queimado|incendio|explod\w*)\b/, ids:["bem-perigoso"] },
+  transferir: { desc:"mudar o bem de unidade", re:/\b(transfer\w*|ced(er|o)|para (o |a )?(outr\w* )?(departamento|coordenacao|centro|unidade|campus|curso|laboratorio) |para (outr\w*) (unidade|setor|departamento|centro|campus)|passar (o|a|os|as)? ?\w* para outr\w*|mandar (o|a|os|as)? ?\w* para (outr\w*|o departamento|a coordenacao)|ficar de vez)\b/, ids:["transferencia","emprestimo-unidade","mudanca-sala","troca-responsavel","mudanca-predio"] },
+  mudar:      { desc:"mudar o bem de lugar", re:/\b(mud(ar|ei|amos|ou|anca)|mover|move\w*|troc(ar|amos|ei) de (sala|lugar)|outra sala|remanej\w*)\b/, ids:["divergencia-sipac","bem-de-outra-unidade","mudanca-sala","mudanca-predio","transferencia","troca-responsavel"] },
+  levarFora:  { desc:"levar o bem para fora da UFPB", re:/\b(levar|levo|levei|retirar|sair com)\b.*\b(casa|fora|viagem|congresso|evento|campo|palestra|home office)\b|\b(home office|teletrabalho|trabalhar (em|de) casa|acautel\w*|emprestar|emprestimo|emprestad\w*)\b/, ids:["acautelamento","emprestimo-unidade","conserto-externo","uso-pessoal","uso-terceirizados","comodato-terceiros"] },
+  devolver:   { desc:"se desfazer do bem", re:/\b(devolv\w*|devolucao|recolh\w*|descart\w*|jogar fora|livrar|nao uso|sem uso|inservi\w*|sucata|desfaz\w*|baixa)\b/, ids:["recolhimento","bens-ociosos","eletronicos","bem-no-lixo","trocar-movel-velho","dados-sanitizacao","desfazimento","classificacao-inserviveis","leilao-cidadao","doacao-pela-ufpb"] },
+  entrada:    { desc:"registrar um bem que chegou", re:/\b(cheg(ou|aram)|receb(i|emos|eu|eram)|entreg(ou|aram)|compr(ei|amos|ou|aram)|nota fiscal|tomb(ar|amento)|incorpor\w*|ganh(ei|amos)|doaram)\b/, ids:["tombamento-duplicado","recebimento-compra","tombamento","bens-projeto","bens-paqtcpb","doacao-recebida","importacao","doacao-tre","bem-sem-plaqueta","livros-acervo","software-intangivel","veiculos","semoventes","conjuntos-componentes","imoveis","solicitar-compra","comodato-terceiros","doacao-pela-ufpb"] },
+  plaqueta:   { desc:"um problema com a plaqueta", re:/\b(plaquet\w*|plaquinha|etiquet\w*)\b/, ids:["bem-no-lixo","bem-de-outra-unidade","tombamento-duplicado","etiqueta","bem-sem-plaqueta","plaqueta-encontrada","tombamento","levantamento-situacoes","bens-projeto","bens-paqtcpb","livros-acervo","recebimento-compra","doacao-recebida","importacao","mobiliario-instalado","conjuntos-componentes","bem-no-lixo"] },
+  consultar:  { desc:"consultar bens ou informações", re:/\b(consult\w*|relatorio|lista de bens|quais bens|meus bens|minha carga|em meu nome|no meu nome|ver os bens|conferir)\b/, ids:["bem-de-outra-unidade","tombamento-duplicado","consultar-carga","dados-patrimoniais","carga-patrimonial","levantamento","sipac","status-processo"] },
+  responsavel:{ desc:"a responsabilidade pelos bens", re:/\b(responsav\w*|responsabilidade|chefia|chefe|aposent\w*|exonera\w*|redistribu\w*|removid\w*|remocao|assinar o termo|termo de responsabilidade|carga patrimonial|nada consta)\b/, ids:["troca-responsavel","carga-patrimonial","nada-consta","obrigacoes-recusa","responsabilizacao","consultar-carga","bem-compartilhado","uso-terceirizados","apl"] }
+};
+const CLASSES_DO_ASSUNTO = {};
+Object.entries(ACOES).forEach(([k,a]) => a.ids.forEach(id => (CLASSES_DO_ASSUNTO[id] = CLASSES_DO_ASSUNTO[id] || []).push(k)));
+const acoesDe = t => Object.keys(ACOES).filter(k => ACOES[k].re.test(t));
+// assuntos "de tema" (tipo de bem, norma, contato...): convivem com qualquer ação e não são bloqueados
+const TOPICOS = new Set(["documentos-processo","veiculos","semoventes","livros-acervo","software-intangivel","imoveis","iptu-imovel","bens-projeto","bens-paqtcpb","importacao","doacao-tre","comodato-terceiros","uso-terceirizados","bem-compartilhado","mobiliario-instalado","conjuntos-componentes","valor-historico","outros-setores","contato","falar-servidor","equipe","normas","depreciacao","tca","auditoria","inventario","inventario-2026","ciclo-inventario","levantamento","sipac-levantamento","levantamento-erros","apl","comissoes","sipac","o-que-e-dipa","almoxarifado","bem-perigoso","doacao-ano-eleitoral","bens-outros-orgaos","dados-patrimoniais","status-processo"]);
+const incompativel = (id, acoes) => acoes.length && !TOPICOS.has(id) && !acoes.some(k => ACOES[k].ids.includes(id));
+// assuntos criados ou editados no editor: são compatíveis com as ações que aparecem nos próprios exemplos
+function registrarAcoesDosAjustes(){
+  BASE.filter(i => i._ajuste).forEach(i => (i.exemplos || []).forEach(e => acoesDe(normalizar(e)).forEach(k => { if (!ACOES[k].ids.includes(i.id)) ACOES[k].ids.push(i.id); })));
+}
+// palavras que não dizem a demanda: lugares, números e verbos vagos
+const NEUTRAS = new Set(["sala","salas","bloco","predio","laboratorio","lab","coordenacao","departamento","centro","secretaria","corredor","auditorio","copa","campus","andar","nosso","nossa","nossos","nossas","meu","minha","esse","essa","aquele","aquela","mexer","resolver","ver","olhar","fazer","quero","queria","preciso","gostaria","sobre","respeito","questao","situacao","caso","nuns","numas","uns","umas","alguns","algumas","umas","dos","das","esses","essas"].map(w => canon(radical(w))));
+
+// a pessoa citou só o objeto: pergunta o que aconteceu, sem supor
+const ACOES_DO_OBJETO = [
+  ["🔧 Quebrou ou está com defeito", "bem-danificado", ["quebrou","quebrado","defeito","pifou","estragou","problema"]],
+  ["🔍 Sumiu ou não encontro", "bem-nao-localizado", ["sumiu","sumido","encontro","acho","desapareceu","perdi"]],
+  ["🚨 Foi furtado ou roubado", "furto", ["furtado","roubado","furto","roubo","roubaram","furtaram"]],
+  ["🚪 Mudar de sala", "mudanca-sala", ["sala","mudar","lugar"]],
+  ["🔁 Transferir para outra unidade", "transferencia", ["transferir","unidade","departamento","setor"]],
+  ["🏠 Levar para fora da UFPB", "acautelamento", ["levar","casa","fora","viagem","emprestar"]],
+  ["♻️ Devolver, não uso mais", "recolhimento", ["devolver","uso","descartar","recolher","velho"]],
+  ["🏷️ Está sem plaqueta", "bem-sem-plaqueta", ["plaqueta","etiqueta","tombo"]],
+  ["🧾 É permanente ou consumo?", "__classif", ["permanente","consumo","tombado","classificacao"]]
+];
+async function perguntarAcao(nome, prods){
+  E.aguardandoMais = false;
+  if (prods && prods[0] && prods[0].g.tipo === "C"){
+    const ops = [
+      { rotulo:"Quero pedir esse material", termos:["pedir","preciso","quero","acabou","falta"], acao:()=>responderIntencao(POR_ID["almoxarifado"],{comoClique:true}) },
+      { rotulo:"Quero saber se é consumo ou permanente", termos:["consumo","permanente","tombado","plaqueta"], acao:()=>responderClassificacao(prods) } ];
+    E.pendente = { id:"acao-objeto", opcoes:ops };
+    await falar("Certo, sobre **" + nome + "**. 🙂 **O que você precisa?**");
+    chips(ops.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+    return;
+  }
+  const ops = ACOES_DO_OBJETO.filter(([,id]) => id === "__classif" || POR_ID[id]).map(([rot,id,ter]) => ({ rotulo:rot.replace(/^\S+\s/,""), termos:ter,
+    acao: id === "__classif" ? (() => prods && prods.length ? responderClassificacao(prods) : responderIntencao(POR_ID["bem-permanente-consumo"],{comoClique:true})) : (() => responderIntencao(POR_ID[id], {comoClique:true})) }));
+  E.pendente = { id:"acao-objeto", opcoes:ops };
+  await falar("Certo, sobre **" + nome + "**. 🙂 Para eu te ajudar do jeito certo: **o que aconteceu com ele ou o que você precisa fazer?**");
+}
+// a pessoa disse uma ação, mas o assunto encontrado é de outra: pergunta entre os assuntos daquela ação
+async function esclarecerAcao(cls, r){
+  const permitidos = new Set(cls.flatMap(k => ACOES[k].ids));
+  const cand = r.filter(x => permitidos.has(x.item.id));
+  if (cand[0] && cand[0].score >= 0.3 && (!cand[1] || cand[0].score - cand[1].score >= 0.07)) return { responder: cand[0].item };
+  const ids = cand.slice(0,3).map(x => x.item.id);
+  cls.flatMap(k => ACOES[k].ids).forEach(id => { if (ids.length < 3 && !ids.includes(id) && POR_ID[id]) ids.push(id); });
+  if (registrarFalha()) { await encaminharAtendimento(); return { feito:true }; }
+  await falar("Entendi que " + ACOES[cls[0]].desc + ". 🙂 Para eu te orientar certo, **qual destas é a sua situação?**");
+  chips(ids.map(id => POR_ID[id]).filter(Boolean).map(i => ({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+  return { feito:true };
+}
+
+const GENERICOS = new Set(["bem","patrimonio","material","item","equipamento","objeto","movel","ufpb","universidade","setor","sala","coisa","duvida","pergunta","ajuda","informacao"].map(w => canon(radical(w))));
+const R_PRECISO = /^(?:eu |nos |o setor |nosso setor |a unidade |o laboratorio )?(?:preciso|precisamos|precisa|necessito|necessitamos) (?:de )?(?:um |uma |uns |umas |mais |outro |outra |novo |nova |novos |novas )?/;
+const R_OUTRA_ACAO = /\b(viaj\w*|viagem|servico|mandar|enviar|falar|usad\w*|levar|emprest\w*|devolv\w*|transfer\w*|mud\w*|consert\w*|tomb\w*|plaqueta|registrar|trocar|doar|apagar|formatar|recolh\w*|descart\w*|sab\w*|entender)\b/;
+const R_ACAO = /\b(sumiu|sumiram|furt\w*|roub\w*|quebr\w*|transfer\w*|recolh\w*|emprest\w*|consert\w*|doa\w*|devolv\w*|levar|mudar|mover|baixa|perdi|perdeu|danific\w*|inserv\w*|leilao|garantia|remov\w*|retir\w*|defeito\w*|pifou|parou|estragou|queimou|sumi\w*|desapare\w*|caiu|vazando|choque)\b/;
+
+/* =====================================================================
+   2. ESTADO DA CONVERSA
+   ===================================================================== */
+const CFG = window.CONFIG || {};
+const E = { iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
+            variante:{}, vistos:{}, semSolucao:0, duvidas:[], textoAtual:"", confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, detalheMostrado:{}, ocupado:false, form:null };
+
+const sorteio = arr => arr[Math.floor(Math.random()*arr.length)];
+const chance = p => Math.random() < p;
+function saudacaoHora(){
+  const h = new Date().getHours();
+  return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+}
+const comNome = (txt) => E.nome && chance(.5) ? txt.replace(/([!.?])$/, ", "+E.nome+"$1") : txt;
+
+/* =====================================================================
+   3. INTERFACE
+   ===================================================================== */
+const $chat = document.getElementById("chat");
+const $in = document.getElementById("entrada");
+const $btn = document.getElementById("btnEnviar");
+const $status = document.getElementById("status");
+document.getElementById("nomeBot").textContent = CFG.nomeBot || "Assistente";
+document.getElementById("subtitulo").textContent = CFG.subtitulo || "";
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function textoContato(){
+  const c = CFG.contato || {};
+  return "Aqui estão os contatos da **Divisão de Patrimônio**:||" +
+    (c.email ? "- **E-mail:** "+c.email+"\n" : "") +
+    (c.telefone ? "- **Telefone:** "+c.telefone+"\n" : "") +
+    (c.horario ? "- **Atendimento:** "+c.horario+"\n" : "") +
+    (c.endereco ? "- **Endereço:** "+c.endereco+"\n" : "") +
+    (c.mapa ? "- [Ver no mapa]("+c.mapa+")\n" : "") +
+    (c.pagina ? "- [Página da DIPA (formulários)]("+c.pagina+")" : "");
+}
+function md(texto){
+  const linhas = esc(texto).split("\n"); let html = "", lista = null, par = [];
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:)[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const fechaPar = () => { if (par.length){ html += "<p>"+inline(par.join("<br>"))+"</p>"; par=[]; } };
+  const fechaLista = () => { if (lista){ html += "</"+lista+">"; lista=null; } };
+  linhas.forEach(l=>{
+    const ul = l.match(/^\s*-\s+(.*)/), ol = l.match(/^\s*\d+\.\s+(.*)/);
+    if (ul || ol){
+      fechaPar(); const tipo = ul ? "ul" : "ol";
+      if (lista !== tipo){ fechaLista(); html += "<"+tipo+">"; lista = tipo; }
+      html += "<li>"+inline((ul||ol)[1])+"</li>";
+    } else { fechaLista(); if (l.trim()==="") fechaPar(); else par.push(l); }
+  });
+  fechaLista(); fechaPar(); return html;
+}
+
+let ultimoAutor = null;
+// rola até o fim, a menos que a pessoa tenha subido para reler: aí mostra o botão de descer
+const $descer = document.getElementById("btnDescer");
+const pertoDoFim = () => $chat.scrollHeight - $chat.scrollTop - $chat.clientHeight < 140;
+let estavaNoFim = true;
+function rolar(forcar){
+  requestAnimationFrame(() => {
+    if (forcar || estavaNoFim){ $chat.scrollTop = $chat.scrollHeight; }
+    else if ($descer){ $descer.hidden = false; $descer.classList.add("nova"); }
+  });
+}
+$chat.addEventListener("scroll", () => { estavaNoFim = pertoDoFim(); if ($descer && estavaNoFim){ $descer.hidden = true; $descer.classList.remove("nova"); } else if ($descer && $chat.scrollHeight - $chat.scrollTop - $chat.clientHeight > 300) $descer.hidden = false; }, { passive:true });
+if ($descer) $descer.onclick = () => { $chat.scrollTop = $chat.scrollHeight; $descer.hidden = true; $descer.classList.remove("nova"); };
+/* ---------- Glossário: termo técnico sublinhado na 1ª ocorrência; tocar mostra a explicação ---------- */
+const GLOSS = (window.GLOSSARIO||[]).flatMap(g => [g.termo, ...(g.sinonimos||[])].map(n => ({ nome:n, g }))).sort((a,b) => b.nome.length - a.nome.length);
+const GLOSS_RE = GLOSS.length ? new RegExp("(^|[^\\wÀ-ÿ])(" + GLOSS.map(x => x.nome.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")(?![\\wÀ-ÿ])", "i") : null;
+function marcarTermos(raiz){
+  if (!GLOSS_RE || CFG.glossario === false || !E) return;
+  E.glossVisto = E.glossVisto || new Set();
+  const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".doc,.termo,.def,a,.mini,button") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nos = []; while (walker.nextNode()) nos.push(walker.currentNode);
+  let marcados = 0;
+  nos.forEach(no => {
+    let texto = no.nodeValue, m, frag = null, resto = texto;
+    while (resto && (m = resto.match(GLOSS_RE))){
+      const achado = GLOSS.find(x => x.nome.toLowerCase() === m[2].toLowerCase());
+      const ini = m.index + m[1].length, fim = ini + m[2].length;
+      const sigla = achado && /^[A-Z]{2,}$/.test(achado.nome) && m[2] !== achado.nome; // sigla só em maiúsculas
+      if (!achado || sigla || achado.g.marcar === false || E.glossVisto.has(achado.g.termo) || marcados >= 3){ if (!frag) frag = document.createDocumentFragment(); frag.appendChild(document.createTextNode(resto.slice(0, fim))); resto = resto.slice(fim); continue; }
+      E.glossVisto.add(achado.g.termo); marcados++;
+      if (!frag) frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(resto.slice(0, ini)));
+      const s = document.createElement("span"); s.className = "termo"; s.tabIndex = 0; s.textContent = m[2];
+      s.title = achado.g.def; s.setAttribute("role","button"); s.setAttribute("aria-label", m[2] + ": toque para ver o significado");
+      const abrir = () => { const prox = s.nextSibling; if (prox && prox.classList && prox.classList.contains("def")) { prox.remove(); return; } const d = document.createElement("span"); d.className = "def"; d.textContent = achado.g.def; s.after(d); };
+      s.onclick = abrir; s.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
+      frag.appendChild(s);
+      resto = resto.slice(fim);
+    }
+    if (frag){ if (resto) frag.appendChild(document.createTextNode(resto)); no.replaceWith(frag); }
+  });
+}
+function balao(quem, html){
+  const d = document.createElement("div");
+  d.className = "msg "+quem+(ultimoAutor!==quem ? " novo" : "");
+  const hora = quem.includes("digitando") ? "" : '<span class="hora">' + new Date().toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" }) + (quem === "user" ? '<span class="ticks" aria-hidden="true">✓✓</span>' : "") + '</span>';
+  d.innerHTML = (quem.startsWith("bot") ? '<div class="mini">AGP</div>' : "") + '<div class="bolha">'+html+hora+'</div>';
+  if (quem === "bot") marcarTermos(d.querySelector(".bolha"));
+  // horário só na última bolha de uma sequência do mesmo autor
+  const ant = $chat.lastElementChild;
+  if (!quem.includes("digitando") && ant && ant.classList.contains("msg") && ant.classList.contains(quem.split(" ")[0]) && !ant.classList.contains("digitando")){
+    const h0 = ant.querySelector(".hora"); if (h0 && !h0.querySelector(".ticks")) h0.classList.add("oculta");
+  }
+  $chat.appendChild(d); rolar(quem === "user");
+  if (!quem.includes("digitando")) ultimoAutor = quem.split(" ")[0];
+  return d;
+}
+function linhaFonte(f){ const d=document.createElement("div"); d.className="fonte"; d.textContent="📄 "+f; $chat.appendChild(d); rolar(); }
+function chips(lista){
+  if (!lista.length) return;
+  const c = document.createElement("div"); c.className = "chips";
+  lista.forEach(({texto, acao})=>{
+    const b = document.createElement("button"); b.type="button"; b.className="chip"; b.textContent = texto;
+    b.onclick = () => { if (E.ocupado) return; c.classList.add("usado"); acao(); };
+    c.appendChild(b);
+  });
+  $chat.appendChild(c); rolar();
+}
+function apagarChipsAntigos(){ document.querySelectorAll(".chips:not(.usado)").forEach(c=>c.classList.add("usado")); }
+
+const espera = ms => new Promise(r=>setTimeout(r,ms));
+// status do cabeçalho: online, ou sem internet (as respostas da base continuam funcionando)
+const statusPadrao = () => navigator.onLine === false ? "sem internet · respostas da base funcionando" : "online";
+async function falar(texto){
+  document.querySelectorAll(".ticks:not(.lido)").forEach(t => t.classList.add("lido"));   // mensagem lida
+  E.ocupado = true; $btn.disabled = true; $status.textContent = "digitando…";
+  const partes = texto.split("||").map(s=>s.trim()).filter(Boolean);
+  for (const p of partes){
+    const d = balao("bot digitando","<span></span><span></span><span></span>");
+    await espera(Math.min(1900, 450 + p.length * 9));
+    d.remove(); balao("bot", md(p));
+    await espera(180);
+  }
+  E.ocupado = false; $btn.disabled = false; $status.textContent = statusPadrao();
+}
+
+/* =====================================================================
+   4. RESPOSTAS
+   ===================================================================== */
+const ABERTURAS = ["Claro!", "Boa pergunta!", "Vamos lá!", "Certo!", "Entendi.", "Pode deixar!", "Com certeza!"];
+const NAO_ABRIR = /^(calma|poxa|claro|otimo|esse|nao|sem problema|eu nao|da pra|funciona|pode|primeiro|aqui|pela|pelo|a |o |guia|vamos|para |pra |sobre|parabens|o que|bens|bem )/i;
+
+function escolherVariante(item){
+  const rs = item.respostas || [""];
+  const v = ((E.variante[item.id] ?? -1) + 1) % rs.length;
+  E.variante[item.id] = v; return rs[v];
+}
+
+const MODELOS = window.MODELOS || {};
+async function oferecerModelo(chave, perguntar=true){
+  const m = MODELOS[chave]; if (!m) return;
+  E.ultimoModelo = chave;
+  if (perguntar) await falar(sorteio(["Quer que eu **monte o texto** com você agora? Te faço algumas perguntas rápidas e você só copia e cola no SIPAC. 📝", "Posso **preparar o documento** pra você agora: eu pergunto os dados e te entrego o texto prontinho para copiar. Vamos?"]));
+  E.pendente = { id:"modelo", opcoes:[
+    { rotulo:"📝 Sim, montar o "+(m.curto||"documento"), termos:["sim","s","quero","vamos","bora","pode","claro","monta","montar","manda","ok"], acao:()=>iniciarFormulario(chave) },
+    { rotulo:"Agora não", termos:["nao","n","depois","agora"], acao:()=>{ const idr = MODELO_PARA_ASSUNTO[chave]; E.pendente = null; E.aguardandoMais = true;
+        if (idr && (window.REQUISITOS||{})[idr]){ falar("Tudo bem! Se você já tem o seu documento, posso **conferir com você se está tudo pronto** para enviar."); chips([{ texto:"✅ Conferir requisitos", acao:()=>{ balao("user","Conferir requisitos"); conferirRequisitos(idr); } }]); return; }
+        return falar("Tudo bem! Quando precisar, é só pedir: \"monta o formulário\". 😉"); } }
+  ]};
+  chips(E.pendente.opcoes.map(o=>({ texto:o.rotulo, acao:()=>{ balao("user",esc(o.rotulo)); escolherOpcao(o); } })));
+}
+
+// Assuntos que são pedido de informação direta: respondidos sem confirmação
+const SEM_CONFIRMAR = new Set(["contato","falar-servidor","equipe","o-que-e-dipa","outros-setores","iptu-imovel"]);
+/* ---------- Assistente de classificação do bem (árvore de decisão, Decreto nº 12.785/2025, art. 3º) ---------- */
+const ARVORE_CLASSIFICACAO = {
+  inicio: { p:"Vamos classificar o bem juntos. São no máximo 3 perguntas. 🙂||**1. O bem funciona normalmente?**", o:[["Sim, funciona","usado",["sim","normalmente","perfeito"]],["Não funciona ou está com defeito","conserto",["nao","defeito","quebrado","estragado"]]] },
+  usado: { p:"**2. Ele está sendo usado pela unidade?**", o:[["Sim, está em uso","R:uso",["sim","usando","utilizado"]],["Não, está parado","custo",["nao","parado","sem uso","ocioso"]]] },
+  custo: { p:"**3. Manter esse bem custa caro ou ele ficou ultrapassado?** (manutenção frequente e cara, consumo alto de energia, obsoleto, rendimento ruim)", o:[["Sim, é caro manter ou está obsoleto","R:antieconomico",["sim","caro","obsoleto","ultrapassado"]],["Não, está em bom estado","R:ocioso",["nao","bom","bom estado"]]] },
+  conserto: { p:"**2. O conserto custaria até 50% do valor de mercado do bem?**", o:[["Sim, até 50%","R:recuperavel",["sim","ate","barato","compensa"]],["Não, passaria de 50%","R:irrecuperavel",["nao","mais","caro","passaria"]],["Não sei o custo","R:naosei",["sei","orcamento","nao sei"]]] }
+};
+const RESULTADO_CLASSIFICACAO = {
+  uso: "**Em uso regular.** O bem não é inservível, então **não há o que recolher**. Ele continua na carga da unidade.",
+  ocioso: "**1 – Ocioso:** funciona, mas não está sendo aproveitado. Pode ser **reaproveitado** por outra unidade ou recolhido para a reserva técnica.",
+  antieconomico: "**3 – Antieconômico:** funciona, mas a manutenção é onerosa ou o rendimento é precário (uso prolongado, desgaste, ineficiência, obsolescência).",
+  recuperavel: "**2 – Recuperável:** não funciona, mas a recuperação custa até 50% do valor de mercado. Vale avaliar o **conserto** antes de recolher.",
+  irrecuperavel: "**4 – Irrecuperável:** não pode mais ser usado para o fim a que se destina, ou o conserto passaria de 50% do valor de mercado.",
+  naosei: "Para decidir entre **2 – Recuperável** e **4 – Irrecuperável**, é preciso saber o custo do conserto. Peça um **orçamento** ou um **laudo técnico** (no caso de equipamentos de TI, a STI pode avaliar). Até 50% do valor de mercado é recuperável; acima disso, irrecuperável."
+};
+async function classificarBem(no){
+  const n = ARVORE_CLASSIFICACAO[no || "inicio"];
+  const ops = n.o.map(([rot, dest, ter]) => ({ rotulo:rot, termos:ter, acao:()=> dest.startsWith("R:") ? resultadoClassificacao(dest.slice(2)) : classificarBem(dest) }));
+  E.pendente = { id:"classificar-bem", opcoes:ops }; E.aguardandoMais = false; E.ultimo = "classificar-bem";
+  await falar(n.p);
+  chips(ops.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+}
+async function resultadoClassificacao(r){
+  E.pendente = null; E.aguardandoMais = true;
+  registrar("classificacao_bem", { assunto: r });
+  await falar("Resultado: " + RESULTADO_CLASSIFICACAO[r] + (r !== "uso" && r !== "naosei" ? "||Use esse código na coluna de classificação do **Formulário de Recolhimento**." : "") + "||⚠️ Esta é a classificação **proposta pela unidade**. A avaliação final é da DIPA e da comissão competente.");
+  linhaFonte("Decreto nº 12.785/2025, art. 3º");
+  const ops = [{ texto:"Classificar outro bem", acao:()=>{ balao("user","Classificar outro bem"); classificarBem(); } }];
+  if (r !== "uso" && POR_ID["recolhimento"]) ops.push({ texto:"Como pedir o recolhimento", acao:()=>{ balao("user","Como pedir o recolhimento"); responderIntencao(POR_ID["recolhimento"],{comoClique:true}); } });
+  if (r === "ocioso" && POR_ID["bens-ociosos"]) ops.push({ texto:"Reaproveitar o bem", acao:()=>{ balao("user","Reaproveitar o bem"); responderIntencao(POR_ID["bens-ociosos"],{comoClique:true}); } });
+  chips(ops);
+}
+/* ---------- Conferência de requisitos: item por item, antes de enviar ---------- */
+const MODELO_PARA_ASSUNTO = { recolhimento:"recolhimento", transferencia:"transferencia", acautelamento:"acautelamento", tombamentoprojeto:"bens-projeto", nadaconsta:"nada-consta", garantia:"garantia", remessa:"conserto-externo" };
+async function conferirRequisitos(id){
+  const req = (window.REQUISITOS||{})[id]; if (!req) return falar("Para esse assunto eu ainda não tenho uma lista de conferência. 🙂");
+  E.checklist = { id, k:0, faltas:[] }; E.ultimo = id;
+  await falar("Vamos conferir se está tudo pronto para enviar. São " + req.itens.length + " itens rápidos. ✅");
+  return perguntarRequisito();
+}
+async function perguntarRequisito(){
+  const c = E.checklist, req = REQUISITOS[c.id], item = req.itens[c.k];
+  E.pendente = { id:"checklist", opcoes:[
+    { rotulo:"Sim", termos:["sim","s","ja","tenho","esta","ok","pronto","feito"], acao:()=>responderRequisito(true) },
+    { rotulo:"Ainda não", termos:["nao","n","ainda","falta","faltando"], acao:()=>responderRequisito(false) } ]};
+  await falar("**" + (c.k+1) + "/" + req.itens.length + ".** " + item[0]);
+  chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+}
+async function responderRequisito(ok){
+  const c = E.checklist; if (!c) return;
+  const req = REQUISITOS[c.id];
+  if (!ok) c.faltas.push(req.itens[c.k][1]);
+  c.k++;
+  if (c.k < req.itens.length) return perguntarRequisito();
+  E.checklist = null; E.pendente = null; E.aguardandoMais = true;
+  registrar("checklist", { assunto:c.id, avaliacao: c.faltas.length ? "pendente" : "completo", pergunta: c.faltas.map(x => x.slice(0,80)).join(" | ") });
+  if (!c.faltas.length) return falar("✅ **Tudo pronto!**||➡️ **Próximo passo:** " + req.enviar + "||Lembrete: o AGP não envia nada por você. Quem envia é a sua unidade.");
+  return falar("Quase lá! **Falta" + (c.faltas.length > 1 ? "m " + c.faltas.length + " itens" : " 1 item") + "** antes de enviar:||" + c.faltas.map((f,i) => (i+1) + ". " + f).join("\n") + "||Depois de resolver, o próximo passo é: " + req.enviar);
+}
+async function confirmarAssunto(item, origem){
+  const d = (window.DEMANDAS||{})[item.id] || ("uma orientação sobre **" + item.titulo.replace(/\?$/,"") + "**");
+  E.pendente = { id:"confirma-demanda", opcoes:[
+    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>responderIntencao(item, { origem, confirmado:true }) },
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+  E.aguardandoMais = false;
+  await falar("Entendi que você quer " + d + ". **É isso?**");
+  chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+}
+async function responderIntencao(item, {comoClique=false, origem="", conceitual=false, confirmado=false}={}){
+  E.falhas = 0;
+  // CONFIRMAR A DEMANDA ANTES DE RESPONDER (só quando o assunto veio da interpretação do texto, não de uma escolha da pessoa)
+  if (origem && !comoClique && !confirmado && !conceitual && !SEM_CONFIRMAR.has(item.id) && !E.confirmados.has(item.id)){
+    registrar("demanda_identificada", { assunto:item.id });
+    return confirmarAssunto(item, origem);
+  }
+  if (confirmado){ registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear(); }
+  if (!E.tentados.includes(item.titulo)) E.tentados.push(item.titulo);
+  if (item.assistente === "classificar"){ E.ultimo = item.id; E.vistos[item.id] = (E.vistos[item.id]||0) + 1; return classificarBem(); }
+  if (conceitual && item.conceito){
+    E.ultimo = item.id; E.pendente = null;
+    await falar(item.conceito);
+    if (item.fonte) linhaFonte(item.fonte);
+    E.pendente = { id:"comofaz", opcoes:[{ rotulo:"Como eu faço isso?", termos:["como","faco","fazer","sim","quero","passo"], acao:()=>responderIntencao(item,{comoClique:true}) }] };
+    chips([{ texto:"Como eu faço isso?", acao:()=>{ balao("user","Como eu faço isso?"); responderIntencao(item,{comoClique:true}); } }]);
+    E.aguardandoMais = true; return;
+  }
+  // DEMANDA PRIMEIRO: quando a solução depende da situação, pergunta antes e só depois entrega a solução certa
+  if (item.pergunta && item.pergunta.primeiro && item.pergunta.opcoes && !conceitual){
+    const ja = origem && casarOpcao(origem, item.pergunta.opcoes, true);
+    E.ultimo = item.id; E.vistos[item.id] = (E.vistos[item.id]||0) + 1; E.aguardandoMais = false;
+    if (ja){ E.pendente = { id:item.id, opcoes:item.pergunta.opcoes, base:item }; return escolherOpcao(ja); }
+    if (origem) registrar("respondida", { assunto:item.id });
+    await falar((item.pergunta.intro ? item.pergunta.intro + "||" : "") + item.pergunta.texto);
+    E.pendente = { id:item.id, opcoes:item.pergunta.opcoes, base:item };
+    chips(item.pergunta.opcoes.map(op=>({ texto:op.rotulo, acao:()=>{ balao("user",esc(op.rotulo)); escolherOpcao(op); } })));
+    return;
+  }
+  let txt = escolherVariante(item);
+  if (txt === "__CONTATO__") txt = textoContato();
+  txt = txt.replace("__ALMOX__", CFG.almoxarifado || "almoxarifado central da PRA");
+  if (txt === "__EQUIPE__") txt = (CFG.estrutura || "A DIPA é vinculada à Pró-Reitoria de Administração da UFPB.") + "||" + (CFG.equipe||[]).map(x=>"- "+x).join("\n") + "\n\nPara falar com a equipe: **" + (CFG.contato?.email||"") + "** ou **" + (CFG.contato?.telefone||"") + "**.";
+  const repetido = E.vistos[item.id];
+  if (!repetido && origem) resolvido();
+  if (repetido && (item.respostas||[]).length < 2 && !comoClique) txt = "Como comentei, " + txt.charAt(0).toLowerCase() + txt.slice(1);
+  else if (repetido && (item.respostas||[]).length >= 2) txt = sorteio(["Explicando de outro jeito:", "Reforçando:", "Resumindo de novo:"]) + "||" + txt;
+  else if (!NAO_ABRIR.test(normalizar(txt)) && chance(.55)) txt = comNome(sorteio(ABERTURAS)) + " " + txt;
+  E.vistos[item.id] = (E.vistos[item.id]||0) + 1;
+  E.ultimo = item.id; E.pendente = null; E.aguardandoMais = false;
+
+  if (E.modoCurto && txt.split("||").length > 2){
+    // resposta adaptada: o essencial + alertas (alerta nunca é omitido); o restante fica a um clique
+    const partes = txt.split("||"), essencial = [partes[0], partes[1], ...partes.slice(2).filter(p => /⚠️|🚨|não |nunca/i.test(p.slice(0,40)))];
+    await falar(essencial.join("||"));
+    chips([{ texto:"Ver resposta completa", acao:()=>{ balao("user","Ver resposta completa"); falar(partes.slice(2).join("||")); } }]);
+  } else await falar(txt);
+  if (item.proximo) await falar("➡️ **Próximo passo:** " + item.proximo);
+  if (item.fonte) linhaFonte(item.fonte);
+  if (!comoClique || origem) registrar("respondida", { assunto:item.id });
+  if (!["contato","equipe","falar-servidor"].includes(item.id)) avaliacao(item.id);
+
+  // se a pessoa já definiu a ação ("transferir para outro centro"), não oferece alternativas que ela não pediu
+  const jaDefiniu = origem && !conceitual && acoesDe(normalizar(origem)).some(k => ACOES[k].ids.includes(item.id));
+  // depois de responder, não oferece alternativas que a pessoa não pediu (a pergunta só serve para definir a demanda ANTES)
+  if (false && item.pergunta && item.pergunta.opcoes && !jaDefiniu){
+    const jaRespondeu = origem && casarOpcao(origem, item.pergunta.opcoes, true);
+    if (jaRespondeu){
+      if (jaRespondeu.ir || item.id === "transferencia") { E.aguardandoMais = true; if (jaRespondeu.ir) return escolherOpcao(jaRespondeu); return; }
+      return escolherOpcao(jaRespondeu);
+    }
+    if (item.pergunta.texto) await falar(item.pergunta.texto);
+    E.pendente = { id:item.id, opcoes:item.pergunta.opcoes };
+    chips(item.pergunta.opcoes.map(op=>({ texto:op.rotulo, acao:()=>{ balao("user",esc(op.rotulo)); escolherOpcao(op); } })));
+    return;
+  }
+  if (item.modelo && MODELOS[item.modelo]){
+    E.aguardandoMais = true;
+    // próximo passo único e opcional: montar o documento
+    if (!E.formPausado) await oferecerModelo(item.modelo); else ofertaRetomar();
+    return;
+  }
+  // próximo passo único e opcional (sem cardápio): detalhes ou o assunto mais ligado a este
+  if (E.formPausado) ofertaRetomar();
+  else {
+    const prox = item.detalhes && !E.detalheMostrado[item.id] ? { id:"__det", titulo:"Ver o passo a passo completo" } : (item.relacionadas||[]).map(id=>POR_ID[id]).filter(Boolean).find(i => !E.vistos[i.id]);
+    if (prox) chips([{ texto: prox.id === "__det" ? prox.titulo : "Próximo passo: " + prox.titulo, acao:()=>{ balao("user",esc(prox.titulo)); prox.id==="__det" ? maisDetalhes() : responderIntencao(prox,{comoClique:true}); } }]);
+  }
+  E.aguardandoMais = true;
+}
+
+async function escolherOpcao(op){
+  const base = E.pendente && E.pendente.base;
+  E.pendente = null;
+  if (op.acao) return op.acao();
+  if (op.ir && POR_ID[op.ir]) return responderIntencao(POR_ID[op.ir], {comoClique:true});
+  // a pessoa definiu a situação: agora sim, a solução completa e específica para ela
+  if (base){
+    let txt = escolherVariante(base);
+    await falar(op.resposta ? txt + "||" + op.resposta : txt);
+    if (base.fonte) linhaFonte(base.fonte);
+    avaliacao(base.id);
+    E.aguardandoMais = true; E.ultimo = base.id;
+    if (op.modelo || base.modelo) return oferecerModelo(op.modelo || base.modelo);
+    return;
+  }
+  await falar(op.resposta || "Certo!");
+  E.aguardandoMais = true;
+  if (op.modelo) return oferecerModelo(op.modelo);
+  if (op.oferta && POR_ID[op.oferta]){
+    const alvo = POR_ID[op.oferta];
+    E.pendente = { id:"oferta", opcoes:[
+      { rotulo:"Sim, quero saber", termos:["sim","s","quero","pode","claro","isso","manda","bora"], ir:alvo.id },
+      { rotulo:"Não, obrigado", termos:["nao","n","obrigado","obrigada","precisa"], resposta:"Tudo bem! 😊 Se precisar de mais alguma coisa, é só falar." }
+    ]};
+    chips(E.pendente.opcoes.map(o=>({ texto:o.rotulo, acao:()=>{ balao("user",esc(o.rotulo)); escolherOpcao(o); } })));
+  }
+}
+
+function casarOpcao(texto, opcoes, estrito){
+  const t = normalizar(texto), q = new Set(termosDe(texto));
+  const palavras = new Set(t.split(" "));
+  let melhor = null, ms = 0;
+  opcoes.forEach(op=>{
+    let s = 0;
+    // em mensagem longa, "não"/"sim" soltos no meio da frase não escolhem opção
+    (op.termos||[]).forEach(x=>{ const n = normalizar(x); if (/^(bem|bens|patrimonio|equipamento|item|um|uma|o|a)$/.test(n) || (estrito && /^(nao|n|sim|s|quero|depois|agora|pode|ok|isso|outra|outro|outras|outros)$/.test(n))) return; if (palavras.has(n)) s += 2; else if (q.has(canon(radical(n)))) s += 1; });
+    if (normalizar(op.rotulo) === t) s += 5;
+    // expressão de várias palavras dita por inteiro ("não sei") vale mais que palavras soltas
+    (op.termos||[]).forEach(x=>{ const n = normalizar(x); if (n.includes(" ") && (" "+t+" ").includes(" "+n+" ")) s += 3; });
+    // resposta que começa com "não"/"sim": em caso de empate, vale a opção de mesmo sentido
+    const p0 = t.split(" ")[0], sentido = /^(nao|n)$/.test(p0) ? "nao" : /^(sim|s)$/.test(p0) ? "sim" : "";
+    if (sentido && normalizar(op.rotulo).startsWith(sentido)) s += 0.5;
+    if (s > ms){ ms = s; melhor = op; }
+  });
+  return ms >= (estrito ? 2 : 1) ? melhor : null;
+}
+
+/* ---------- ASSISTENTE DE FORMULÁRIOS ---------- */
+async function iniciarFormulario(chave, pre, opc){
+  const m = MODELOS[chave]; if (!m) return;
+  E.pendente = null; E.aguardandoMais = false;
+  // já existe minuta deste tipo nesta conversa: pergunta antes de fazer outra (evita documento em duplicidade)
+  const anterior = (E.docsTexto||{})[chave];
+  if (anterior && !(opc && opc.nova)){
+    await falar("Você já preparou uma minuta de **" + (m.curto || m.titulo) + "** nesta conversa. É para fazer **outra** (por exemplo, para outros bens) ou quer **ver a anterior** de novo?");
+    E.pendente = { id:"minuta-repetida", opcoes:[
+      { rotulo:"📝 Fazer outra", termos:["outra","nova","fazer","sim","outro"], acao:()=>iniciarFormulario(chave, pre, { nova:true }) },
+      { rotulo:"📄 Ver a anterior", termos:["anterior","ver","mesma","primeira","rever"], acao:()=>mostrarDocumento(m.titulo, anterior, chave) } ]};
+    return chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user", esc(o.rotulo)); escolherOpcao(o); } })));
+  }
+  registrar("formulario_iniciado", { assunto: chave });
+  const vals = Object.assign({}, pre||{});
+  const campos = m.campos.filter(c => !(c.chave in vals));
+  E.form = { chave, m: Object.assign({}, m, { campos }), i:0, vals, preKeys:Object.keys(pre||{}), revisao:false, corrigindo:null };
+  E.ultimoModelo = chave; E.formPausado = null;
+  await falar("Ótimo! Vamos montar: **"+m.titulo+"**. São "+campos.length+" perguntas rápidas. 🙂||Se quiser parar, digite **cancelar**. Para corrigir a resposta anterior, digite **voltar**.");
+  perguntarCampo();
+}
+async function perguntarCampo(){
+  const f = E.form, c = f.m.campos[f.i];
+  await falar(c.pergunta);
+  const ult = [...$chat.querySelectorAll(".msg.bot .bolha")].pop();
+  if (ult) ult.insertAdjacentHTML("afterbegin", '<div class="progresso">Pergunta '+(f.i+1)+' de '+f.m.campos.length+'</div>');
+  $in.placeholder = c.exemplo ? "Ex.: "+c.exemplo : "Digite aqui…";
+  $in.focus();
+}
+// a pessoa parece querer sair do formulário ou mudar de assunto: confirma antes de abandonar o que já foi preenchido
+const R_SAIR_FORM = /\b(mudei de (ideia|opiniao)|nao quero mais|nao preciso mais|desist\w*|esquece|esqueca|deixa (pra|para) la|outra coisa|outro assunto|outra duvida|outra pergunta|outro procedimento|nao era isso|nao e isso|quero saber (de )?outr\w*|falar de outr\w*|voltar ao inicio|menu inicial)\b/;
+const R_RETOMAR = /\b(retomar|retoma|continuar|continua|voltar (para|pro|ao)|terminar|concluir)\b.{0,20}\b(formulario|oficio|documento|preenchimento|rascunho|de onde parei)\b|\bde onde (eu )?parei\b/;
+const pareceNovaPergunta = (texto, t) => /\?\s*$/.test(texto) || /^(como|qual|quais|onde|quando|por que|porque|o que|oque|posso|quem|tem como|da pra|e possivel)\b/.test(t);
+function sairDoFormulario(){ E.form = null; E.ultimoModelo = null; E.pendente = null; $in.placeholder = "Escreva sua mensagem…"; }
+
+// rascunho guardado SÓ neste navegador, por até 7 dias (continuidade sem enviar dados a lugar nenhum)
+const CHAVE_RASCUNHO = "agp-rascunho-formulario";
+function salvarRascunho(f){
+  if (CFG.guardarRascunho === false || !f) return;
+  try { localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify({ chave:f.chave, pre:f.preKeys||[], i:f.i, vals:f.vals, ts:Date.now() })); } catch(e){}
+}
+function apagarRascunho(){ try { localStorage.removeItem(CHAVE_RASCUNHO); } catch(e){} }
+function lerRascunho(){
+  try {
+    const r = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO) || "null");
+    if (!r || !MODELOS[r.chave] || Date.now() - r.ts > 7*24*3600*1000){ apagarRascunho(); return null; }
+    return r;
+  } catch(e){ return null; }
+}
+function formDoRascunho(r){
+  const m = MODELOS[r.chave];
+  const campos = m.campos.filter(c => !(r.pre||[]).includes(c.chave));
+  return { chave:r.chave, m:Object.assign({}, m, { campos }), i:Math.min(r.i, campos.length), vals:r.vals||{}, preKeys:r.pre||[], ts:r.ts };
+}
+async function retomarFormulario(f){
+  E.form = f; E.formPausado = null; E.pendente = null; E.ultimoModelo = f.chave;
+  registrar("formulario_retomado", { assunto:f.chave });
+  await falar("Retomando o **" + (f.m.curto || f.m.titulo) + "**. Você já tinha respondido " + f.i + " de " + f.m.campos.length + " perguntas. 🙂");
+  // rascunho de outro dia: as respostas podem ter mudado (bens, responsável, datas), então confere antes de seguir
+  const horas = f.ts ? (Date.now() - f.ts) / 3600000 : 0;
+  if (f.i > 0 && horas >= 1){
+    const quando = horas < 24 ? "há algumas horas" : "há " + Math.max(1, Math.round(horas/24)) + " dia" + (Math.round(horas/24) > 1 ? "s" : "");
+    const linhas = f.m.campos.slice(0, f.i).map((c,k) => (k+1) + ". **" + rotuloCampo(c).replace(/^./, x => x.toUpperCase()) + ":** " + esc((f.vals[c.chave]||"").slice(0,120)));
+    f.ts = Date.now();
+    await falar("Esse rascunho foi feito " + quando + ". Confira se as respostas **continuam valendo**:||" + linhas.join("\n"));
+    E.pendente = { id:"retomada", opcoes:[
+      { rotulo:"✅ Continuam valendo", termos:["sim","s","valendo","continuar","continua","certo","ok"], acao:()=>{ E.formPausado = null; E.form = f; return f.i >= f.m.campos.length ? revisarFormulario() : perguntarCampo(); } },
+      { rotulo:"✏️ Corrigir uma resposta", termos:["corrigir","mudar","alterar","trocar"], acao:()=>{ E.formPausado = null; E.form = f; if (f.i >= f.m.campos.length) f.revisao = true; else f.voltarPara = f.i; return pedirCorrecaoAte(f.i); } } ]};
+    E.form = null; E.formPausado = f;   // se a pessoa mudar de assunto, o rascunho continua disponível
+    return chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user", esc(o.rotulo)); escolherOpcao(o); } })));
+  }
+  if (f.i >= f.m.campos.length) return revisarFormulario();
+  return perguntarCampo();
+}
+async function pedirCorrecaoAte(n){
+  const f = E.form; f.corrigindo = "qual";
+  await falar("Qual resposta você quer corrigir? Digite o **número** (de 1 a " + n + ").");
+  chips(f.m.campos.slice(0, n).map((c,k) => ({ texto:String(k+1), acao:()=>{ balao("user",String(k+1)); return corrigirCampo(k); } })));
+}
+async function ofertaRetomar(){
+  const f = E.formPausado; if (!f || E.form) return;
+  chips([{ texto:"↩️ Retomar o " + (f.m.curto || "formulário") + " (pergunta " + Math.min(f.i+1, f.m.campos.length) + " de " + f.m.campos.length + ")", acao:()=>{ balao("user","Retomar o formulário"); retomarFormulario(f); } }]);
+}
+async function confirmarSaidaForm(texto, explicita){
+  const f = E.form;
+  f.confirmandoSaida = { texto, explicita };
+  await falar((explicita ? "Entendi que você quer **tratar de outro assunto**." : "Essa mensagem parece uma **nova pergunta**, e não a resposta para o formulário.") + "||Quer **pausar o " + (f.m.curto || "formulário") + "** para isso? O que você já preencheu fica guardado e dá para retomar depois.");
+  chips([
+    { texto:"Sim, pausar e tratar de outro assunto", acao:()=>{ balao("user","Sim, pausar e tratar de outro assunto"); return resolverSaidaForm("pausar"); } },
+    { texto:"Não, continuar o formulário", acao:()=>{ balao("user","Não, continuar o formulário"); return resolverSaidaForm("continuar"); } },
+    { texto:"Descartar o formulário", acao:()=>{ balao("user","Descartar o formulário"); return resolverSaidaForm("descartar"); } }
+  ]);
+}
+async function resolverSaidaForm(acao){
+  const f = E.form; if (!f || !f.confirmandoSaida) return;
+  const { texto, explicita } = f.confirmandoSaida; f.confirmandoSaida = null;
+  if (acao === "continuar"){ await falar("Combinado, vamos continuar de onde paramos. 🙂"); return f.revisao ? revisarFormulario() : perguntarCampo(); }
+  if (acao === "descartar"){
+    registrar("formulario_descartado", { assunto: f.chave });
+    sairDoFormulario(); E.formPausado = null; apagarRascunho();
+    return falar("Tudo bem, descartei o formulário. 🙂 **Qual é o outro assunto?**");
+  }
+  registrar("formulario_pausado", { assunto: f.chave });
+  E.formPausado = f; salvarRascunho(f); sairDoFormulario();
+  if (explicita) return falar("Certo! Guardei o que você já preencheu. Para voltar, é só dizer **retomar o formulário**. 🙂||**Qual é o outro assunto?**");
+  await falar("Certo! Guardei o formulário para você retomar depois. Vamos à sua pergunta. 🙂");
+  return responder(texto);
+}
+// revisão antes de gerar: a pessoa confere tudo (nada é gerado sem a confirmação dela)
+const rotuloCampo = c => {
+  const negrito = s => [...s.matchAll(/\*\*([^*]+)\*\*/g)].map(x => x[1]);
+  const antes = negrito(c.pergunta.split(/[?:]/)[0]);   // só o que é perguntado, não as instruções de formato
+  const inicio = c.pergunta.split(/[?:]/)[0].replace(/\*\*/g,"").trim();
+  if (!antes.length && inicio.length <= 40) return inicio.replace(/^(qual|quais|qual é|qual o|qual a) /i,"");
+  const b = antes.length ? antes : negrito(c.pergunta).slice(0,1);
+  return b.length ? b.join(" e ") : c.pergunta.replace(/\?.*$/,"");
+};
+async function revisarFormulario(){
+  const f = E.form; f.revisao = true; f.corrigindo = null;
+  const linhas = f.m.campos.map((c,k) => (k+1) + ". **" + rotuloCampo(c).replace(/^./, x => x.toUpperCase()) + ":** " + esc((f.vals[c.chave]||"").slice(0,160)));
+  const dest = (MODELOS[f.chave]||{}).destino;
+  await falar("Antes de gerar, **confira as suas respostas**:||" + linhas.join("\n") + (dest ? "||📬 **Para onde vai:** " + ((dest.split(" · ").filter(x => /destino|assinatura/i.test(x)).join(" · ") || dest.split(" · ")[0]).replace(/^Destino: /,"")) : "") + "||Está tudo certo?");
+  chips([
+    { texto:"✅ Está tudo certo, gerar", acao:()=>{ balao("user","Está tudo certo, gerar"); return concluirFormulario(); } },
+    { texto:"✏️ Corrigir uma resposta", acao:()=>{ balao("user","Corrigir uma resposta"); return pedirCorrecao(); } }
+  ]);
+}
+async function pedirCorrecao(){
+  const f = E.form; f.corrigindo = "qual";
+  await falar("Qual resposta você quer corrigir? Digite o **número** (de 1 a " + f.m.campos.length + ").");
+  chips(f.m.campos.map((c,k) => ({ texto:String(k+1), acao:()=>{ balao("user",String(k+1)); return corrigirCampo(k); } })));
+}
+async function corrigirCampo(k){ const f = E.form; f.corrigindo = k; f.i = k; return perguntarCampo(); }
+async function concluirFormulario(){
+  const f = E.form;
+  // confere a minuta antes de entregar: nenhuma resposta vazia e nenhum marcador {campo} sem preencher
+  const vazio = f.m.campos.findIndex(c => !String(f.vals[c.chave]||"").trim());
+  if (vazio >= 0){ await falar("Falta responder: **" + rotuloCampo(f.m.campos[vazio]) + "**. Vamos completar antes de gerar."); return corrigirCampo(vazio); }
+  const sobra = (montarTexto(f).match(/\{[a-z_]+\}/gi) || []);
+  if (sobra.length) registrar("minuta_incompleta", { assunto: f.chave + " " + sobra.join(",") });
+  E.form = null; E.formPausado = null; apagarRascunho(); $in.placeholder = "Escreva sua mensagem…";
+  return entregarDocumento(f);
+}
+async function receberCampo(texto){
+  const f = E.form, t = normalizar(texto);
+  if (f.confirmandoSaida){
+    if (/^(descart\w*|apag\w*|jogar fora)\b/.test(t)) return resolverSaidaForm("descartar");
+    if (/^(sim|s|isso|quero|pode|claro|tenho|certeza|pausar|pausa|tenho certeza)\b/.test(t)) return resolverSaidaForm("pausar");
+    if (/^(nao|n|continuar|continua|seguir|vamos continuar)\b/.test(t)) return resolverSaidaForm("continuar");
+    return falar("Só para confirmar: quer **pausar o formulário** (sim), **continuar** (não) ou **descartar**?");
+  }
+  if (/^(cancelar|cancela|sair|parar|desistir)$/.test(t)){
+    sairDoFormulario(); E.formPausado = null; apagarRascunho();
+    return falar("Tudo bem, cancelei o formulário. Se precisar de outra coisa, é só falar. 🙂");
+  }
+  // revisão final: gerar ou corrigir
+  if (f.revisao && f.corrigindo === null){
+    if (/^(sim|s|ok|certo|gerar|gera|pode gerar|esta tudo certo|tudo certo|confirmo)\b/.test(t)) return concluirFormulario();
+    if (/\b(corrig\w*|mudar|alterar|errad\w*|nao)\b/.test(t)) return pedirCorrecao();
+    const n = parseInt(t, 10); if (n >= 1 && n <= f.m.campos.length) return corrigirCampo(n-1);
+    return falar("Está tudo certo para gerar (**sim**) ou quer **corrigir** alguma resposta?");
+  }
+  if ((f.revisao || f.voltarPara != null) && f.corrigindo === "qual"){
+    const n = parseInt(t, 10), max = f.voltarPara != null ? f.voltarPara : f.m.campos.length;
+    if (n >= 1 && n <= max) return corrigirCampo(n-1);
+    return falar("Digite o **número** da resposta que você quer corrigir (de 1 a " + max + ").");
+  }
+  if (R_SAIR_FORM.test(t)) return confirmarSaidaForm(texto, true);
+  if (pareceNovaPergunta(texto, t) && termosDe(texto).length >= 2) return confirmarSaidaForm(texto, false);
+  if (/^(voltar|volta|corrigir)$/.test(t) && f.i > 0){ f.i--; return perguntarCampo(); }
+  // validação simples: avisa uma vez se faltar SIAPE ou e-mail pedido na pergunta (a pessoa pode seguir assim mesmo)
+  const campo = f.m.campos[f.i];
+  if (!f.avisado){
+    const faltas = [];
+    if (/siape/i.test(campo.pergunta) && !/\b\d{6,8}\b/.test(texto)) faltas.push("a **matrícula SIAPE**");
+    if (/e-mail/i.test(campo.pergunta) && !/[\w.+-]+@[\w-]+\.[\w.]+/.test(texto)) faltas.push("um **e-mail** válido");
+    if (/tombo|tombamento|patrim/i.test(campo.pergunta)){
+      const susp = (texto.match(/\b[0-9OoIl]{6,}\b/g) || []).filter(x => /\d/.test(x) && /[OoIl]/.test(x));
+      if (susp.length) faltas.push("conferir o **número de tombo** \"" + susp[0] + "\": parece ter a letra O ou I no lugar de 0 ou 1");
+    }
+    if (faltas.length){
+      f.avisado = true; f.pendenteTexto = texto.trim();
+      const soConferir = faltas.every(x => x.startsWith("conferir"));
+      return falar((soConferir ? "Antes de seguir, é bom " : "Acho que faltou ") + faltas.join(" e ") + ". Pode reenviar a resposta" + (soConferir ? " corrigida" : " completa") + "? Se estiver certo assim, digite **seguir**.");
+    }
+  }
+  if (f.avisado && /^(seguir|segue|continuar|assim mesmo|sim|ok|pode seguir)$/.test(t)) texto = f.pendenteTexto || texto;
+  f.avisado = false; f.pendenteTexto = null;
+  f.vals[f.m.campos[f.i].chave] = texto.trim();
+  if (f.revisao){ f.i = f.m.campos.length; salvarRascunho(f); return revisarFormulario(); }   // voltou de uma correção
+  if (f.voltarPara != null){ f.i = f.voltarPara; f.voltarPara = null; f.corrigindo = null; salvarRascunho(f); return perguntarCampo(); }   // corrigiu na retomada: segue de onde parou
+  f.i++;
+  salvarRascunho(f);
+  if (f.i < f.m.campos.length){
+    if (chance(.4)) await falar(sorteio(["Anotado! ✍️", "Certo!", "Perfeito.", "Ok!"]));
+    return perguntarCampo();
+  }
+  return revisarFormulario();
+}
+function montarTexto(f){
+  let txt = f.m.texto;
+  (MODELOS[f.chave] || f.m).campos.forEach(c=>{
+    let v = f.vals[c.chave] || "";
+    if (c.lista) v = v.split(/\s*[;\n]\s*/).filter(Boolean).map((x,i)=>(i+1)+". "+x.replace(/\.$/,"")).join("\n");
+    txt = txt.split("{"+c.chave+"}").join(v);
+  });
+  return txt;
+}
+async function copiar(texto){
+  try { await navigator.clipboard.writeText(texto); return true; } catch(e){}
+  try {
+    const ta = document.createElement("textarea"); ta.value = texto; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch(e){ return false; }
+}
+function mostrarDocumento(titulo, texto, chave){
+  const d = balao("bot", "<strong>"+esc(titulo)+"</strong><div class=\"doc\">"+esc(texto)+"</div><div class=\"acoesdoc\"><button type=\"button\" class=\"bcopiar\">📋 Copiar texto</button><button type=\"button\" class=\"sec brefazer\">Refazer</button></div>");
+  const bc = d.querySelector(".bcopiar");
+  bc.onclick = async ()=>{
+    const ok = await copiar(texto);
+    if (ok){ bc.textContent = "✅ Copiado!"; setTimeout(()=>bc.textContent="📋 Copiar texto", 2500); }
+    else { const r = document.createRange(); r.selectNodeContents(d.querySelector(".doc")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); bc.textContent = "Texto selecionado: use Ctrl+C"; }
+  };
+  d.querySelector(".brefazer").onclick = ()=>{ if (!E.ocupado){ balao("user","Refazer"); iniciarFormulario(chave, null, { nova:true }); } };
+  return d;
+}
+async function entregarDocumento(f){
+  const texto = montarTexto(f);
+  await falar("Prontinho! 🎉 Aqui está o seu documento:");
+  E.docsTexto = E.docsTexto || {}; E.docsTexto[f.chave] = texto;
+  const d = mostrarDocumento(f.m.titulo, texto, f.chave);
+  apagarRascunho();
+  registrar("formulario_gerado", { assunto: f.chave });
+  E.docs = E.docs || []; E.docs.push(f.m.titulo);
+  await falar("⚠️ **Isto é uma minuta.** Confira os dados antes de usar. O AGP não envia, não protocola e não assina nada: o documento só vale depois de assinado por quem tem competência e analisado pela DIPA.");
+  await falar("**Próximo passo:** "+f.m.destino+".||No SIPAC, ao cadastrar o processo, escolha **Escrever Documento** e cole o texto. Depois, é só incluir os assinantes. Se preferir, use o modelo oficial da [página da DIPA]("+(CFG.contato?.pagina||"https://www.pra.ufpb.br/divisao-de-patrimonio-dipa/")+").");
+  E.aguardandoMais = true;
+  const idReq = MODELO_PARA_ASSUNTO[f.chave];
+  if (idReq && (window.REQUISITOS||{})[idReq]){
+    chips([{ texto:"✅ Conferir se está tudo pronto para enviar", acao:()=>{ balao("user","Conferir se está tudo pronto para enviar"); conferirRequisitos(idReq); } }]);
+    return;
+  }
+  await falar("Posso ajudar com mais alguma coisa?");
+}
+
+async function maisDetalhes(){
+  const it = E.ultimo && POR_ID[E.ultimo];
+  if (!it) return falar("Claro! Sobre qual assunto você quer mais detalhes? 🙂");
+  if (it.detalhes && !E.detalheMostrado[it.id]){
+    E.detalheMostrado[it.id] = true;
+    await falar(sorteio(["Vou detalhar melhor:", "Certo, com mais detalhes:", "Beleza, o passo a passo completo:"]) + "||" + it.detalhes);
+    E.aguardandoMais = true; return;
+  }
+  if ((it.respostas||[]).length > 1) return responderIntencao(it);
+  const rel = (it.relacionadas||[]).map(id=>POR_ID[id]).filter(Boolean);
+  if (rel.length){
+    await falar("Sobre esse tema, posso aprofundar nestes pontos. Qual te ajuda mais?");
+    chips(rel.map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+  } else {
+    await falar("Isso é o essencial do procedimento. Se o seu caso tiver alguma particularidade, me conta qual é, ou fale com a equipe da DIPA:||- **E-mail:** "+(CFG.contato?.email||"")+"\n- **Telefone:** "+(CFG.contato?.telefone||""));
+  }
+  E.aguardandoMais = true;
+}
+
+async function mostrarDocumentos(){ return perguntarDemanda(); }
+
+/* ---------- antes de gerar um formulário: identificar e confirmar a demanda ---------- */
+// [como a pessoa descreve a demanda, formulário correspondente, palavras que identificam a escolha]
+const DEMANDAS_DOC = [
+  // rotulo: como a pessoa descreve | chave: formulário (ou ir: assunto, quando não há formulário)
+  // termos: palavras que IDENTIFICAM a demanda | temas: palavras de um tema que tem mais de uma demanda possível
+  { rotulo:"Tombar bens comprados com recurso de projeto", chave:"tombamentoprojeto", termos:["projeto","pesquisa","cnpq","capes","facepe","fomento","outorga","edital"], temas:["tombamento","tombar","tombo","incorporar","incorporacao","registrar","cadastrar"] },
+  { rotulo:"Incorporar bens recebidos da PaqTcPB", chave:"incorporacaopaq", termos:["paqtcpb","paq","fundacao"], temas:["tombamento","tombar","tombo","incorporar","incorporacao","registrar","cadastrar"] },
+  { rotulo:"Bem comprado pela UFPB (licitação/empenho)", ir:"recebimento-compra", termos:["licitacao","empenho","pregao","nota fiscal"], temas:["tombamento","tombar","tombo","incorporar","incorporacao","registrar","cadastrar"], soTema:true },
+  { rotulo:"Bem recebido em doação", ir:"doacao-recebida", termos:["doacao","doado","doada","doaram"], temas:["tombamento","tombar","tombo","incorporar","incorporacao","registrar","cadastrar"], soTema:true },
+  { rotulo:"Plaqueta caiu, apagou ou bem sem plaqueta", chave:"plaqueta", termos:["plaqueta","etiqueta","emplaquetar","emplaquetamento"], temas:["tombamento","tombar","tombo"] },
+  { rotulo:"Levar bem para fora da UFPB (acautelamento)", chave:"acautelamento", termos:["acautelamento","acautelar","casa","viagem","congresso","evento","campo","home office"], temas:["levar","saida","sair","fora","emprestar","emprestimo"] },
+  { rotulo:"Transferir bem para outra unidade", chave:"transferencia", termos:["transferir","transferencia"], temas:["movimentar","movimentacao","mudar","emprestar","emprestimo"] },
+  { rotulo:"Devolver bens sem uso ou inservíveis (recolhimento)", chave:"recolhimento", termos:["recolhimento","recolher","devolver","devolucao","inservivel","inserviveis","descartar","descarte"], temas:["baixa","quebrado","quebrou","quebrada","estragou","pifou","defeito","parou"] },
+  { rotulo:"Mandar bem para conserto fora da UFPB", chave:"remessa", termos:["conserto","consertar","reparo","assistencia","remessa","manutencao"], temas:["quebrado","quebrou","quebrada","estragou","pifou","defeito","parou","levar","saida","sair","fora"] },
+  { rotulo:"Acionar a garantia de um bem", chave:"garantia", termos:["garantia"], temas:["quebrado","quebrou","quebrada","estragou","pifou","defeito","parou"] },
+  { rotulo:"Comunicar furto, roubo, dano ou sumiço", chave:"ocorrencia", termos:["furto","roubo","roubado","furtado","sumiu","sumico","extravio","ocorrencia","sinistro"], temas:["dano","danificado","danificou","baixa","quebrado","quebrou","quebrada","estragou","pifou","defeito","parou"] },
+  { rotulo:"Nada consta patrimonial", chave:"nadaconsta", termos:["nada consta","aposentadoria","exoneracao","redistribuicao","vacancia"], temas:[] },
+  { rotulo:"Pedir perfil de agente patrimonial (APL) no SIPAC", chave:"perfilapl", termos:["perfil","apl","agente patrimonial"], temas:[] },
+  { rotulo:"Outra demanda (ofício à DIPA)", chave:"oficio", termos:["oficio"], temas:[] }
+];
+const K = w => normalizar(w).split(" ").map(radical).join(" "); // sem sinônimos: compara o que a pessoa escreveu
+// encontra demandas pelas palavras que a pessoa DISSE; nunca escolhe sozinho quando há mais de uma possível
+function demandasCitadas(texto){
+  const t = " " + normalizar(texto) + " ";
+  const tk = new Set(tokensBrutos(texto));
+  const tem = w => w.includes(" ") ? t.includes(" " + normalizar(w) + " ") : tk.has(K(w));
+  const validas = DEMANDAS_DOC.filter(d => (d.chave && MODELOS[d.chave]) || (d.ir && POR_ID[d.ir]));
+  const porTermo = validas.filter(d => d.chave !== "oficio" && d.termos.some(tem));
+  const porTema = validas.filter(d => (d.temas||[]).some(tem));
+  return { porTermo, porTema };
+}
+function opcaoDemanda(d){
+  return { rotulo:d.rotulo, termos:d.chave === "oficio" ? ["oficio","outra","outro"] : d.termos, chave:d.chave, ir:d.ir,
+    acao: d.chave ? ()=>iniciarFormulario(d.chave) : ()=>responderIntencao(POR_ID[d.ir], {comoClique:true}) };
+}
+async function perguntarDemanda(intro, lista){
+  let ds = lista && lista.length ? lista.slice() : DEMANDAS_DOC.filter(d => d.chave && MODELOS[d.chave] && !d.soTema);
+  if (!ds.some(d => d.chave === "oficio")) ds.push(DEMANDAS_DOC.find(d => d.chave === "oficio"));
+  const ops = ds.map(opcaoDemanda);
+  E.pendente = { id:"demanda-doc", opcoes:ops }; E.aguardandoMais = false;
+  const poucas = lista && lista.length && ops.length <= 5;
+  await falar((intro || "Claro! Antes de gerar o formulário, me diga: **qual é a demanda** para a qual você precisa dele? 📝") + (poucas ? "" : "||Me conta com as suas palavras o que você precisa fazer (ex.: \"vou levar o notebook para um congresso\"). Assim eu gero o formulário certo."));
+  if (poucas) chips(ops.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",esc(o.rotulo)); escolherOpcao(o); } })));
+}
+async function confirmarDemanda(chave, pre, rotuloLivre){
+  const d = DEMANDAS_DOC.find(x => x[1] === chave);
+  const rot = rotuloLivre || (d ? d[0] : MODELOS[chave].titulo);
+  E.pendente = { id:"confirma-doc", opcoes:[
+    { rotulo:"✅ Sim, é essa a demanda", termos:["sim","s","isso","essa","exato","correto","certo","pode","gera","gerar","ok","confirmo"], acao:()=>iniciarFormulario(chave, pre) },
+    { rotulo:"Não, é outra demanda", termos:["nao","n","outra","outro","errado"], acao:()=>perguntarDemanda("Sem problema! Então me diga: **qual é a sua demanda?**") }
+  ]};
+  E.aguardandoMais = false;
+  await falar("Antes de gerar o formulário, quero confirmar a sua demanda. 📝||Pelo que entendi, é: **" + rot + "**.\n\nÉ isso mesmo?");
+  chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",esc(o.rotulo)); escolherOpcao(o); } })));
+}
+// a pessoa descreveu a demanda com as próprias palavras
+async function demandaDigitada(texto){
+  E.pendente = null;
+  const { porTermo, porTema } = demandasCitadas(texto);
+  if (porTermo.length === 1){ const d = porTermo[0]; return d.chave ? confirmarDemanda(d.chave) : responderIntencao(POR_ID[d.ir], {comoClique:true}); }
+  if (porTermo.length > 1) return perguntarDemanda("Sua mensagem pode se encaixar em mais de uma demanda. **Qual delas é a sua?**", porTermo);
+  if (porTema.length) return perguntarDemanda("Para esse assunto há mais de um caminho. **Qual é exatamente a sua situação?**", porTema);
+  const pedido = texto.trim().replace(/[?.!]+$/,"");
+  return confirmarDemanda("oficio", { pedido: pedido.charAt(0).toUpperCase() + pedido.slice(1) + "." }, "Ofício à DIPA com o pedido: \"" + pedido + "\" (não há formulário próprio para essa demanda)");
+}
+function chipsInicio(){
+  const cats = [...new Set(BASE.map(i=>i.categoria))];
+  const lista = [{ texto:"📝 Preparar um documento", acao:()=>{ balao("user","Preparar um documento"); mostrarDocumentos(); } }]
+    .concat(cats.map(cat=>({ texto:cat, acao:()=>abrirCategoria(cat) })));
+  chips(lista);
+}
+async function mostrarMenu(texto){
+  await falar(texto || "Posso te ajudar com estes assuntos. Escolha um ou escreva sua dúvida do seu jeito:");
+  chipsInicio();
+}
+async function abrirCategoria(cat){
+  balao("user", esc(cat));
+  await falar(sorteio(["Sobre **"+cat+"**, o que você quer saber?", "Beleza! Em **"+cat+"** tenho estes assuntos:"]));
+  chips(BASE.filter(i=>i.categoria===cat).map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+}
+
+async function naoAjudou(){
+  if (registrarFalha()) return encaminharAtendimento();
+  const ult = E.ultimo && POR_ID[E.ultimo];
+  if (ult && !["contato","equipe","falar-servidor"].includes(ult.id)) return outroAngulo(ult);
+  return triagem("Poxa, desculpe! 😕 Vamos tentar de novo.");
+}
+async function encerrar(){
+  E.encerrado = true; E.aguardandoMais = false; E.pendente = null;
+  await falar(comNome(sorteio(["Foi um prazer ajudar!", "Disponha!", "Obrigado pelo contato!"])) + " 😊 Se surgir outra dúvida, é só voltar aqui.");
+  if (CFG.linkAvaliacao) await falar("Se puder, [avalie este atendimento]("+CFG.linkAvaliacao+") — leva menos de um minuto e ajuda a melhorar o assistente.");
+}
+
+/* =====================================================================
+   5. CONVERSA SOCIAL E ROTEAMENTO
+   ===================================================================== */
+const R = {
+  saudacao: /^(oi+|ola|opa|bom dia|boa tarde|boa noite|e ai|eai|salve|hey|hello|hi|alo)\b/,
+  comoVai: /\b(tudo bem|tudo bom|td bem|tudo joia|tudo tranquilo|tudo certo|como vai|como vao|como (voce|vc) (esta|ta|vai|anda)|(voce|vc) (esta|ta|anda|tem estado) bem|esta tudo bem com (voce|vc)|ta tudo bem com (voce|vc)|e (voce|vc)|e com (voce|vc)|como foi (seu|o seu) dia|beleza\?)\b/,
+  papo: /\b((voce|vc) (gosta|e feliz|dorme|come|sente|tem sentimento|e inteligente|e esperto|e legal|e otimo|e muito bom|e o melhor)|te amo|gosto de (voce|vc)|qual (a )?sua idade|quantos anos (voce|vc) tem|onde (voce|vc) mora|conta uma piada|me conta uma piada|(voce|vc) e casad\w*)\b/,
+  identidade: /\b(quem e voce|quem e vc|voce e (um )?(robo|bot|humano|pessoa|real|ia|gente)|vc e (um )?(robo|bot|humano|pessoa|real|ia)|e (um )?robo|e (uma )?pessoa|qual (e )?(o )?seu nome|com quem (eu )?falo|estou falando com)\b/,
+  oQueFaz: /^(o que voce (faz|sabe)|o que vc (faz|sabe)|como (voce )?funciona|como (voce )?pode me ajudar|me ajuda|ajuda|menu|inicio|opcoes|assuntos|comecar)$/,
+  agradece: /^(muito )?(obrigad[oa]|obg|brigad[oa]|valeu|vlw|agradeco|grat[oa]|thanks)/,
+  ok: /^(ok|okay|certo|entendi|entendido|beleza|blz|show|perfeito|ta bom|ta|otimo|massa|joia|legal|top|ah ta|ah sim|sim entendi|compreendi|claro|ok obrigad[oa]?)$/,
+  tchau: /\b(tchau|ate mais|ate logo|ate breve|era so isso|so isso|nada mais|encerrar|pode encerrar|flw|falou|fui|bye)\b/,
+  sim: /^(sim|s|isso|isso mesmo|exato|correto|quero|tenho|pode ser|claro)$/,
+  nao: /^(nao|n|nao obrigad[oa]|nao precisa|nada|negativo|nao tenho)$/,
+  naoAjudou: /\b(nao (me )?(respondeu|ajudou|resolveu|entendeu|era isso|e isso|foi isso|e bem isso|serviu)|nada a ver|resposta errada|ta errado|esta errado|voce nao entendeu|nao entendeu)\b/,
+  detalhe: /\b(explica melhor|explique melhor|me explica|mais detalhe|mais detalhes|detalha|detalhar|como assim|nao entendi|passo a passo|pode explicar|explicar melhor|aprofunda|mais informac\w*|fala mais|completo)\b/,
+  fonte: /\b(qual (a )?(fonte|norma|base legal|lei|referencia)|onde (esta|ta) escrito|de onde (voce )?tirou|base legal|qual documento|tem norma)\b/,
+  riso: /^((k|h|a|s|r){3,}|rs+|kkk+|haha+|hehe+|😂|🤣)$/,
+  irritado: /\b(burro|idiota|inutil|nao serve|nao ajuda|lixo de|pessimo|horrivel|nao entende nada)\b/,
+  curto: /\b(seja (mais )?(breve|curto|objetivo|direto)|mais curt\w*|resum\w* (as respostas|por favor)|responda (de forma )?(curta|resumida|objetiva)|so o essencial|direto ao ponto|sem enrolar|textos? (muito )?long\w*)\b/,
+  longo: /\b(responda (de forma )?(completa|detalhada)|pode detalhar sempre|quero respostas completas|respostas detalhadas)\b/,
+  urgente: /\b(urgente|urgencia|emergencia|socorro|com pressa|e pra hoje|preciso (disso )?hoje|prazo (acaba|termina|vence)|ate amanha)\b|!!!/,
+  frustrado: /\b(ja tentei|ninguem (me )?(responde|resolve|atende)|nao (me )?respondem|cansad\w*|absurdo|demora demais|ja liguei|ja mandei (e-?mail|email)|estou perdid\w*|nao sei mais o que fazer|que dificil|complicado demais)\b/,
+  nome: /(?:meu nome (?:é|e|eh)|me chamo|pode me chamar de|aqui (?:é|e) (?:o|a))\s+([A-Za-zÀ-ú]+)/i,
+  conceito: /^(o que (e|eh|significa|seria|quer dizer)|que e|qual (e )?(a )?diferenca|para que serve|pra que serve|define|defina|conceito|significado)\b/,
+  continuar: /^(e (se|quando|no caso|para|pra|nos|na|no|o|a|os|as|quem|onde|como|qual)|mas e|e ai|nesse caso|neste caso|e depois|e agora|e o|e a)\b/
+};
+
+// "sou professor e ...", "minha chefe pediu para perguntar: ..." → fica só a dúvida
+const R_PREAMBULO = /^(?:(?:eu )?sou (?:o |a |um |uma )?(?:professor\w*|docente|tecnic\w*(?: administrativ\w*| em \w+)?|tae|servidor\w*|alun\w*|estudante|discente|bolsista|estagiari\w*|terceirizad\w*|chefe|coordenador\w*|diretor\w*|secretari\w*|apl|agente patrimonial|gestor\w*)(?: (?:do|da|de|no|na) [a-z ]{2,40}?)?(?: e |, | |: )|(?:meu|minha) (?:chefe|coordenador\w*|diretor\w*|gestor\w*) (?:pediu|mandou|quer) (?:para |pra )?(?:eu )?(?:perguntar|saber|ver)(?: que| se)?:? |(?:uma|tenho uma|tenho uma pequena) duvida:? |gostaria de saber:? |queria saber:? |preciso saber:? )/;
+function tirarPreambulo(texto){
+  const n = normalizar(texto), m = n.match(R_PREAMBULO);
+  if (!m) return texto;
+  const resto = n.slice(m[0].length).trim();
+  return termosDe(resto).length >= 2 ? resto : texto;
+}
+async function responder(texto){
+  apagarChipsAntigos();
+  E.textoAtual = texto;
+  const tn = normalizar(texto);
+  // preferência de comunicação explícita (vale para esta conversa)
+  if (R.curto.test(tn)){ E.modoCurto = true; registrar("preferencia", { assunto:"curto" }); if (termosDe(texto.replace(/[,.]/g," ")).length <= 4) return falar("Combinado! A partir de agora respondo de forma **mais curta**. Se quiser o passo a passo completo de algum assunto, é só pedir. 🙂"); }
+  if (R.longo.test(tn)){ E.modoCurto = false; if (termosDe(texto).length <= 4) return falar("Combinado! Vou responder de forma **completa**. 🙂"); }
+  // tom: acolhe a urgência ou a frustração uma vez, em uma frase, e segue para a ajuda concreta
+  // norma revogada citada pela pessoa: avisa a vigente antes de responder (uma vez por norma)
+  for (const n of (window.NORMAS_ANTIGAS||[])){
+    if (!E.normasAvisadas) E.normasAvisadas = new Set();
+    if (!E.normasAvisadas.has(n.padrao) && new RegExp(n.padrao).test(tn)){ E.normasAvisadas.add(n.padrao); registrar("norma_antiga", { assunto:n.padrao }); await falar("📌 Uma observação antes: " + n.aviso + ". As orientações do AGP seguem a norma vigente."); }
+  }
+  if (R.frustrado.test(tn) && !E.tons.frustrado){ E.tons.frustrado = true; await falar("Sinto muito pela dificuldade. Vou te ajudar a resolver isso agora, e se eu não conseguir, te passo direto para a equipe."); }
+  else if (R.urgente.test(tn) && !E.tons.urgente){ E.tons.urgente = true; E.modoCurto = true; await falar("Entendi que é urgente. Vou direto ao ponto. ⏱️"); }
+  if (!E.form && /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(texto) && !E.avisoCPF){
+    E.avisoCPF = true;
+    await falar("🔒 Só um cuidado: **não é preciso informar CPF** aqui. Para orientar você, basta descrever a situação e, se for o caso, o número de tombo do bem.");
+  }
+  texto = tirarPreambulo(texto);
+  const t = normalizar(texto);
+  if (!t) return falar("🙂 Pode escrever sua dúvida que eu te ajudo.");
+  if (E.encerrado && !R.tchau.test(t) && !R.agradece.test(t)) E.encerrado = false;
+
+  // nome
+  const mNome = texto.match(R.nome);
+  if (mNome){
+    E.nome = mNome[1].charAt(0).toUpperCase() + mNome[1].slice(1).toLowerCase();
+    const resto = texto.replace(R.nome, "").replace(/^[\s,.!-]+/,"");
+    await falar("Prazer, " + E.nome + "! 😊 " + (termosDe(resto).length ? "" : "Como posso te ajudar?"));
+    if (termosDe(resto).length >= 2) return responder(resto);
+    return;
+  }
+  // formulário em andamento
+  if (E.form) return receberCampo(texto);
+  // a IA pediu um esclarecimento: junta a resposta à pergunta original e consulta de novo
+  if (E.iaEsclarecendo && !E.pendente){
+    const c = E.iaEsclarecendo; E.iaEsclarecendo = null;
+    if (iaLigada()){ E.iaUsos++; if (await orientarIA(c.q + " | Esclarecimento da pessoa: " + mascarar(texto).slice(0,300), c.ctx, c.original)) return; }
+  }
+  if (/\b(o que (ainda )?falta|esta tudo pronto|ta tudo pronto|conferir (os )?(requisitos|documentos)|checklist|posso enviar|ja posso mandar)\b/.test(normalizar(texto))){
+    const id = E.ultimo && (window.REQUISITOS||{})[E.ultimo] ? E.ultimo : null;
+    if (id) return conferirRequisitos(id);
+  }
+  if (R_RETOMAR.test(normalizar(texto))){
+    const f = E.formPausado || (lerRascunho() && formDoRascunho(lerRascunho()));
+    if (f) return retomarFormulario(f);
+    return falar("Não encontrei nenhum formulário pausado. 🙂 Se quiser começar um, me diga **qual é a demanda**.");
+  }
+  // "você pode tirar uma dúvida?": pede a dúvida, sem sugerir assuntos
+  const META = new Set(["tirar","esclarecer","responder","ajudar","ajuda","perguntar","pergunta","duvida","questao","saber","explicar","informacao","orientacao","poder","pode","poderia","podia","consegue","conseguiria","conseguir","rapida","rapidinha","pequena","outra","tenho","estou","fazer","posso","gostaria","queria","minha","voce","auxilio","auxiliar","suporte","procedimento","procedimentos","processo","assunto","coisa","demanda","servico","solicitacao","atendimento","orientar","num","numa","em","com","sobre","preciso","precisava","necessito"].map(K));
+  if (tokensBrutos(texto).every(w => META.has(w) || GENERICOS.has(canon(w))) && /\b(duvida|duvidas|pergunta|perguntinha|ajuda|ajudar|esclarecer|questao|orientacao|auxilio|auxiliar|suporte|procedimento|processo|atendimento|orientar)\b/.test(t)){
+    E.pendente = null; E.aguardandoMais = false;
+    if (/\b(procedimento|processo)\b/.test(t)) return falar("Claro! 😊 Com qual **procedimento** você precisa de ajuda? Me conta o que você precisa fazer.");
+    return falar(sorteio(["Claro! 😊 Pode perguntar: **qual é a sua dúvida?**", "Com certeza! Me conta: **qual é a sua dúvida?** 🙂", "Claro que sim! Pode mandar a sua pergunta. 😊"]));
+  }
+  // pedido explícito de formulário/modelo
+  const pedeDoc = /\b(monta|montar|gera|gerar|faz|fazer|faca|prepara|preparar|redige|redigir|escreve|escrever|quero|queria|preciso|precisamos|da|de|me da|me de|manda|mande|envia|envie|passa|passe|tem|cade|onde (esta|fica|acho|encontro)|qual (e )?o|baixar|emite|emitir)\b.*\b(formulario|oficio|documento|declaracao|modelo|texto|email|requerimento|minuta)\b/.test(t)
+    || /^(o |um |uma )?(formulario|oficio|requerimento|modelo|minuta)\b/.test(t);
+  if (pedeDoc && !/\b(quais|que) documentos\b/.test(t) && !/\b(onde (entrego|envio|mando|protocolo)|para onde|pra onde|como (envio|entrego|protocolo|assino)|quem assina|prazo|demora|ja enviei|enviei|mandei)\b/.test(t) && !R.conceito.test(t)){
+    const alvo = (E.pendente && E.pendente.id === "modelo" && E.ultimoModelo) || POR_ID[E.ultimo]?.modelo || E.ultimoModelo;
+    const GENERICAS = new Set(["monta","montar","gera","gerar","faz","fazer","faca","prepara","preparar","redige","redigir","escreve","escrever","quero","queria","preciso","manda","envia","passa","baixar","emitir","formulario","oficio","documento","declaracao","modelo","texto","email","requerimento","minuta","solicitacao","pedido","agora","um","uma","me"].map(canon));
+    const especificos = termosDe(texto).filter(w => !GENERICAS.has(w));
+    // NÃO adivinha: só confirma quando a pessoa citou uma demanda única; se houver mais de uma possível, pergunta
+    const { porTermo, porTema } = demandasCitadas(texto);
+    if (porTermo.length === 1){ const d = porTermo[0]; return d.chave ? confirmarDemanda(d.chave) : responderIntencao(POR_ID[d.ir], {comoClique:true}); }
+    if (porTermo.length > 1) return perguntarDemanda("Antes de gerar, preciso entender melhor: sua mensagem pode se encaixar em mais de uma demanda. **Qual delas é a sua?** 📝", porTermo);
+    if (porTema.length) return perguntarDemanda("Claro! Para esse assunto existe mais de um formulário, e o certo depende da sua situação. **Qual é a sua demanda?** 📝", porTema);
+    if (!especificos.length && alvo && E.pendente && E.pendente.id === "modelo") return confirmarDemanda(alvo);
+    return perguntarDemanda();
+  }
+  // resposta a pergunta pendente
+  if (E.pendente && E.pendente.id === "classificar-bem" && /\bnao sei\b/.test(t) && !E.pendente.opcoes.some(o => /nao sei/.test(normalizar(o.rotulo)))){
+    return falar("Sem problema! 🙂 Confirme com quem usa o bem no dia a dia ou com o responsável pela carga e depois me responda. A pergunta continua valendo: escolha uma das opções acima.");
+  }
+  if (E.pendente && R.nao.test(t) && !E.pendente.opcoes.some(o => /^(agora |ainda )?nao\b/.test(normalizar(o.rotulo)))){
+    E.pendente = null; E.aguardandoMais = true;
+    return falar(sorteio(["Tudo bem! 🙂 Posso te ajudar com mais alguma coisa?", "Sem problema! Se tiver outra dúvida, é só perguntar."]));
+  }
+  if (E.pendente){
+    const longa = t.split(" ").length > 4;
+    const op = casarOpcao(texto, E.pendente.opcoes, longa);
+    if (op && E.pendente.id === "demanda-doc" && op.chave){ E.pendente = null; return confirmarDemanda(op.chave); }
+    if (op) return escolherOpcao(op);
+    if (E.pendente.id === "demanda-doc" && termosDe(texto).length) return demandaDigitada(texto);
+  }
+  // social
+  if (R.riso.test(t)) return falar(sorteio(["😄", "Haha! 😄 Posso te ajudar em mais alguma coisa?"]));
+  if (R.irritado.test(t)) return falar("Poxa, desculpe se não consegui te ajudar como esperava. 😕 Às vezes eu não entendo bem uma pergunta. Tente escrever de outro jeito ou, se preferir, fale direto com a equipe: **"+(CFG.contato?.email||"")+"** ou **"+(CFG.contato?.telefone||"")+"**.");
+  if (R.identidade.test(t)) return falar("Sou o **AGP**, o assistente virtual da Divisão de Patrimônio da UFPB. 🤖 Não sou uma pessoa: eu respondo com base nos manuais, normas e orientações oficiais da DIPA.||Para casos que precisam de análise, te encaminho para a equipe. Em que posso ajudar?");
+  if (R.oQueFaz.test(t)) return mostrarMenu();
+
+  const termos = termosDe(texto);
+  const curto = termos.length <= 1;
+
+  if (R.saudacao.test(t)){
+    const resto = t.replace(R.saudacao,"").replace(R.comoVai,"").trim();
+    const extra = R.comoVai.test(t) ? " Tudo ótimo por aqui, obrigado por perguntar!" : "";
+    if (termosDe(resto).length === 0)
+      return falar(saudacaoHora() + (E.nome ? ", "+E.nome : "") + "! 😊" + extra + " Em que posso te ajudar hoje?");
+    await falar(saudacaoHora() + (E.nome ? ", "+E.nome : "") + "! 😊" + extra);
+    return responder(resto);
+  }
+  if (R.papo.test(t) && termos.length <= 3) return falar(sorteio(["Sou um assistente virtual 🤖, sem sentimentos nem opiniões como as pessoas: eu respondo com base nos manuais e normas da DIPA. Mas fico \"feliz\" quando resolvo a sua dúvida! Em que posso ajudar sobre patrimônio?", "Haha, essa eu não sei responder! 😄 Meu forte é gestão patrimonial: tombamento, transferência, inventário, bens quebrados ou sumidos… Como posso te ajudar?"]));
+  if (R.comoVai.test(t) && termosDe(t.replace(R.comoVai," ")).filter(w => !GENERICOS.has(w)).length === 0) return falar(sorteio(["Tudo ótimo por aqui, obrigado por perguntar! 😊 E com você? Me conta em que posso ajudar.", "Estou bem, obrigado! 😊 Pronto para te ajudar com qualquer dúvida sobre patrimônio. O que você precisa?"]));
+  if (R.comoVai.test(t) && curto) return falar("Tudo ótimo por aqui, obrigado por perguntar! 😊 E com você? Me conta em que posso ajudar.");
+  if (R.tchau.test(t) && termos.length <= 3) return encerrar();
+  if ((R.agradece.test(t) || R.ok.test(t)) && termos.length <= 2) resolvido();
+  if (R.agradece.test(t) && termos.length <= 2){
+    E.aguardandoMais = true;
+    // fechamento: o que foi tratado, o que ficou pendente e o status real (nada foi enviado pelo AGP)
+    const tratados = (E.tentados||[]).filter(x => x), docs = E.docs || [];
+    if (tratados.length || docs.length){
+      const linhas = [];
+      if (tratados.length) linhas.push("📌 **Assuntos tratados:** " + tratados.slice(-4).join("; "));
+      if (docs.length) linhas.push("📝 **Minutas preparadas:** " + docs.join("; ") + " (ainda precisam ser assinadas e enviadas por você)");
+      if (E.formPausado) linhas.push("⏸️ **Pendente:** o " + (E.formPausado.m.curto || "formulário") + " ficou pausado. Diga \"retomar o formulário\" quando quiser.");
+      return falar(comNome(sorteio(["Por nada!", "Imagina!", "Disponha!"])) + " 😊 Resumindo o nosso atendimento:||" + linhas.join("\n") + "||Se precisar de mais alguma coisa, é só chamar.");
+    }
+    return falar(comNome(sorteio(["Por nada!", "Imagina!", "Disponha!", "Eu que agradeço!"])) + " 😊 Posso ajudar com mais alguma coisa?");
+  }
+  if (R.tchau.test(t) && termos.length <= 3) return encerrar();
+  if (R.naoAjudou.test(t)) return naoAjudou();
+  if (E.aguardandoMais && R.nao.test(t)) return encerrar();
+  if (E.aguardandoMais && R.sim.test(t)){ E.aguardandoMais = false; return falar(sorteio(["Pode mandar! 🙂", "Claro, qual é a dúvida?", "Manda aí que eu te ajudo!"])); }
+  if (R.ok.test(t)){ E.aguardandoMais = true; return falar(sorteio(["Que bom! 😊 Ficou mais alguma dúvida?", "Ótimo! Se precisar de algo mais, é só falar.", "Beleza! Mais alguma coisa em que eu possa ajudar?"])); }
+  if (R.detalhe.test(t) && termos.length <= 3 && termosDe(t.replace(R.detalhe," ")).length < 2) return maisDetalhes();
+  if (R.fonte.test(t) && termos.length <= 3 && E.ultimo && POR_ID[E.ultimo]?.fonte)
+    return falar("Essa orientação está baseada em: **"+POR_ID[E.ultimo].fonte+"**. 📄");
+
+  // classificação consumo x permanente
+  let prods = acharProdutos(texto);
+  // "tripé de microfone": se o item perguntado começa com outra palavra, não é o produto encontrado
+  if (prods.length && (R_CLASSIF.test(t) || R_CLASSIF2.test(t))){
+    const nomeQ = extrairItem(texto);
+    if (nomeQ){ const w1 = radical(normalizar(nomeQ).split(" ")[0]); if (!prods[0].n.split(" ").includes(w1)) prods = []; }
+  }
+  if (prods.length && !R_ACAO.test(t) && (R_CLASSIF.test(t) || (R_CLASSIF2.test(t) && !R_CONTEXTO.test(t)) || (E.ultimo === "bem-permanente-consumo" && termos.length <= 4)))
+    return responderClassificacao(prods);
+  if (!prods.length && !R_ACAO.test(t) && R_CLASSIF.test(t) && !/\b(diferenca|criterio|o que e|oque e|qual|quais|como saber|lista|explica)\b/.test(t)){
+    const nomeItem = extrairItem(texto);
+    if (nomeItem) return itemDesconhecido(nomeItem);
+  }
+  // "preciso de um projetor" → bem permanente: compra/reaproveitamento; "preciso de toner" → consumo: almoxarifado
+  if (prods.length && !R_ACAO.test(t) && R_PRECISO.test(t) && !R_OUTRA_ACAO.test(t)){
+    const alvo = prods[0].g.tipo === "C" ? POR_ID["almoxarifado"] : POR_ID["solicitar-compra"];
+    if (alvo) return responderIntencao(alvo, { origem: texto });
+  }
+  // só palavras genéricas ("bem", "patrimônio", "equipamento"): pede o que aconteceu, em vez de chutar um assunto
+  if (termos.length && termos.every(w => GENERICOS.has(w)) && !R.conceito.test(t)){
+    return triagem("Me conta um pouco mais, para eu acertar. 🙂 O que aconteceu com o bem ou o que você precisa fazer?");
+  }
+  // funcionamento da DIPA numa data ("a DIPA funciona amanhã?", "abre no dia 24?", "está aberta agora?")
+  if (ehPerguntaExpediente(t)){ E.ultimo = "contato"; resolvido(); registrar("respondida", { assunto:"expediente" }); return falar(respostaExpediente(t)); }
+  // só o objeto ("o projetor da sala 3"): pergunta o que aconteceu, sem supor
+  const acoesDitas = acoesDe(t);
+  const conteudo = termos.filter(w => !GENERICOS.has(w) && !NOMES_OBJETO.has(w));
+  const resto = (() => { let m = " " + normRad(texto) + " "; prods.forEach(a => { m = m.split(" "+a.n+" ").join(" "); }); return termosDe(m).filter(w => !GENERICOS.has(w) && !NEUTRAS.has(w) && !/^\d+$/.test(w)); })();
+  if (!acoesDitas.length && !R.conceito.test(t) && prods.length && resto.length === 0 && E.ultimo !== "bem-permanente-consumo"){
+    const nome = prods[0].nome;
+    return perguntarAcao(nome, prods);
+  }
+  // pergunta de significado ("o que é SCT?", "o que significa minuta?") respondida pelo glossário
+  if (/\b(o que (e|significa|quer dizer)|oque e|significado de|que e (o|a)|o que seria)\b/.test(t) && GLOSS.length){
+    const ach = GLOSS.find(x => (!/^[A-Z]{2,}$/.test(x.nome) || texto.includes(x.nome)) && new RegExp("(^|\\s)" + normalizar(x.nome).replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "(\\s|$)").test(t));
+    if (ach){
+      const restoT = termosDe(t.replace(normalizar(ach.nome)," ")).filter(w => !GENERICOS.has(w));
+      if (restoT.length <= 1 && !(ach.g.ver && POR_ID[ach.g.ver])){
+        E.glossVisto = E.glossVisto || new Set(); E.glossVisto.add(ach.g.termo);
+        registrar("glossario", { assunto: ach.g.termo });
+        E.aguardandoMais = true;
+        return falar("**" + ach.g.termo.charAt(0).toUpperCase() + ach.g.termo.slice(1) + "** é " + ach.g.def + ".");
+      }
+      if (restoT.length <= 1 && ach.g.ver && POR_ID[ach.g.ver]) return responderIntencao(POR_ID[ach.g.ver], { conceitual:true });
+    }
+  }
+  // busca principal (com contexto da conversa)
+  if (E.ultimo && R.continuar.test(t)){
+    const ult = POR_ID[E.ultimo];
+    if (ult?.detalhes && !E.detalheMostrado[ult.id]){
+      const det = new Set(termosDe(ult.detalhes));
+      if (termos.some(w => det.has(w) && !["bem"].includes(w))) return maisDetalhes();
+    }
+  }
+  const conceitual = R.conceito.test(t);
+  // só responde direto se o assunto cobre boa parte da pergunta; senão, oferece opções
+  const confiante = (r) => r[0] && r[0].score >= 0.45 && r[0].cob >= 0.3 && (!r[1] || r[0].score - r[1].score >= 0.07);
+  let r = buscar(texto);
+  const ehContinuacao = R.continuar.test(t) || termos.length <= 2;
+  if (E.ultimo && ehContinuacao && !(confiante(r) && !R.continuar.test(t))){
+    const bonus = { [E.ultimo]: 0.12 };
+    (POR_ID[E.ultimo]?.relacionadas||[]).forEach(id => bonus[id] = 0.08);
+    r = buscar(texto, bonus);
+  }
+  // reparo da conversa: a interpretação que a pessoa recusou não é proposta de novo
+  if (E.refutados.size) r = r.filter(x => !E.refutados.has(x.item.id));
+  const top = r[0], seg = r[1];
+
+  if (confiante(r) || (top && top.score >= 0.95 && top.cob >= 0.3 && seg && top.score > seg.score)){
+    let it = top.item;
+    // o assunto encontrado tem que ser compatível com a ação que a pessoa expressou
+    if (incompativel(it.id, acoesDitas)){
+      const res = await esclarecerAcao(acoesDitas, r);
+      if (res.feito) return;
+      it = res.responder;
+    }
+    // a mesma dúvida pela 3ª vez: a resposta não está resolvendo
+    if (!conceitual && E.vistos[it.id] >= 2 && !["contato","equipe","falar-servidor"].includes(it.id)){ registrarFalha(); return encaminharAtendimento(); }
+    // continuação do mesmo assunto: aprofunda em vez de repetir
+    if (it.id === E.ultimo && it.detalhes && !E.detalheMostrado[it.id] && !conceitual){ E.vistos[it.id] = (E.vistos[it.id]||0) + 1; registrarFalha(); return maisDetalhes(); }
+    if (!conceitual && E.vistos[it.id] === 1 && it.id === E.ultimo && !["contato","equipe","falar-servidor"].includes(it.id)){ E.vistos[it.id]++; if (registrarFalha()) return encaminharAtendimento(); return outroAngulo(it); }
+    return responderIntencao(it, {origem: texto, conceitual});
+  }
+  if (prods.length && !R_ACAO.test(t) && !R_PEDIDO.test(t) && sobra(texto, prods) <= 1) return responderClassificacao(prods);
+  const temaPatrimonial = termos.some(w => ["bem","computador","tombamento","plaqueta","sipac","inventario","acautelamento","recolhimento","transferir","baixa","garantia","quebrado","responsavel","termo","dipa","patrimonial","sumiu","furto"].includes(w));
+  const empatados = top ? r.filter(x => Math.abs(x.score - top.score) < 0.01).length : 0;
+  if (top && temaPatrimonial && empatados >= 3) return regraGeral([]);
+  if (top && top.score < 0.4 && temaPatrimonial) return regraGeral(r.slice(0,3).filter(x=>x.score>=0.2).map(x=>x.item));
+  if (top && top.score >= 0.22){
+    E.falhas = 0;
+    const opcoes = r.slice(0,3).filter(x => x.score >= top.score * 0.7);
+    // pouca certeza: a IA (se ligada) lê a frase inteira antes de oferecer opções
+    if (await tentarIA(texto, { soInterpretar:true })) return;
+    if (acoesDitas.length){ const res = await esclarecerAcao(acoesDitas, r); if (res.feito) return; return responderIntencao(res.responder, {origem:texto}); }
+    if (registrarFalha()) return encaminharAtendimento();
+    if (opcoes.length === 1){
+      // pouca certeza: confirma o assunto antes de responder
+      E.pendente = { id:"confirma-assunto", opcoes:[
+        { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>responderIntencao(top.item,{comoClique:true, conceitual}) },
+        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:()=>falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂") } ]};
+      await falar("Quero ter certeza antes de responder: sua dúvida é sobre **" + top.item.titulo.replace(/\?$/,"") + "**?");
+      chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+      return;
+    }
+    await falar(sorteio(["Só pra eu não te responder errado: você quer saber sobre qual destes?", "Acho que entendi, mas quero confirmar. É sobre algum destes assuntos?", "Hmm, pode ser mais de uma coisa. Qual destas é a sua dúvida?"]));
+    chips(opcoes.map(x=>({ texto:x.item.titulo, acao:()=>{ balao("user",esc(x.item.titulo)); responderIntencao(x.item,{comoClique:true, conceitual}); } }))
+      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); registrar("demanda_recusada", { assunto:"opcoes" }); falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); } }]));
+    return;
+  }
+  // situação específica sem orientação exata: regra geral
+  if (temaPatrimonial) return regraGeral([]);
+  // não entendeu
+  E.falhas++;
+  return naoEntendi();
+}
+
+async function regraGeral(sugestoes){
+    if (await tentarIA(E.textoAtual)) return;
+    registrar("regra_geral");
+    if (registrarFalha()) return encaminharAtendimento();
+    E.falhas = 0;
+    const s = (sugestoes||[]).slice(0,3);
+    if (s.length){
+      await falar("Quero entender melhor antes de responder. 🙂 Sua dúvida é sobre algum destes assuntos? Se não for, me conta com outras palavras **o que aconteceu** e **o que você precisa fazer**.");
+      chips(s.map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+      return;
+    }
+    return triagem("Quero entender melhor a sua situação antes de responder. 🙂");
+}
+
+/* ---------- registro anônimo (opcional) e avaliação das respostas ---------- */
+// remove CPF, e-mail, telefone e SIAPE antes de registrar (prevenção de vazamento de dados)
+function mascarar(s){
+  return String(s||"")
+    .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[CPF]")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail]")
+    .replace(/\(?\b\d{2}\)?\s?9?\d{4}[-\s]\d{4}\b/g, "[telefone]")
+    .replace(/(siape|matricula)\D{0,3}\d{5,8}/gi, "$1 [nº]");
+}
+function registrar(tipo, extra){
+  const url = CFG.registro && CFG.registro.url;
+  if (!url) return;
+  try {
+    if (!E.sessao) E.sessao = Math.random().toString(36).slice(2,10);
+    const dados = Object.assign({ tipo, pergunta: mascarar(E.textoAtual||"").slice(0,500), assunto: E.ultimo || "", pagina: location.href.split("?")[0], sessao: E.sessao, versao: CFG.versaoBase || "" }, extra||{});
+    fetch(url, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(dados) }).catch(()=>{});
+  } catch(e){}
+}
+function avaliacao(assunto){
+  if (CFG.avaliarRespostas === false) return;
+  const d = document.createElement("div"); d.className = "avaliar";
+  d.innerHTML = '<span>Isso resolveu?</span><button type="button" aria-label="Sim, resolveu">👍</button><button type="button" aria-label="Não resolveu">👎</button>';
+  const [sim, nao] = d.querySelectorAll("button");
+  sim.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pela avaliação! 😊"; resolvido(); registrar("avaliacao", { assunto, avaliacao:"positiva" }); };
+  nao.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pelo retorno."; registrar("avaliacao", { assunto, avaliacao:"negativa" }); E.ultimo = assunto; balao("user","👎 Não resolveu"); E.textoAtual = "(avaliação negativa: " + assunto + ")"; naoAjudou(); };
+  $chat.appendChild(d); rolar();
+}
+
+/* ---------- encaminhamento após 3 tentativas sem solução ---------- */
+const LIMITE_TENTATIVAS = 3;
+function resolvido(){ E.semSolucao = 0; E.duvidas = []; }
+function registrarFalha(){
+  E.semSolucao++;
+  const d = (E.textoAtual||"").trim();
+  if (d && !R.naoAjudou.test(normalizar(d)) && !E.duvidas.includes(d)) E.duvidas.push(d);
+  return E.semSolucao >= LIMITE_TENTATIVAS;
+}
+// Situações mais comuns, em linguagem de quem pede (2ª tentativa: triagem guiada)
+const TRIAGEM = [
+  ["📦 Chegou um bem novo", "recebimento-compra"], ["🔁 Mudar bem de unidade", "transferencia"],
+  ["🚪 Mudar bem de sala", "mudanca-sala"], ["🏠 Levar bem para fora/casa", "acautelamento"],
+  ["♻️ Devolver bem que não uso", "recolhimento"], ["🔧 Bem quebrou", "bem-danificado"],
+  ["🔍 Bem sumiu", "bem-nao-localizado"], ["🚨 Furto ou roubo", "furto"],
+  ["🏷️ Bem sem plaqueta", "bem-sem-plaqueta"], ["📋 Inventário/levantamento", "inventario-2026"],
+  ["🧾 Consumo ou permanente?", "bem-permanente-consumo"], ["👤 Trocar o responsável", "troca-responsavel"]
+];
+async function triagem(intro){
+  E.pendente = null; E.aguardandoMais = false;
+  await falar((intro || "Ainda não consegui entender a sua demanda. 🤔") + "||Me descreva em uma frase **o que aconteceu com o bem** ou **o que você precisa fazer**. Por exemplo: \"chegou um computador novo\", \"preciso levar o projetor para um evento\" ou \"a cadeira quebrou\".");
+  E.pendente = { id:"triagem", opcoes: TRIAGEM.filter(([,id]) => POR_ID[id]).map(([rot,id]) => ({ rotulo:rot.replace(/^\S+\s/,""), termos: tokensBrutos(rot).filter(w => !GENERICOS.has(canon(w))), ir:id })) };
+}
+// a resposta sobre um assunto não resolveu: ataca por outro ângulo, em vez de repetir
+async function outroAngulo(item){
+  E.ultimo = item.id; E.aguardandoMais = true;
+  const ops = [];
+  (item.pergunta?.opcoes||[]).forEach(o => ops.push({ texto:o.rotulo, acao:()=>{ balao("user",esc(o.rotulo)); escolherOpcao(o); } }));
+  if (item.detalhes && !E.detalheMostrado[item.id]) ops.push({ texto:"📖 Ver o passo a passo completo", acao:()=>{ balao("user","Ver o passo a passo completo"); maisDetalhes(); } });
+  if (item.modelo) ops.push({ texto:"📝 Montar o documento comigo", acao:()=>{ balao("user","Montar o documento"); iniciarFormulario(item.modelo); } });
+  (item.relacionadas||[]).map(id=>POR_ID[id]).filter(Boolean).slice(0,3).forEach(i => ops.push({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } }));
+  if (!ops.length) return triagem("Parece que a orientação sobre **" + item.titulo.replace(/\?$/,"") + "** não resolveu o seu caso.");
+  if (item.pergunta?.opcoes?.length) E.pendente = { id:item.id, opcoes:item.pergunta.opcoes };
+  await falar("Parece que a orientação sobre **" + item.titulo.replace(/\?$/,"") + "** ainda não resolveu o seu caso. Vamos destrinchar. 🔎||Qual destes pontos é a sua situação? Se for outro, me conta o detalhe que está travando (ex.: \"o SIPAC não deixa\", \"não sei quem assina\").");
+  chips(ops.slice(0,3));
+}
+async function encaminharAtendimento(opc){
+  const c = CFG.contato || {};
+  const duvidas = E.duvidas.slice(-3);
+  registrar("encaminhado", { pergunta: mascarar(duvidas.join(" | ")).slice(0,500) });
+  resolvido(); E.falhas = 0; E.pendente = null; E.aguardandoMais = true; E.ultimo = "contato";
+  const corpo = "Olá, equipe da DIPA.\n\nTentei resolver minha dúvida pelo assistente virtual, mas não consegui. Minha dúvida:\n" +
+    (duvidas.length ? duvidas.map(x=>"- "+x).join("\n") : "- (descreva aqui)") +
+    (E.iaResumo ? "\n\nResumo da demanda (feito pelo assistente): " + E.iaResumo : "") +
+    (E.tentados.length ? "\n\nAssuntos que o assistente já me apresentou: " + E.tentados.slice(-4).join("; ") + "." : "") +
+    "\n\nUnidade/setor: \nNúmero de tombo (se houver): \nNome e telefone para contato: \n";
+  const mailto = c.email ? "mailto:" + c.email + "?subject=" + encodeURIComponent("Dúvida patrimonial - atendimento") + "&body=" + encodeURIComponent(corpo).replace(/\(/g,"%28").replace(/\)/g,"%29") : "";
+  const tel = c.telefone ? "tel:+55" + c.telefone.replace(/\D/g,"") : "";
+  await falar((opc && opc.semIntro ? "Fale com a equipe da DIPA:||" : "Percebi que ainda não consegui resolver a sua dúvida. Pode ser um caso que **não está coberto pela minha base**, e não quero te dar uma orientação errada. 🙏 O melhor é falar com a equipe da DIPA, que vai analisar o seu caso:||") +
+    (c.telefone ? "📞 **Telefone:** " + c.telefone + (tel ? " ([ligar agora](" + tel + "))" : "") + "\n" : "") +
+    (c.email ? "✉️ **E-mail:** " + c.email + "" + "\n" : "") +
+    (c.endereco ? "🏢 **Presencial:** " + c.endereco + "\n" : "") +
+    (c.horario ? "🕒 **Horário:** " + c.horario + "\n" : "") +
+    (c.mapa ? "📍 [Ver no mapa](" + c.mapa + ")" : "") +
+    "||💡 **Dica:** informe a sua unidade, o número de tombo (se houver) e um resumo do que precisa. Isso agiliza o atendimento." +
+    (duvidas.length ? " O botão **Enviar e-mail** abre a mensagem já com a sua dúvida escrita." : ""));
+  const ops = [];
+  if (mailto) ops.push({ texto:"✉️ Enviar e-mail", acao:()=>{ window.open(mailto, "_blank"); } });
+  if (tel) ops.push({ texto:"📞 Ligar", acao:()=>{ window.open(tel, "_blank"); } });
+  if (c.mapa) ops.push({ texto:"📍 Como chegar", acao:()=>{ window.open(c.mapa, "_blank", "noopener"); } });
+  ops.push({ texto:"Tentar outra pergunta", acao:()=>{ balao("user","Tentar outra pergunta"); falar("Claro! Pode escrever a sua dúvida. 🙂"); } });
+  chips(ops);
+}
+/* ---------- EXPEDIENTE: a DIPA funciona em tal dia? ----------
+   Responde só com o que é certo: dias e horários da CONFIG.expediente, feriados nacionais
+   fixos (lei) e os dias sem expediente que a DIPA registrar (base.js ou editor). Nunca supõe. */
+const EXP = CFG.expediente || {};
+const DIAS_SEM = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const FERIADOS_NACIONAIS = { "01-01":"feriado nacional de Confraternização Universal (Ano Novo)", "04-21":"feriado nacional de Tiradentes", "05-01":"feriado nacional do Dia do Trabalho",
+  "09-07":"feriado nacional da Independência", "10-12":"feriado nacional de Nossa Senhora Aparecida", "11-02":"feriado nacional de Finados",
+  "11-15":"feriado nacional da Proclamação da República", "11-20":"feriado nacional do Dia de Zumbi e da Consciência Negra", "12-25":"feriado nacional de Natal" };
+const R_EXP_VERBO = /\b(expediente|recesso|ponto facultativo|feriado|aberta|aberto|abre|abrira|abrem|abrir|fecha|fechada|fechado|fechar|funciona|funcionara|funcionarao|funcionam|funcionar|funcionando|atende|atendera|atendem|atender|atendendo|atendimento|trabalha|trabalhara|trabalham|trabalhando|vai ter)\b/;
+const R_EXP_SUJEITO = /\b(dipa|patrimonio|divisao|setor|voces|vcs|vc|atendimento|expediente|reparticao|ufpb|pra)\b/;
+const R_EXP_DATA = /\b(hoje|amanha|depois de amanha|agora|neste momento|nesse momento|segunda|terca|quarta|quinta|sexta|sabado|domingo|fim de semana|final de semana|feriado|natal|vespera|ano novo|reveillon|carnaval|semana santa|sexta feira santa|corpus christi|sao joao|recesso|ponto facultativo|dia \d{1,2}|\d{1,2}\/\d{1,2})\b/;
+const R_EXP_OBJETO = /\b(computador|notebook|bem|bens|equipamento|impressora|projetor|ar condicionado|maquina|aparelho|monitor|sistema|sipac)\b/;
+function ehPerguntaExpediente(t){
+  if (!R_EXP_VERBO.test(t) || R_EXP_OBJETO.test(t) || /\b(como funciona|como e que funciona|o que faz|para que serve|pra que serve)\b/.test(t)) return false;
+  if (!R_EXP_SUJEITO.test(t)) return false;
+  if (R_EXP_DATA.test(t) || /\b(expediente|recesso|ponto facultativo|feriado|esta aberta|esta aberto|ta aberta|ta aberto)\b/.test(t)) return true;
+  if (/\b(horario|endereco|telefone|onde fica|contato|email)\b/.test(t)) return false;   // essas ficam com "Endereço, telefone e horário"
+  return /\b(funciona|funcionando|funcionara|aberta|aberto|abre|abrira|atende|atendendo|atendera|vai abrir|vai funcionar)\b/.test(t);
+}
+// data e hora de agora em João Pessoa, sem depender do relógio/fuso do aparelho estar certo
+function agoraJP(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone:"America/Fortaleza", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { data: new Date(Date.UTC(+p.year, +p.month - 1, +p.day)), min: (+p.hour % 24) * 60 + (+p.minute) };
+}
+const maisDias = (d, n) => new Date(d.getTime() + n * 864e5);
+const chaveData = d => d.toISOString().slice(0,10);
+const ddmm = d => String(d.getUTCDate()).padStart(2,"0") + "/" + String(d.getUTCMonth() + 1).padStart(2,"0");
+function motivoFechado(d){
+  const reg = (EXP.fechamentos || []).find(f => f.data === chaveData(d));
+  if (reg) return reg.motivo || "dia sem expediente informado pela DIPA";
+  const fer = FERIADOS_NACIONAIS[chaveData(d).slice(5)]; if (fer) return fer;
+  if (!(EXP.dias || [1,2,3,4,5]).includes(d.getUTCDay())) return "fim de semana";
+  return "";
+}
+function proximoDiaUtil(d){ for (let i = 1; i <= 30; i++){ const x = maisDias(d, i); if (!motivoFechado(x)) return x; } return null; }
+const nomeDia = d => DIAS_SEM[d.getUTCDay()] + " (" + ddmm(d) + ")";
+const hm = s => { const [a,b] = String(s).split(":").map(Number); return a * 60 + (b || 0); };
+const fmtH = s => { const [a,b] = String(s).split(":"); return Number(a) + "h" + (b && b !== "00" ? b : ""); };
+function horarioTexto(){ const tr = EXP.turnos || []; return tr.length ? tr.map(x => "das **" + fmtH(x[0]) + " às " + fmtH(x[1]) + "**").join(" e ") : "**" + ((CFG.contato||{}).horario || "em dias úteis") + "**"; }
+function dataPedida(t, hoje){
+  if (/\b(agora|neste momento|nesse momento|esta aberta|esta aberto|ta aberta|ta aberto|funcionando|atendendo)\b/.test(t) && !/\b(amanha|dia \d|hoje)/.test(t)) return { quando:"agora", d:hoje };
+  if (/\bdepois de amanha\b/.test(t)) return { quando:"depois de amanhã", d:maisDias(hoje, 2) };
+  if (/\bamanha\b/.test(t)) return { quando:"amanhã", d:maisDias(hoje, 1) };
+  if (/\bhoje\b/.test(t)) return { quando:"hoje", d:hoje };
+  let m = t.match(/\b(\d{1,2})\/(\d{1,2})\b/) || t.match(/\bdia (\d{1,2})\b/);
+  if (m){
+    const dia = +m[1], mes = m[2] ? +m[2] - 1 : hoje.getUTCMonth();
+    let d = new Date(Date.UTC(hoje.getUTCFullYear(), mes, dia));
+    if (d < hoje) d = m[2] ? new Date(Date.UTC(hoje.getUTCFullYear() + 1, mes, dia)) : new Date(Date.UTC(hoje.getUTCFullYear(), mes + 1, dia));
+    if (d.getUTCDate() === dia) return { quando:"no dia " + ddmm(d), d };
+  }
+  const datasFixas = [["vespera de natal","12-24"],["natal","12-25"],["reveillon","12-31"],["ano novo","01-01"]];
+  for (const [nome, md] of datasFixas) if (new RegExp("\\b" + nome + "\\b").test(t)){
+    let d = new Date(Date.UTC(hoje.getUTCFullYear(), +md.slice(0,2) - 1, +md.slice(3)));
+    if (d < hoje) d = new Date(Date.UTC(hoje.getUTCFullYear() + 1, +md.slice(0,2) - 1, +md.slice(3)));
+    return { quando:"no dia " + ddmm(d), d };
+  }
+  const sem = ["domingo","segunda","terca","quarta","quinta","sexta","sabado"].findIndex(n => new RegExp("\\b" + n + "\\b").test(t));
+  if (sem >= 0){ const k = (sem - hoje.getUTCDay() + 7) % 7; return { quando: k === 0 ? "hoje" : "na " + DIAS_SEM[sem].replace("sábado","sábado").replace("domingo","domingo"), d:maisDias(hoje, k) }; }
+  return null;
+}
+function respostaExpediente(t){
+  const { data:hoje, min } = agoraJP();
+  const contato = "||Em caso de dúvida, confirme pelo telefone **" + ((CFG.contato||{}).telefone || "") + "**.";
+  // datas que mudam todo ano e que a DIPA ainda não registrou: não adivinha
+  if (/\b(carnaval|semana santa|sexta feira santa|corpus christi|sao joao|recesso|ponto facultativo)\b/.test(t) && !dataPedida(t, hoje)){
+    const prox = (EXP.fechamentos || []).filter(f => f.data >= chaveData(hoje)).slice(0,4);
+    return "O funcionamento em **pontos facultativos e recessos** segue o calendário oficial da UFPB, que muda a cada ano." +
+      (prox.length ? "||Dias sem expediente já informados pela DIPA:\n" + prox.map(f => "- **" + ddmm(new Date(f.data + "T00:00:00Z")) + "**: " + f.motivo).join("\n") : "||Ainda não tenho registrada a data desse ponto facultativo ou recesso.") +
+      "||Nos demais dias úteis, a DIPA atende de " + (EXP.textoDias || "segunda a sexta") + ", " + horarioTexto() + "." + contato;
+  }
+  const alvo = dataPedida(t, hoje);
+  if (!alvo) return "A DIPA atende de " + (EXP.textoDias || "segunda a sexta") + ", " + horarioTexto() + ", exceto feriados e pontos facultativos." + contato;
+  const { quando, d } = alvo, fechado = motivoFechado(d), volta = proximoDiaUtil(d);
+  if (quando === "agora"){
+    if (fechado) return "Hoje é " + nomeDia(d) + (fechado === "fim de semana" ? "" : ", " + fechado) + ": a DIPA **não está atendendo**." + (volta ? " Volta a atender na **" + nomeDia(volta) + "**, " + horarioTexto() + "." : "") + contato;
+    const tr = EXP.turnos || [], aberto = tr.find(x => min >= hm(x[0]) && min < hm(x[1]));
+    if (aberto) return "Sim, agora a DIPA está **aberta**: o atendimento vai até as **" + fmtH(aberto[1]) + "**." + contato;
+    const depois = tr.find(x => min < hm(x[0]));
+    if (depois) return "Agora a DIPA está **fechada**. Reabre **hoje às " + fmtH(depois[0]) + "**." + contato;
+    return "Agora a DIPA está **fechada**: o atendimento de hoje já terminou." + (volta ? " Volta na **" + nomeDia(volta) + "**, " + horarioTexto() + "." : "") + contato;
+  }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const relativo = ["hoje","amanhã","depois de amanhã"].includes(quando);
+  const dia = DIAS_SEM[d.getUTCDay()], artigo = d.getUTCDay() === 0 || d.getUTCDay() === 6 ? "No" : "Na";
+  const lead = relativo ? cap(quando) + ", **" + dia + " (" + ddmm(d) + ")**," : artigo + " **" + dia + ", " + ddmm(d) + "**,";
+  const retorno = volta ? " O atendimento volta na **" + nomeDia(volta) + "**, " + horarioTexto() + "." : "";
+  if (fechado){
+    const porque = fechado === "fim de semana" ? "a DIPA **não atende**: não há expediente aos fins de semana"
+      : fechado.startsWith("feriado") ? "é **" + fechado + "**: não há expediente"
+      : "a DIPA **não terá expediente**: " + fechado;
+    return lead + " " + porque + "." + retorno + contato;
+  }
+  const tr = EXP.turnos || [], encerrouHoje = quando === "hoje" && tr.length && min >= hm(tr[tr.length - 1][1]);
+  return "Sim. " + lead + " a DIPA atende " + horarioTexto() + "." + (encerrouHoje ? " O atendimento de hoje já terminou." + retorno : "") +
+    "||Não há ponto facultativo nem recesso registrado para essa data." + contato;
+}
+
+/* ---------- IA (opcional): camada 1 interpreta, camada 2 orienta pelos documentos oficiais ----------
+   Liga em CONFIG.ia (base.js). A chave fica no Apps Script, nunca no site. Se a IA falhar ou
+   estiver fora do ar, o AGP segue o caminho normal, sem a pessoa perceber. */
+const IA = CFG.ia || {};
+const iaLigada = () => !!(IA.ativa && (IA.url || (CFG.registro || {}).url)) && E.iaUsos < (IA.limiteConversa || 12) && navigator.onLine !== false;
+function catalogoIA(){
+  if (catalogoIA.c) return catalogoIA.c;
+  const c = BASE.map(i => [i.id, i.titulo, String((window.DEMANDAS||{})[i.id] || "").replace(/\*\*/g,""), (i.exemplos||[]).slice(0,3).join("; ")].join(" | ").replace(/\s*\n\s*/g," ")).join("\n");
+  let h = 0; for (let k = 0; k < c.length; k++) h = (h * 31 + c.charCodeAt(k)) | 0;
+  catalogoIA.c = c; catalogoIA.h = String(h); return c;
+}
+async function chamarIA(dados, ms){
+  if (!E.sessao) E.sessao = Math.random().toString(36).slice(2,10);
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), ms || 20000);
+  const aviso = balao("bot digitando", "<span></span><span></span><span></span>");
+  E.ocupado = true; $btn.disabled = true;
+  $status.textContent = dados.acao === "orientar" ? "consultando os documentos oficiais…" : "analisando…";
+  try {
+    // corpo em texto simples: o navegador não precisa de autorização prévia (CORS) do Apps Script
+    const r = await fetch(IA.url || CFG.registro.url, { method:"POST", body: JSON.stringify(Object.assign({ sessao:E.sessao }, dados)), signal: ctrl.signal });
+    return await r.json();
+  } catch(e){ return { ok:false, erro:"rede" }; }
+  finally { clearTimeout(t); aviso.remove(); $status.textContent = statusPadrao(); E.ocupado = false; $btn.disabled = false; }
+}
+// texto vindo da IA: sem links (evita link malicioso) e sem exageros de tamanho; o HTML é escapado pelo md()
+const limparIA = s => String(s || "").replace(/<[^>]{0,200}>/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").slice(0, 3000).trim();
+async function tentarIA(texto, opc){
+  const t = String(texto || "").trim(), k = normalizar(t);
+  if (!iaLigada() || termosDe(t).length < 2 || E.iaTentado.has(k)) return false;
+  E.iaTentado.add(k); E.iaUsos++;
+  const q = mascarar(t).slice(0, 500), ctx = E.duvidas.filter(x => x !== t).slice(-3).map(x => mascarar(x).slice(0, 300));
+  // camada 1: escolher o assunto certo da base aprovada
+  const r1 = await chamarIA({ acao:"interpretar", pergunta:q, contexto:ctx, catalogo:catalogoIA(), catalogoHash:catalogoIA.h });
+  if (!r1 || !r1.ok){ registrar("ia_indisponivel", { avaliacao: String((r1||{}).erro||"").slice(0,20) }); return false; }
+  if (r1.id === "fora_escopo" && POR_ID["outros-setores"]){ registrar("ia_fora_escopo"); resolvido(); await responderIntencao(POR_ID["outros-setores"], { confirmado:true }); return true; }
+  const item = POR_ID[r1.id];
+  if (item && !E.refutados.has(item.id)){
+    registrar("ia_interpretou", { assunto:item.id, avaliacao:r1.confianca });
+    E.iaResumo = r1.resumo || ""; E.falhas = 0;
+    await confirmarAssunto(item, "ia");
+    return true;
+  }
+  // camada 2: orientar a partir dos documentos oficiais
+  E.iaUsos++;
+  return orientarIA(q, ctx, t, opc);
+}
+async function orientarIA(q, ctx, original, opc){
+  const cand = buscar(original).filter(x => x.score >= 0.15).slice(0, 3).map(x => x.item);
+  const trechosBase = cand.map(i => "### " + i.titulo + " (fonte: " + (i.fonte || "base do AGP") + ")\n" + String((i.respostas||[""])[0]).replace(/\|\|/g, "\n") +
+    (i.detalhes ? "\n" + i.detalhes : "") + ((i.pergunta||{}).opcoes||[]).map(o => o.resposta ? "\n- Se " + o.rotulo + ": " + String(o.resposta).replace(/\|\|/g, " ") : "").join("")).join("\n\n").slice(0, 7000);
+  const r2 = await chamarIA({ acao:"orientar", pergunta:q, contexto:ctx, trechosBase }, 30000);
+  if (!r2 || !r2.ok){ registrar("ia_indisponivel", { avaliacao: String((r2||{}).erro||"").slice(0,20) }); return false; }
+  if (r2.motivo === "sem_documentos") return false;
+  if (r2.precisa_esclarecer){
+    registrar("ia_esclarecimento");
+    E.iaEsclarecendo = { q, ctx, original };
+    await falar(limparIA(r2.precisa_esclarecer));
+    return true;
+  }
+  if (!r2.encontrado){
+    // sem base nos documentos: não improvisa; registra para a análise semanal e encaminha com o resumo
+    registrar("ia_sem_base", { pergunta:q });
+    E.iaResumo = r2.resumo || "";
+    if (opc && opc.soInterpretar) return false;   // o AGP ainda tem opções plausíveis para oferecer
+    await falar("Procurei nos documentos oficiais da DIPA e **não encontrei uma orientação segura** para esse caso" +
+      (r2.encaminhar_para ? ". Pelo que encontrei, o assunto é tratado por: **" + limparIA(r2.encaminhar_para) + "**." : ".") +
+      " Para não te passar algo sem base, o melhor é a equipe analisar o seu caso.");
+    E.semSolucao = LIMITE_TENTATIVAS;
+    await encaminharAtendimento({ semIntro:true });
+    return true;
+  }
+  // encontrou: confirma a demanda antes de orientar (não presume)
+  E.iaResumo = r2.resumo || "";
+  E.pendente = { id:"confirma-demanda", opcoes:[
+    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoIA(r2) },
+    { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+  E.aguardandoMais = false;
+  await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
+  chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+  return true;
+}
+async function mostrarOrientacaoIA(r){
+  registrar("ia_orientou", { assunto:"ia", pergunta: mascarar(E.textoAtual || "").slice(0,300) });
+  resolvido(); E.ultimo = null; E.aguardandoMais = true;
+  const fontes = (r.fontes || []).map(f => "- **" + limparIA(f.documento) + "**" + (f.trecho ? ": “" + limparIA(f.trecho) + "”" : "")).join("\n");
+  await falar("📚 " + limparIA(r.resposta) + "||**Fontes:**\n" + fontes + "||ℹ️ Orientação montada automaticamente a partir dos documentos oficiais citados. Se o seu caso tiver alguma particularidade, confirme com a equipe da DIPA.");
+  avaliacao("ia");
+}
+async function naoEntendi(){
+  if (await tentarIA(E.textoAtual)) return;
+  registrar("sem_resposta");
+  const n = (registrarFalha(), E.semSolucao);
+  if (n >= LIMITE_TENTATIVAS) return encaminharAtendimento();
+  E.falhas = 0;
+  if (n === 1){
+    await falar(sorteio(["Hmm, não tenho certeza se entendi. 🤔", "Acho que não captei bem a sua dúvida. 😅"]) + " Me conta com outras palavras **o que aconteceu** e **o que você quer fazer**. Ex.: \"o computador quebrou\" ou \"quero devolver uma cadeira\".");
+    return;
+  }
+  return triagem();
+}
+
+/* =====================================================================
+   6. INÍCIO
+   ===================================================================== */
+function enviar(){
+  if (E.ocupado) return;
+  const t = $in.value.trim(); if (!t) return;
+  balao("user", esc(t)); $in.value = ""; $in.dispatchEvent(new Event("input")); responder(t);
+}
+$btn.addEventListener("click", enviar);
+$in.addEventListener("keydown", e=>{ if (e.key === "Enter" && !e.isComposing){ e.preventDefault(); enviar(); } });
+document.getElementById("btnNova").onclick = ()=>{
+  if (E.ocupado) return;
+  $chat.innerHTML = ""; ultimoAutor = null;
+  Object.assign(E, { ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false, variante:{}, vistos:{}, detalheMostrado:{}, form:null, semSolucao:0, duvidas:[], confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, formPausado:null, docs:[], checklist:null, glossVisto:new Set(), iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"" }); $in.placeholder = "Escreva sua mensagem…";
+  iniciar();
+};
+/* ---------- voz (Web Speech API, sem custo) ---------- */
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const $mic = document.getElementById("btnMic");
+  if (!SR || !$mic || CFG.voz === false) return;
+  $mic.hidden = false;
+  // como nos apps de conversa: microfone com a caixa vazia, botão de enviar quando há texto
+  const alternar = () => { if ($mic.classList.contains("ouvindo")) return; const vazio = !$in.value.trim(); $mic.hidden = !vazio; $btn.hidden = vazio; };
+  $in.addEventListener("input", alternar); alternar();
+  let rec = null;
+  $mic.onclick = () => {
+    if (E.ocupado) return;
+    if (rec){ rec.stop(); return; }
+    rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
+    $mic.classList.add("ouvindo"); $in.placeholder = "Pode falar… 🎙️";
+    let final = "";
+    rec.onresult = ev => { let txt = ""; for (const r of ev.results){ txt += r[0].transcript; if (r.isFinal) final = txt; } $in.value = txt; };
+    rec.onerror = ev => { if (ev.error === "not-allowed") falar("Para usar o microfone, permita o acesso no navegador. 🎙️ Ou, se preferir, digite a sua dúvida."); };
+    rec.onend = () => { $mic.classList.remove("ouvindo"); $in.placeholder = "Escreva sua mensagem…"; rec = null; if ((final || $in.value).trim()) enviar(); alternar(); };
+    try { rec.start(); } catch(e){ $mic.classList.remove("ouvindo"); rec = null; }
+  };
+})();
+/* ---------- app no celular (PWA): instalar, funcionar sem internet e receber avisos ---------- */
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const instalado = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const $inst = document.getElementById("btnInstalar"), $sino = document.getElementById("btnAvisos");
+let pedidoInstalar = null;
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; if (!instalado()) $inst.hidden = false; });
+addEventListener("appinstalled", () => { $inst.hidden = true; pedidoInstalar = null; registrar("app_instalado"); });
+if (ehIOS && !instalado() && location.protocol !== "file:") $inst.hidden = false;
+$inst.onclick = async () => {
+  if (pedidoInstalar){
+    pedidoInstalar.prompt();
+    const r = await pedidoInstalar.userChoice.catch(() => null);
+    if (r && r.outcome === "accepted") $inst.hidden = true;
+    pedidoInstalar = null; return;
+  }
+  if (E.ocupado) return;
+  if (ehIOS) return falar("Para ter o AGP na tela inicial do iPhone:||1. Abra esta página no **Safari**.\n2. Toque em **Compartilhar** (o quadrado com a seta para cima).\n3. Escolha **Adicionar à Tela de Início** e toque em **Adicionar**.||Depois é só abrir pelo ícone, como um app. 📲");
+  return falar("Para instalar o AGP, abra o **menu do navegador** (⋮) e escolha **Instalar app** ou **Adicionar à tela inicial**. 📲");
+};
+// sem internet: as respostas da base continuam funcionando (a IA e o registro esperam a conexão voltar)
+const atualizarConexao = () => { if (!E.ocupado) $status.textContent = statusPadrao(); };
+addEventListener("online", atualizarConexao); addEventListener("offline", atualizarConexao); atualizarConexao();
+
+// avisos da DIPA por notificação (Firebase Cloud Messaging). Configure em CONFIG.notificacoes (base.js).
+const AV = CFG.notificacoes || {};
+const urlAvisos = () => AV.url || (CFG.ia || {}).url || (CFG.registro || {}).url || "";
+const avisosPossiveis = () => !!(AV.ativa && AV.vapidKey && (AV.firebase || {}).apiKey && urlAvisos()) && "serviceWorker" in navigator && "Notification" in window && location.protocol !== "file:";
+const avisosAtivos = () => { try { return localStorage.getItem("agp-avisos") === "sim" && Notification.permission === "granted"; } catch(e){ return false; } };
+function marcarSino(){ const on = avisosAtivos(); $sino.classList.toggle("ativo", on); $sino.title = on ? "Avisos da DIPA ativados" : "Receber avisos da DIPA"; $sino.setAttribute("aria-label", $sino.title); }
+if (avisosPossiveis()){ $sino.hidden = false; marcarSino(); }
+function carregarScript(src){ return new Promise((ok, erro) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }); }
+async function mensageiroFirebase(){
+  const V = AV.versaoSdk || "10.12.2";
+  if (!window.firebase || !firebase.messaging){
+    await carregarScript("https://www.gstatic.com/firebasejs/" + V + "/firebase-app-compat.js");
+    await carregarScript("https://www.gstatic.com/firebasejs/" + V + "/firebase-messaging-compat.js");
+  }
+  if (!firebase.apps.length) firebase.initializeApp(AV.firebase);
+  return firebase.messaging();
+}
+const enviarAoServidor = dados => fetch(urlAvisos(), { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(dados) }).catch(() => {});
+async function ativarAvisos(){
+  if (ehIOS && !instalado()) return falar("No iPhone, os avisos só funcionam com o AGP **instalado na tela inicial**. Toque no botão de instalar (a seta para baixo, no alto da tela) e, depois, abra o AGP pelo ícone e toque no 🔔.");
+  if (avisosAtivos()){
+    await falar("Os **avisos da DIPA** já estão ativados neste aparelho. 🔔 Quer desativar?");
+    return chips([ { texto:"🔕 Desativar avisos", acao:() => { balao("user","Desativar avisos"); desativarAvisos(); } }, { texto:"Manter ativados", acao:() => { balao("user","Manter ativados"); falar("Combinado! 🙂"); } } ]);
+  }
+  if (Notification.permission === "denied") return falar("As notificações estão **bloqueadas** para este site no seu aparelho. Para receber os avisos, libere nas configurações do navegador (no cadeado ao lado do endereço → **Notificações → Permitir**) e toque no 🔔 de novo.");
+  let perm = "default";
+  try { perm = await Notification.requestPermission(); } catch(e){}
+  if (perm !== "granted") return falar("Tudo bem, sem avisos por enquanto. Se mudar de ideia, é só tocar no 🔔.");
+  try {
+    const m = await mensageiroFirebase();
+    const token = await m.getToken({ vapidKey: AV.vapidKey, serviceWorkerRegistration: await navigator.serviceWorker.ready });
+    if (!token) throw new Error("sem token");
+    await enviarAoServidor({ acao:"inscrever", token, plataforma: ehIOS ? "iphone" : /android/i.test(navigator.userAgent) ? "android" : "computador" });
+    localStorage.setItem("agp-avisos", "sim"); localStorage.setItem("agp-avisos-token", token);
+    registrar("avisos_ativados"); marcarSino();
+    falar("Pronto! 🔔 Você vai receber neste aparelho os **avisos da DIPA**: prazos, comunicados e mudanças de procedimento. Para desativar, toque no sino de novo.");
+  } catch(e){
+    falar("Não consegui ativar os avisos agora. 😕 Tente de novo mais tarde.");
+  }
+}
+async function desativarAvisos(){
+  const token = localStorage.getItem("agp-avisos-token");
+  try { const m = await mensageiroFirebase(); await m.deleteToken(); } catch(e){}
+  if (token) enviarAoServidor({ acao:"desinscrever", token });
+  localStorage.removeItem("agp-avisos"); localStorage.removeItem("agp-avisos-token");
+  registrar("avisos_desativados"); marcarSino();
+  falar("Avisos desativados neste aparelho. 🔕 Se quiser voltar a receber, toque no sino.");
+}
+$sino.onclick = () => { if (!E.ocupado) ativarAvisos(); };
+
+/* ---------- VLibras (tradução para Libras, governo federal) ---------- */
+(function(){
+  if (CFG.vlibras === false) return;
+  const w = document.createElement("div");
+  w.setAttribute("vw",""); w.className = "enabled";
+  w.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+  document.body.appendChild(w);
+  const s = document.createElement("script");
+  s.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+  s.onload = () => { try { new window.VLibras.Widget("https://vlibras.gov.br/app"); } catch(e){} };
+  document.body.appendChild(s);
+})();
+if (CFG.registro && CFG.registro.url) document.getElementById("avisoRegistro").hidden = false;
+if (CFG.versaoBase) document.getElementById("versaoBase").textContent = " Base revisada em " + CFG.versaoBase + ".";
+registrarAcoesDosAjustes();
+// faixa de aviso da DIPA (CONFIG.aviso, com validade opcional em CONFIG.avisoAte = "AAAA-MM-DD")
+(function mostrarAviso(){
+  const el = document.getElementById("aviso");
+  const hoje = new Date().toISOString().slice(0,10);
+  let html = "";
+  if (PREVIA) html += "🧪 <strong>Prévia</strong>: você está vendo as alterações do editor que ainda não foram publicadas. Nada é registrado na planilha.<br>";
+  if (CFG.aviso && (!CFG.avisoAte || hoje <= CFG.avisoAte)) html += "📢 " + String(CFG.aviso).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  if (!html) return;
+  el.innerHTML = html + '<button type="button" aria-label="Fechar aviso">×</button>';
+  if (PREVIA) el.classList.add("previa");
+  el.hidden = false;
+  el.querySelector("button").onclick = () => { el.hidden = true; };
+})();
+
+async function iniciar(){
+  if (!$chat.querySelector(".dia")) $chat.insertAdjacentHTML("afterbegin", '<div class="dia"><span>Hoje</span></div>');
+  await falar(saudacaoHora() + "! 👋 Eu sou o **AGP**, assistente virtual da **Divisão de Patrimônio da UFPB**.||Pode me perguntar do seu jeito, como se estivesse falando com alguém do setor. Eu te digo o passo a passo e, quando precisar, **monto o formulário com você**. Por exemplo: \"quero levar um notebook para casa\" ou \"o computador da sala quebrou\".");
+  // retomada: rascunho deixado pela metade neste navegador
+  const r = lerRascunho();
+  if (r){
+    const f = formDoRascunho(r);
+    E.formPausado = f;
+    await falar("Você deixou um **" + (f.m.curto || f.m.titulo) + "** pela metade (" + f.i + " de " + f.m.campos.length + " perguntas respondidas). Quer retomar?");
+    chips([
+      { texto:"↩️ Retomar", acao:()=>{ balao("user","Retomar"); retomarFormulario(f); } },
+      { texto:"Descartar", acao:()=>{ balao("user","Descartar"); E.formPausado = null; apagarRascunho(); falar("Pronto, descartei. 🙂 Em que posso ajudar?"); } }
+    ]);
+  }
+  $in.focus();
+}
+/* ---------- AUTOTESTE DA BASE: abra com ?teste no endereço ---------- */
+function previsaoTeste(q){
+  const r = buscar(q), top = r[0];
+  const confiante = (r) => r[0] && r[0].score >= 0.45 && r[0].cob >= 0.3 && (!r[1] || r[0].score - r[1].score >= 0.07);
+  if (!top || top.score < 0.22) return { id:"-", conf:"NONE" };
+  if (!(confiante(r) || (top.score >= 0.95 && top.cob >= 0.3 && r[1] && top.score > r[1].score))) return { id: top.item.id, conf:"AMB", lista: r.slice(0,4).map(x => x.item.id) };
+  const ac = acoesDe(normalizar(q));
+  if (incompativel(top.item.id, ac)){
+    const perm = new Set(ac.flatMap(k => ACOES[k].ids)), cand = r.filter(x => perm.has(x.item.id));
+    if (cand[0] && cand[0].score >= 0.3 && (!cand[1] || cand[0].score - cand[1].score >= 0.07)) return { id: cand[0].item.id, conf:"OK" };
+    return { id:"(pergunta de esclarecimento)", conf:"AMB", lista: cand.slice(0,3).map(x => x.item.id) };
+  }
+  return { id: top.item.id, conf:"OK" };
+}
+function integridadeBase(){
+  const p = [], existe = id => !!POR_ID[id];
+  BASE.forEach(it => {
+    (it.relacionadas||[]).forEach(id => { if (!existe(id)) p.push("Assunto **" + it.id + "**: relacionada \"" + id + "\" não existe"); });
+    if (it.modelo && !MODELOS[it.modelo]) p.push("Assunto **" + it.id + "**: modelo \"" + it.modelo + "\" não existe");
+    if (!it.fonte) p.push("Assunto **" + it.id + "**: sem fonte");
+    ((it.pergunta||{}).opcoes||[]).forEach(o => { if (o.ir && !existe(o.ir)) p.push("Assunto **" + it.id + "**: opção vai para \"" + o.ir + "\", que não existe"); if (o.modelo && !MODELOS[o.modelo]) p.push("Assunto **" + it.id + "**: opção usa modelo \"" + o.modelo + "\", que não existe"); });
+  });
+  const ids = BASE.map(i => i.id); ids.filter((x,i) => ids.indexOf(x) !== i).forEach(x => p.push("Id repetido: **" + x + "**"));
+  Object.keys(window.DEMANDAS||{}).forEach(id => { if (!existe(id)) p.push("DEMANDAS: \"" + id + "\" não existe"); });
+  Object.keys(window.REQUISITOS||{}).forEach(id => { if (!existe(id)) p.push("REQUISITOS: \"" + id + "\" não existe"); });
+  (window.GLOSSARIO||[]).forEach(g => { if (g.ver && !existe(g.ver)) p.push("GLOSSARIO \"" + g.termo + "\": ver \"" + g.ver + "\" não existe"); });
+  (window.TESTES||[]).forEach(([q,id]) => { if (id !== "-" && !existe(id)) p.push("TESTES: \"" + id + "\" não existe"); });
+  // modelos: todo marcador do texto tem pergunta, toda pergunta aparece no texto, e há destino
+  Object.entries(MODELOS).forEach(([k,m]) => {
+    const chaves = (m.campos||[]).map(c => c.chave), marc = [...new Set((m.texto.match(/\{([a-z_]+)\}/gi)||[]).map(x => x.slice(1,-1)))];
+    marc.filter(x => !chaves.includes(x)).forEach(x => p.push("Modelo **" + k + "**: o texto usa {" + x + "}, mas não há pergunta para ele"));
+    chaves.filter(x => !marc.includes(x)).forEach(x => p.push("Modelo **" + k + "**: a pergunta \"" + x + "\" não aparece no texto"));
+    if (!m.destino) p.push("Modelo **" + k + "**: sem destino (próximo passo)");
+  });
+  // política: o AGP prepara minutas e orienta; nunca diz que enviou, protocolou ou registrou algo
+  const R_EXECUTOU = /\b(eu (ja )?(enviei|protocolei|registrei|cadastrei|abri o processo|dei baixa)|foi enviad[oa] com sucesso|protocolad[oa] com sucesso|seu processo foi aberto)\b/;
+  BASE.forEach(it => { if (R_EXECUTOU.test(normalizar((it.respostas||[]).join(" ") + " " + (it.detalhes||"")))) p.push("Política: o assunto **" + it.id + "** diz que o AGP executou algo"); });
+  return p;
+}
+async function autoteste(){
+  const casos = window.TESTES || [];
+  const falhas = [];
+  casos.forEach(([q, esp]) => {
+    const r = previsaoTeste(q);
+    const ok = esp === "-" ? r.conf === "NONE" : (r.conf === "OK" && r.id === esp) || (r.conf === "AMB" && (r.lista||[]).includes(esp));
+    if (!ok) falhas.push("- \"" + q + "\" → esperado **" + esp + "**, obtido **" + r.id + "**" + (r.conf === "AMB" ? " (ambíguo)" : ""));
+  });
+  const integ = integridadeBase();
+  await falar("🧪 **Autoteste da base** (versão " + (CFG.versaoBase||"-") + ")||**Perguntas de teste:** " + (casos.length - falhas.length) + " de " + casos.length + " foram para o assunto certo." + (falhas.length ? "\n" + falhas.slice(0,30).join("\n") : " ✅") + "||**Conferência da base:** " + (integ.length ? integ.length + " problema(s):\n- " + integ.slice(0,30).join("\n- ") : "nenhum problema encontrado ✅") + "||Se algo falhou depois de uma edição, revise os **exemplos** e as **palavras** do assunto esperado (ou do que ganhou no lugar dele).");
+}
+if (/[?&]teste\b/.test(location.search)) autoteste(); else iniciar();
+</script>
+</body>
+</html>

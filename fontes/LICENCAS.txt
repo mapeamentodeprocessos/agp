@@ -1,0 +1,7 @@
+Fontes usadas no AGP (hospedadas junto do site, para funcionar sem internet e sem depender de serviços externos):
+
+- Atkinson Hyperlegible — Braille Institute of America. Licença SIL Open Font License 1.1.
+- Bricolage Grotesque — Mathieu Triay. Licença SIL Open Font License 1.1.
+
+A SIL Open Font License permite usar, incorporar e redistribuir as fontes livremente, inclusive em sites.
+Texto da licença: https://openfontlicense.org
