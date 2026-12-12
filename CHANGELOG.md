@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – foco em resolver a demanda (orientação geral)
+- Quando os documentos da DIPA não cobrem o caso, a IA não para no "encaminhe à equipe": monta uma **orientação geral** para resolver a demanda dentro da legalidade (legislação federal e boas práticas), com **passos concretos para agora**, a **base legal** e, quando útil, um **rascunho de e-mail/ofício** para copiar.
+- Sempre rotulada como orientação geral (fora dos documentos da DIPA), sem inventar norma interna, prazo, setor ou contato da UFPB, e com o contato da equipe para confirmar.
+- 👍 nessa orientação vira proposta na aba "Sugestões", marcada como "orientação geral — conferir base legal" antes de aprovar.
+
 ## dezembro/2026 – conversa que continua (sem repetir a pergunta)
 - Quando o AGP pergunta "É isso?" e a pessoa, em vez de sim/não, conta mais da situação ("já acionei, mas não me deram prazo"), isso conta como confirmação: a IA procura nos documentos o que fazer nessa situação; sem base, o AGP diz isso com clareza e passa o contato da equipe.
 - O AGP não repete a mesma pergunta de confirmação duas vezes seguidas.

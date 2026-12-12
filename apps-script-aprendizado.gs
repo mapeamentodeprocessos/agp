@@ -122,8 +122,10 @@ function guardarSugestaoDaIA(d) {
     const titulo = resumo || pergunta;
     const proposta = { tipo: "novo_assunto", origem: "ia_aprovada", perguntas: [pergunta], titulo: titulo, demanda: titulo, setor: "",
       rascunho: { titulo: titulo, demanda: titulo, resposta: resposta, fonte: fontes.join("; "), exemplos: [pergunta],
-        pontos_de_atencao: "Orientação gerada pela IA a partir dos documentos oficiais e marcada como útil (👍) por quem perguntou. Confira o texto e a fonte antes de aprovar." } };
-    abaS.appendRow([new Date(), "pendente", "novo_assunto", 1, limpar(pergunta, 3000), "", fontes.length ? "sim" : "não encontrada", JSON.stringify(proposta)]);
+        pontos_de_atencao: d.geral
+          ? "ATENÇÃO: orientação GERAL da IA (não consta nos documentos da DIPA), baseada em legislação e boas práticas, marcada como útil (👍) por quem perguntou. Confira com cuidado a base legal e se o caminho é o adotado pela DIPA antes de aprovar."
+          : "Orientação gerada pela IA a partir dos documentos oficiais e marcada como útil (👍) por quem perguntou. Confira o texto e a fonte antes de aprovar." } };
+    abaS.appendRow([new Date(), "pendente", "novo_assunto", 1, limpar(pergunta, 3000), "", d.geral ? "a conferir (orientação geral)" : (fontes.length ? "sim" : "não encontrada"), JSON.stringify(proposta)]);
   } finally { lock.releaseLock(); }
 }
 function abrirAprendizado() {

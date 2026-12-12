@@ -114,6 +114,36 @@ const PROMPT_ORIENTAR = [
   "{\"encontrado\":true|false,\"precisa_esclarecer\":\"<pergunta ou vazio>\",\"resumo_demanda\":\"<a demanda em até 15 palavras, começando com verbo no infinitivo>\",\"resposta\":\"<orientação em markdown>\",\"fontes\":[{\"documento\":\"<nome do documento>\",\"trecho\":\"<trecho curto>\"}],\"encaminhar_para\":\"<setor indicado nos trechos, se o assunto não for da DIPA; senão vazio>\"}"
 ].join("\n");
 
+// CAMADA 3 — orientação geral: quando os documentos da DIPA não cobrem o caso, a IA ainda busca
+// RESOLVER a demanda dentro da legalidade (legislação federal e boas práticas), sempre rotulada
+// como orientação geral, com passos concretos e, se útil, um rascunho de e-mail/ofício.
+const PROMPT_GERAL = [
+  "Você é o AGP, assistente virtual da Divisão de Patrimônio (DIPA) da Universidade Federal da Paraíba (UFPB), órgão da administração pública federal.",
+  "Os documentos oficiais da DIPA NÃO trazem orientação para o caso abaixo. Sua missão é ajudar a pessoa a RESOLVER a demanda dela, dentro da legalidade.",
+  "Leia com atenção o que ela pede e o contexto (o que já foi feito, o que deu errado). Não repita o passo a passo básico que ela já fez: diga o que fazer AGORA, na situação dela.",
+  "Use conhecimento geral consolidado de gestão patrimonial pública federal e da legislação aplicável (por exemplo: Lei 14.133/2021, Decreto 9.373/2018, IN SEDAP 205/1988, Lei 8.112/1990, Código de Defesa do Consumidor quando couber, Lei 9.784/1999).",
+  "REGRAS OBRIGATÓRIAS:",
+  "1) Nunca invente norma interna, prazo, valor, setor, nome, e-mail ou telefone da UFPB/DIPA. Para contatos, diga apenas 'a equipe da DIPA'.",
+  "2) Só cite número de artigo se tiver certeza absoluta; na dúvida, cite só o nome da lei. Não cite lei se não tiver segurança de que se aplica.",
+  "3) Dê de 2 a 5 passos concretos e práticos, em ordem, que a pessoa consegue fazer. O último passo pode ser levar o caso à DIPA ou ao setor responsável, dizendo o que levar.",
+  "4) Se for útil para resolver (ex.: cobrar uma empresa, comunicar algo formalmente), inclua um rascunho curto de e-mail/ofício em 'rascunho', com campos entre [colchetes] e sem dados pessoais. Se não for útil, deixe vazio.",
+  "5) Se os TRECHOS RELACIONADOS trouxerem algo aplicável, respeite-os e não os contradiga.",
+  "6) Se o pedido for ilegal, não tiver relação com a UFPB/patrimônio público ou exigir decisão que só a DIPA pode tomar sem nada que a pessoa possa adiantar, responda pode=false.",
+  "Escreva em português simples, frases curtas, sem links e sem markdown além de **negrito** pontual.",
+  "Responda APENAS com JSON: {\"pode\":true|false,\"resumo_demanda\":\"<começando com verbo no infinitivo>\",\"resposta\":\"<resposta direta, 1 a 2 frases>\",\"passos\":[\"...\"],\"base_legal\":[\"<lei (e artigo, se tiver certeza)>\"],\"rascunho_titulo\":\"\",\"rascunho\":\"\"}"
+].join("\n");
+function orientacaoGeral(pergunta, contexto, trechos) {
+  const usuario = (trechos && trechos.length ? "TRECHOS RELACIONADOS DOS DOCUMENTOS (podem não cobrir o caso):\n" +
+      trechos.slice(0, 4).map(t => "- " + t.documento + ": " + String(t.texto).slice(0, 600)).join("\n") + "\n\n" : "") +
+    contextoTexto(contexto) + "\n\nMENSAGEM DA PESSOA:\n<<<" + pergunta + ">>>";
+  const j = extrairJSON(chamarIA(PROMPT_GERAL, usuario, 1100));
+  if (!j || j.pode !== true || !String(j.resposta || "").trim()) return null;
+  const lista = (a, n, t) => (Array.isArray(a) ? a : []).map(x => limitar(String(x || "").replace(/https?:\/\/\S+/g, ""), t)).filter(x => x.trim()).slice(0, n);
+  const passos = lista(j.passos, 5, 400);
+  if (!passos.length) return null;
+  return { resumo: limitar(j.resumo_demanda, 160), resposta: limitar(String(j.resposta).replace(/https?:\/\/\S+/g, ""), 700), passos: passos,
+    base_legal: lista(j.base_legal, 4, 140), rascunho_titulo: limitar(j.rascunho_titulo, 80), rascunho: limitar(String(j.rascunho || "").replace(/https?:\/\/\S+/g, ""), 1800) };
+}
 function acaoOrientar(d) {
   const pergunta = limitar(d.pergunta, 800);
   if (!pergunta) return { ok: false, erro: "dados_incompletos" };
@@ -121,7 +151,10 @@ function acaoOrientar(d) {
   const consulta = pergunta + " " + (d.contexto || []).join(" ");
   const trechos = buscarTrechos(consulta, 6);
   const base = limitar(d.trechosBase, 7000);
-  if (!trechos.length && !base) return { ok: true, encontrado: false, motivo: "sem_documentos" };
+  if (!trechos.length && !base) {
+    const g = d.geral === false ? null : orientacaoGeral(pergunta, d.contexto, []);
+    return g ? { ok: true, encontrado: false, geral: g, resumo: g.resumo } : { ok: true, encontrado: false, motivo: "sem_documentos" };
+  }
   const nomes = trechos.map(t => t.documento).concat(base ? ["Base do AGP"] : []);
   const usuario = "TRECHOS DOS DOCUMENTOS OFICIAIS:\n" +
     trechos.map((t, i) => "[" + (i + 1) + "] Documento: " + t.documento + (t.secao ? " · " + t.secao : "") + "\n" + t.texto).join("\n\n") +
@@ -133,6 +166,9 @@ function acaoOrientar(d) {
   const fontes = (Array.isArray(j.fontes) ? j.fontes : []).filter(f => f && nomes.some(n => normalizarIA(n) === normalizarIA(f.documento) || normalizarIA(f.documento).indexOf(normalizarIA(n)) >= 0))
     .slice(0, 4).map(f => ({ documento: limitar(f.documento, 120), trecho: limitar(f.trecho, 220) }));
   let encontrado = j.encontrado === true && !!String(j.resposta || "").trim() && fontes.length > 0;   // sem fonte, não vale
+  // sem base nos documentos: tenta resolver com a orientação geral (rotulada) antes de só encaminhar
+  const geral = !encontrado && d.geral !== false ? orientacaoGeral(pergunta, d.contexto, trechos) : null;
+  if (geral) return { ok: true, encontrado: false, geral: geral, resumo: geral.resumo || limitar(j.resumo_demanda, 160), encaminhar_para: limitar(j.encaminhar_para, 120) };
   return {
     ok: true, encontrado: encontrado,
     precisa_esclarecer: encontrado ? "" : limitar(j.precisa_esclarecer, 220),

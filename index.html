@@ -1104,7 +1104,8 @@ function mostrarDocumento(titulo, texto, chave){
     if (ok){ bc.textContent = "✅ Copiado!"; setTimeout(()=>bc.textContent="📋 Copiar texto", 2500); }
     else { const r = document.createRange(); r.selectNodeContents(d.querySelector(".doc")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); bc.textContent = "Texto selecionado: use Ctrl+C"; }
   };
-  d.querySelector(".brefazer").onclick = ()=>{ if (!E.ocupado){ balao("user","Refazer"); iniciarFormulario(chave, null, { nova:true }); } };
+  if (!chave) d.querySelector(".brefazer").remove();
+  else d.querySelector(".brefazer").onclick = ()=>{ if (!E.ocupado){ balao("user","Refazer"); iniciarFormulario(chave, null, { nova:true }); } };
   return d;
 }
 async function entregarDocumento(f){
@@ -1370,7 +1371,7 @@ async function responder(texto){
       const comb = p.original + " | " + texto;
       if (iaLigada()){ E.iaUsos++; if (await orientarIA(mascarar(comb).slice(0, 600), ["A pessoa contou mais sobre a situação dela; responda o que fazer nessa situação."], comb, { direto:true, completo:true })) return; }
       if (R_JA_FEZ.test(t)){ registrar("ia_sem_base", { pergunta: mascarar(comb).slice(0, 300) }); await falar("Entendi a sua situação. Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso."); E.semSolucao = LIMITE_TENTATIVAS; return encaminharAtendimento({ semIntro:true }); }
-      return mostrarOrientacaoIA(p.r2, { original: p.original });
+      return p.r2.geral && !p.r2.encontrado ? mostrarOrientacaoGeral(p.r2.geral, { original: p.original }) : mostrarOrientacaoIA(p.r2, { original: p.original });
     }
   }
   // continuação da conversa ("já acionei, mas não me deram prazo"): junta com a pergunta anterior
@@ -1796,6 +1797,7 @@ async function orientarIA(q, ctx, original, opc){
   if (!r2 || !r2.ok){ registrar("ia_indisponivel", { avaliacao: String((r2||{}).erro||"").slice(0,20) }); return false; }
   if (r2.motivo === "sem_documentos") return false;
   if (opc && opc.direto){
+    if (!r2.encontrado && r2.geral){ await mostrarOrientacaoGeral(r2.geral, { original, pontual: !opc.completo }); return true; }
     if (!r2.encontrado || r2.precisa_esclarecer){ registrar("ia_sem_base", { pergunta:q }); return false; }
     await mostrarOrientacaoIA(r2, opc.completo ? { original } : { pontual:true });
     return true;
@@ -1804,6 +1806,17 @@ async function orientarIA(q, ctx, original, opc){
     registrar("ia_esclarecimento");
     E.iaEsclarecendo = { q, ctx, original };
     await falar(limparIA(r2.precisa_esclarecer));
+    return true;
+  }
+  if (!r2.encontrado && r2.geral && !(opc && opc.soInterpretar)){
+    // fora dos documentos, mas há como resolver dentro da legalidade: confirma a demanda e orienta (rotulado como geral)
+    E.iaResumo = r2.resumo || "";
+    E.pendente = { id:"confirma-demanda", r2, original, opcoes:[
+      { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoGeral(r2.geral, { original }) },
+      { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    E.aguardandoMais = false;
+    await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
+    chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
     return true;
   }
   if (!r2.encontrado){
@@ -1827,6 +1840,27 @@ async function orientarIA(q, ctx, original, opc){
   await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
   return true;
+}
+// orientação geral (camada 3): fora dos documentos da DIPA, mas buscando resolver dentro da legalidade
+async function mostrarOrientacaoGeral(g, opc){
+  const pontual = opc && opc.pontual;
+  const pergunta = mascarar((opc && opc.original) || E.textoAtual || "").slice(0, 240);
+  registrar("ia_orientou", { assunto: pontual ? "ia_geral_ponto" : "ia_geral", pergunta });
+  if (!pontual){ resolvido(); E.ultimo = null; }
+  E.aguardandoMais = true;
+  const passos = (g.passos || []).map((p, i) => (i + 1) + ". " + limparIA(p)).join("\n");
+  const base = (g.base_legal || []).length ? "||⚖️ **Base legal:** " + g.base_legal.map(limparIA).join("; ") : "";
+  await falar((pontual ? "🧭 **Sobre o ponto específico da sua pergunta:** " : "🧭 ") + limparIA(g.resposta) + "||**O que fazer agora:**\n" + passos + base);
+  if (g.rascunho){
+    await falar("Preparei um **rascunho** para você adaptar e enviar:");
+    mostrarDocumento(limparIA(g.rascunho_titulo || "Rascunho"), String(g.rascunho).replace(/<[^>]*>/g, "").trim(), null);
+  }
+  const c = CFG.contato || {};
+  await falar("ℹ️ **Orientação geral:** os documentos oficiais da DIPA não tratam exatamente desse ponto, então montei com base na legislação e em boas práticas da administração pública. Se tiver dúvida antes de agir, confirme com a equipe da DIPA" +
+    (c.telefone || c.email ? " (" + [c.telefone, c.email].filter(Boolean).join(" · ") + ")." : "."));
+  if (!pontual) avaliacao("ia", () => { if (!PREVIA) registrar("aprendizado_ia", { geral:true, pergunta, resumo: limparIA(g.resumo || "").slice(0, 160),
+    resposta: limparIA(g.resposta) + "||" + (g.passos || []).map((p, i) => (i + 1) + ". " + limparIA(p)).join("\n"),
+    fontes: (g.base_legal || []).map(limparIA) }); });
 }
 async function mostrarOrientacaoIA(r, opc){
   const pontual = opc && opc.pontual;
