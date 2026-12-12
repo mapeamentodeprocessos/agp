@@ -74,7 +74,7 @@ window.CONFIG = {
   //  3) sem base nos documentos, não improvisa: encaminha à equipe.
   // A chave da IA fica no Apps Script (apps-script-ia.gs), nunca aqui. Veja o LEIA-ME.
   // url: o endereço do Apps Script (se ficar vazio, usa o mesmo do registro).
-  ia: { ativa: false, url: "", limiteConversa: 12 },
+  ia: { ativa: true, url: "", limiteConversa: 12 },
 
   // Avisos da DIPA por notificação no celular (opcional; veja o LEIA-ME, "Notificações").
   // Os dados do Firebase abaixo são públicos por natureza (não são senha); a chave secreta fica no Apps Script.
