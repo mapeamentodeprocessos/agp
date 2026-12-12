@@ -297,6 +297,18 @@ INDICE.forEach(x => x.termos.forEach((_,k)=>VOCAB.add(k)));
 BASE.forEach(i => [i.titulo, ...(i.exemplos||[]), ...(i.palavras||[])].forEach(t => tokensBrutos(t).forEach(w=>VOCAB.add(w))));
 const DF = {}; INDICE.forEach(x => x.termos.forEach((_,k)=>{ DF[k]=(DF[k]||0)+1; }));
 const idf = k => Math.log(1 + INDICE.length / (DF[k]||1));
+// aprendizado contínuo: um jeito novo de perguntar, confirmado por quem perguntou, entra no índice
+// como exemplo do assunto (só muda o caminho até a resposta; a resposta continua a aprovada pela DIPA)
+function aprenderExemplo(id, frase){
+  const ent = INDICE.find(x => x.item.id === id), f = normalizar(frase);
+  if (!ent || !f || ent.frases.includes(f)) return false;
+  ent.item.exemplos = (ent.item.exemplos || []).concat([String(frase)]);
+  ent.frases.push(f);
+  tokensBrutos(frase).forEach(w => { const c = canon(w), p = NOMES_OBJETO.has(c) ? 0.35 : 1;
+    if (!ent.termos.has(c)) DF[c] = (DF[c]||0) + 1;
+    ent.termos.set(c, Math.max(ent.termos.get(c)||0, p)); VOCAB.add(c); VOCAB.add(w); });
+  return true;
+}
 
 function corrigir(w){
   if (VOCAB.has(w) || NOMES_OBJETO.has(w) || w.length < 6 || /^\d+$/.test(w)) return w;
@@ -485,7 +497,8 @@ async function esclarecerAcao(cls, r){
   if (await tentarIA(E.textoAtual, { soInterpretar:true })) return { feito:true };
   if (registrarFalha()) { await encaminharAtendimento(); return { feito:true }; }
   await falar("Entendi que " + ACOES[cls[0]].desc + ". 🙂 Para eu te orientar certo, **qual destas é a sua situação?**");
-  chips(ids.map(id => POR_ID[id]).filter(Boolean).map(i => ({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+  const frase = E.textoAtual;
+  chips(ids.map(id => POR_ID[id]).filter(Boolean).map(i => ({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); ensinar(frase, i.id, "opcao"); responderIntencao(i,{comoClique:true}); } })));
   return { feito:true };
 }
 
@@ -498,7 +511,7 @@ const R_ACAO = /\b(sumiu|sumiram|furt\w*|roub\w*|quebr\w*|transfer\w*|recolh\w*|
    2. ESTADO DA CONVERSA
    ===================================================================== */
 const CFG = window.CONFIG || {};
-const E = { iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
+const E = { viaIA:null, houveRecusa:false, origemDemanda:null, iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
             variante:{}, vistos:{}, semSolucao:0, duvidas:[], textoAtual:"", confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, detalheMostrado:{}, ocupado:false, form:null };
 
 const sorteio = arr => arr[Math.floor(Math.random()*arr.length)];
@@ -723,8 +736,11 @@ async function responderRequisito(ok){
 async function confirmarAssunto(item, origem){
   const d = (window.DEMANDAS||{})[item.id] || ("uma orientação sobre **" + item.titulo.replace(/\?$/,"") + "**");
   E.pendente = { id:"confirma-demanda", opcoes:[
-    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>responderIntencao(item, { origem, confirmado:true }) },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>{
+        if (E.viaIA === item.id || E.houveRecusa) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
+        E.viaIA = null; E.houveRecusa = false;
+        return responderIntencao(item, { origem, confirmado:true }); } },
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
@@ -1483,15 +1499,15 @@ async function responder(texto){
     if (opcoes.length === 1){
       // pouca certeza: confirma o assunto antes de responder
       E.pendente = { id:"confirma-assunto", opcoes:[
-        { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>responderIntencao(top.item,{comoClique:true, conceitual}) },
-        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); registrar("demanda_recusada", { assunto:top.item.id }); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
+        { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>{ ensinar(texto, top.item.id, E.houveRecusa ? "recusa" : "opcao"); E.houveRecusa = false; return responderIntencao(top.item,{comoClique:true, conceitual}); } },
+        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); E.houveRecusa = true; registrar("demanda_recusada", { assunto:top.item.id }); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
       await falar("Quero ter certeza antes de responder: sua dúvida é sobre **" + top.item.titulo.replace(/\?$/,"") + "**?");
       chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
       return;
     }
     await falar(sorteio(["Só pra eu não te responder errado: você quer saber sobre qual destes?", "Acho que entendi, mas quero confirmar. É sobre algum destes assuntos?", "Hmm, pode ser mais de uma coisa. Qual destas é a sua dúvida?"]));
-    chips(opcoes.map(x=>({ texto:x.item.titulo, acao:()=>{ balao("user",esc(x.item.titulo)); responderIntencao(x.item,{comoClique:true, conceitual}); } }))
-      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); registrar("demanda_recusada", { assunto:"opcoes" }); iaDepoisDaRecusa(texto).then(ok => { if (!ok) falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); }); } }]));
+    chips(opcoes.map(x=>({ texto:x.item.titulo, acao:()=>{ balao("user",esc(x.item.titulo)); ensinar(texto, x.item.id, "opcao"); responderIntencao(x.item,{comoClique:true, conceitual}); } }))
+      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); E.houveRecusa = true; registrar("demanda_recusada", { assunto:"opcoes" }); iaDepoisDaRecusa(texto).then(ok => { if (!ok) falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); }); } }]));
     return;
   }
   // situação específica sem orientação exata: regra geral
@@ -1509,7 +1525,8 @@ async function regraGeral(sugestoes){
     const s = (sugestoes||[]).slice(0,3);
     if (s.length){
       await falar("Quero entender melhor antes de responder. 🙂 Sua dúvida é sobre algum destes assuntos? Se não for, me conta com outras palavras **o que aconteceu** e **o que você precisa fazer**.");
-      chips(s.map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
+      const frase = E.textoAtual;
+      chips(s.map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); ensinar(frase, i.id, "opcao"); responderIntencao(i,{comoClique:true}); } })));
       return;
     }
     return triagem("Quero entender melhor a sua situação antes de responder. 🙂");
@@ -1533,12 +1550,12 @@ function registrar(tipo, extra){
     fetch(url, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(dados) }).catch(()=>{});
   } catch(e){}
 }
-function avaliacao(assunto){
+function avaliacao(assunto, aoAprovar){
   if (CFG.avaliarRespostas === false) return;
   const d = document.createElement("div"); d.className = "avaliar";
   d.innerHTML = '<span>Isso resolveu?</span><button type="button" aria-label="Sim, resolveu">👍</button><button type="button" aria-label="Não resolveu">👎</button>';
   const [sim, nao] = d.querySelectorAll("button");
-  sim.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pela avaliação! 😊"; resolvido(); registrar("avaliacao", { assunto, avaliacao:"positiva" }); };
+  sim.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pela avaliação! 😊"; resolvido(); registrar("avaliacao", { assunto, avaliacao:"positiva" }); if (aoAprovar) aoAprovar(); };
   nao.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pelo retorno."; registrar("avaliacao", { assunto, avaliacao:"negativa" }); E.ultimo = assunto; balao("user","👎 Não resolveu"); E.textoAtual = "(avaliação negativa: " + assunto + ")"; naoAjudou(); };
   $chat.appendChild(d); rolar();
 }
@@ -1742,7 +1759,7 @@ async function tentarIA(texto, opc){
   const item = POR_ID[r1.id];
   if (item && !E.refutados.has(item.id)){
     registrar("ia_interpretou", { assunto:item.id, avaliacao:r1.confianca });
-    E.iaResumo = r1.resumo || ""; E.falhas = 0;
+    E.iaResumo = r1.resumo || ""; E.falhas = 0; E.viaIA = item.id;
     await confirmarAssunto(item, t);
     return true;
   }
@@ -1783,7 +1800,7 @@ async function orientarIA(q, ctx, original, opc){
   // encontrou: confirma a demanda antes de orientar (não presume)
   E.iaResumo = r2.resumo || "";
   E.pendente = { id:"confirma-demanda", opcoes:[
-    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoIA(r2) },
+    { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoIA(r2, { original }) },
     { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
@@ -1797,7 +1814,9 @@ async function mostrarOrientacaoIA(r, opc){
   E.aguardandoMais = true;
   const fontes = (r.fontes || []).map(f => "- **" + limparIA(f.documento) + "**" + (f.trecho ? ": “" + limparIA(f.trecho) + "”" : "")).join("\n");
   await falar((pontual ? "📚 **Sobre o ponto específico da sua pergunta:** " : "📚 ") + limparIA(r.resposta) + "||**Fontes:**\n" + fontes + "||ℹ️ Orientação montada automaticamente a partir dos documentos oficiais citados. Se o seu caso tiver alguma particularidade, confirme com a equipe da DIPA.");
-  if (!pontual) avaliacao("ia");
+  const pergunta = mascarar((opc && opc.original) || E.textoAtual || "").slice(0, 240);
+  if (!pontual) avaliacao("ia", () => { if (!PREVIA) registrar("aprendizado_ia", { pergunta, resumo: limparIA(r.resumo || "").slice(0, 160),
+    resposta: limparIA(r.resposta), fontes: (r.fontes || []).map(f => limparIA(f.documento) + (f.trecho ? ": " + limparIA(f.trecho).slice(0, 160) : "")) }); });
 }
 // pergunta com um ponto específico ("bolsista pode atestar?", "qual o prazo?", "o que diz a política…"):
 // depois da resposta aprovada da base, a IA responde esse ponto SÓ se achar nos documentos oficiais.
@@ -1958,6 +1977,34 @@ $sino.onclick = () => { if (!E.ocupado) ativarAvisos(); };
 if (CFG.registro && CFG.registro.url) document.getElementById("avisoRegistro").hidden = false;
 if (CFG.versaoBase) document.getElementById("versaoBase").textContent = " Base revisada em " + CFG.versaoBase + ".";
 registrarAcoesDosAjustes();
+/* ---------- aprendizado contínuo (veja apps-script-aprendizado.gs) ---------- */
+const MODO_TESTE = /[?&]teste\b/.test(location.search);
+function aplicarAprendidos(itens){
+  let n = 0;
+  (itens || []).slice(0, 3000).forEach(([id, frase]) => {
+    if (!POR_ID[id] || typeof frase !== "string" || frase.length > 240) return;
+    if (aprenderExemplo(id, frase)){ n++; acoesDe(normalizar(frase)).forEach(k => { if (!ACOES[k].ids.includes(id) && !TOPICOS.has(id)) ACOES[k].ids.push(id); }); }
+  });
+  return n;
+}
+if (!MODO_TESTE){
+  try { const c = JSON.parse(localStorage.getItem("agp-aprendizado") || "null"); if (c && c.itens) aplicarAprendidos(c.itens); } catch(e){}
+  if (CFG.registro && CFG.registro.url && !PREVIA && navigator.onLine !== false){
+    fetch(CFG.registro.url + "?acao=aprendizado").then(r => r.json()).then(j => {
+      if (!j || !j.ok || !Array.isArray(j.itens)) return;
+      aplicarAprendidos(j.itens);
+      try { localStorage.setItem("agp-aprendizado", JSON.stringify({ v:j.v, itens:j.itens })); } catch(e){}
+    }).catch(() => {});
+  }
+}
+// a pessoa confirmou qual era a demanda: ensina o jeito dela de perguntar (aqui e para todos)
+function ensinar(frase, id, origem){
+  if (MODO_TESTE || PREVIA || !frase || !POR_ID[id]) return;
+  const f = String(frase).trim(), n = termosDe(f).length;
+  if (n < 2 || n > 30 || f.length > 240 || /^\(/.test(f)) return;
+  if (origem !== "opcao") { aprenderExemplo(id, mascarar(f)); acoesDe(normalizar(f)).forEach(k => { if (!ACOES[k].ids.includes(id) && !TOPICOS.has(id)) ACOES[k].ids.push(id); }); }
+  registrar("aprendizado", { pergunta: mascarar(f).slice(0, 240), assunto: id, avaliacao: origem });
+}
 // faixa de aviso da DIPA (CONFIG.aviso, com validade opcional em CONFIG.avisoAte = "AAAA-MM-DD")
 (function mostrarAviso(){
   const el = document.getElementById("aviso");

@@ -2,6 +2,12 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – aprendizado contínuo
+- **Jeito de perguntar (automático):** quando a pessoa confirma a demanda depois da IA, depois de recusar a 1ª interpretação ou escolhendo uma opção, a frase dela vira exemplo do assunto (aba "Aprendizado"). Todos os aparelhos baixam o que foi aprendido e o AGP passa a reconhecer essas frases sozinho, sem IA. A resposta continua a aprovada pela DIPA.
+  - "Sim, é isso" vale na hora; escolha de opção precisa se repetir em 2 conversas; frase confirmada para assuntos diferentes fica em "conflito" e não é usada; a DIPA desfaz trocando o Status para "revogado".
+  - Antes de guardar, saem nomes próprios, números longos, e-mails e telefones.
+- **Conteúdo novo (com aprovação):** orientação da IA marcada com 👍 vira proposta de assunto novo na aba "Sugestões", com a fonte; entra no AGP só depois de aprovada no editor.
+
 ## dezembro/2026 – IA ligada (teste com Gemini gratuito)
 - IA ativa no site com o Gemini 3.5 Flash-Lite (plano gratuito, para teste). A chave fica só no Apps Script.
 - A IA agora também entra quando a pessoa recusa a interpretação ("Não, é outra coisa" / "Nenhuma destas") e antes das opções de "qual destas é a sua situação?".

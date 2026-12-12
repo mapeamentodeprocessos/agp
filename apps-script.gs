@@ -24,6 +24,8 @@ function doPost(e) {
     const d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     // pedidos à IA (camadas 1 e 2, sugestões): tratados no arquivo "ia" (apps-script-ia.gs)
     if (d && d.acao) return ["inscrever", "desinscrever", "notificar"].indexOf(d.acao) >= 0 ? responderAcaoAvisos(d) : responderAcaoIA(d);
+    // aprendizado contínuo: tratado no arquivo "aprendizado" (apps-script-aprendizado.gs)
+    if (d && (d.tipo === "aprendizado" || d.tipo === "aprendizado_ia")) return responderAprendizado(d);
     // aceita só eventos conhecidos do AGP, com formato esperado (descarta envio estranho ou malicioso)
     if (!d || typeof d !== "object" || TIPOS_VALIDOS.indexOf(String(d.tipo)) < 0) return ContentService.createTextOutput("ignorado");
     const planilha = SpreadsheetApp.getActiveSpreadsheet();
@@ -58,6 +60,7 @@ function limpar(valor, max) {
 // Teste rápido: abre a URL do app no navegador e deve aparecer "AGP ativo".
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.acao === "aprendizado") return listarAprendizado();   // o site busca os jeitos de perguntar já aprendidos
   if (p.acao) return responderGetIA(p);   // ex.: o editor buscando as sugestões (exige a CHAVE_EDITOR)
   return ContentService.createTextOutput("AGP ativo");
 }
@@ -77,6 +80,8 @@ function onOpen() {
     .addItem("IA: indexar documentos oficiais", "indexarDocumentos")
     .addItem("IA: analisar as perguntas da semana agora", "analisarSemanaAgora")
     .addItem("IA: instalar a análise semanal automática", "instalarAnaliseSemanal")
+    .addSeparator()
+    .addItem("Aprendizado: ver o que o AGP aprendeu", "abrirAprendizado")
     .addSeparator()
     .addItem("Avisos: testar a ligação com o Firebase", "testarAvisos")
     .addItem("Avisos: enviar notificação aos celulares", "enviarAvisoPeloMenu")

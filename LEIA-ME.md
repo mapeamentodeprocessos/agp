@@ -341,3 +341,14 @@ O AGP responde perguntas sobre o funcionamento da DIPA em qualquer data, como "a
 - **Dias sem expediente registrados pela DIPA:** pontos facultativos, recesso e feriados locais. Registre no **editor → aba Aviso e versão → Dias sem expediente** e publique o `ajustes.js`, ou em `CONFIG.expediente.fechamentos` no `base.js`.
 
 Para Carnaval, Semana Santa e outras datas que mudam a cada ano, o AGP só informa o fechamento se a data estiver registrada. Sem registro, ele diz que segue o calendário da UFPB e indica o telefone. Por isso, **registre os pontos facultativos assim que forem publicados**.
+
+
+## Aprendizado contínuo
+O AGP melhora sozinho com o uso, sem perder o controle da DIPA sobre o conteúdo:
+- **Jeito de perguntar (automático).** Quando a pessoa confirma qual era a demanda (depois da IA, depois de recusar a 1ª interpretação ou escolhendo uma opção), a frase dela vira um exemplo do assunto na aba **Aprendizado** da planilha. O site baixa essa lista e passa a reconhecer essas frases sem precisar da IA. Só muda o caminho até a resposta; o texto da resposta continua o aprovado.
+  - "Sim, é isso" vale na hora. Escolha de opção precisa se repetir em 2 conversas.
+  - Mesma frase confirmada para assuntos diferentes fica em **conflito** e não é usada.
+  - Para desfazer, troque o Status para **revogado** (menu **AGP → Aprendizado: ver o que o AGP aprendeu**).
+  - Antes de guardar, saem nomes próprios, números longos, e-mails e telefones.
+- **Conteúdo novo (com aprovação).** Quando a IA orienta pelos documentos oficiais e a pessoa marca 👍, a orientação vira proposta de assunto novo na aba **Sugestões**, com a fonte. Ela só entra no AGP depois de aprovada no editor (aba "Sugestões da IA").
+- **Instalação:** no Apps Script, arquivo **aprendizado** (+ → Script) com o conteúdo de `apps-script-aprendizado.gs`, e uma **nova versão** da implantação.
