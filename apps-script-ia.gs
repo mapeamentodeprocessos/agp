@@ -23,7 +23,9 @@
  *  IA_MODELO         opcional. Padrões: claude-haiku-5-5 · gpt-5-nano · gemini-3.1-flash-lite
  *  IA_URL_BASE       opcional, só para provedor compatível com OpenAI (endereço da documentação dele)
  *  IA_LIMITE_DIA     opcional. Máximo de consultas à IA por dia (padrão 400)
- *  PASTA_DOCUMENTOS  id da pasta do Drive com os documentos oficiais (manuais, normas)
+ *  PASTA_DOCUMENTOS  id da pasta do Drive com os documentos oficiais (manuais, normas).
+ *                    Aceita Documento Google, .txt, PDF e Word (PDF/Word exigem o serviço
+ *                    avançado "Drive API" ativado: Serviços → + → Drive API).
  *  CHAVE_EDITOR      uma senha sua, para o editor buscar as sugestões
  *  EMAIL_SUGESTOES   opcional: e-mail que recebe o aviso da análise semanal
  */
@@ -180,6 +182,7 @@ function analisarSemana() {
     });
   });
   if (!perguntas.length) return "Nenhuma pergunta em aberto na semana.";
+  if (!PropertiesService.getScriptProperties().getProperty("IA_CHAVE")) return "IA ainda não configurada (falta IA_CHAVE). Nada foi analisado.";
   const lista = perguntas.slice(0, 150);
   const catalogo = lerCatalogo();
   const ids = idsDoCatalogo(catalogo);
@@ -260,7 +263,9 @@ function indexarDocumentos() {
     try {
       if (tipo === MimeType.GOOGLE_DOCS) texto = DocumentApp.openById(f.getId()).getBody().getText();
       else if (tipo === MimeType.PLAIN_TEXT) texto = f.getBlob().getDataAsString("UTF-8");
+      else if (TIPOS_CONVERSIVEIS.indexOf(tipo) >= 0) texto = textoConvertido(f);
       else { ignorados.push(f.getName()); continue; }
+      if (!texto.trim()) { ignorados.push(f.getName()); continue; }
     } catch (e) { ignorados.push(f.getName()); continue; }
     fatiar(texto).forEach(t => linhas.push([nome, t.secao, t.texto]));
   }
@@ -269,9 +274,18 @@ function indexarDocumentos() {
   aba.clear(); aba.appendRow(["Documento", "Seção", "Trecho"]); aba.setFrozenRows(1);
   if (linhas.length) aba.getRange(2, 1, linhas.length, 3).setValues(linhas.map(l => l.map(v => limpar(v, 49000))));
   CacheService.getScriptCache().remove("IDX_N");
-  const msg = linhas.length + " trechos indexados." + (ignorados.length ? "\nNão indexados (converta para Documentos Google): " + ignorados.join(", ") : "");
+  const msg = linhas.length + " trechos indexados." + (ignorados.length ? "\nNão indexados (formato não aceito ou sem texto legível): " + ignorados.join(", ") : "");
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
+}
+// PDF e Word são lidos por uma cópia temporária convertida em Documento Google
+// (serviço avançado "Drive API" ativado no projeto). A cópia vai para a lixeira logo depois.
+const TIPOS_CONVERSIVEIS = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword"];
+function textoConvertido(f) {
+  if (typeof Drive === "undefined") throw new Error("Ative o serviço Drive API no projeto.");
+  const copia = Drive.Files.create({ name: "AGP-temp-" + f.getName(), mimeType: MimeType.GOOGLE_DOCS }, f.getBlob(), { ocrLanguage: "pt" });
+  try { return DocumentApp.openById(copia.id).getBody().getText(); }
+  finally { try { DriveApp.getFileById(copia.id).setTrashed(true); } catch (e) {} }
 }
 // divide o texto em trechos de ~1.200 caracteres, guardando o título da seção
 function fatiar(texto) {
