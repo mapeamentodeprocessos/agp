@@ -87,7 +87,7 @@ window.CONFIG = {
 
   // Registro anônimo das perguntas numa planilha Google (veja o arquivo apps-script.gs e o LEIA-ME).
   // Deixe url vazia ("") para desligar.
-  registro: { url: "" },
+  registro: { url: "https://script.google.com/macros/s/AKfycbyQHRAvzIkXelTgzNs3py2OyM6Zwsz3nV0aEcAfIATcUPEVWpuyBRXVX_SeyzYD5859/exec" },
   avaliarRespostas: true,   // mostra "Isso resolveu? 👍 👎" depois das respostas
   voz: true,                // botão de microfone (Chrome, Edge e Android)
   vlibras: true,            // botão de tradução para Libras (VLibras, gov.br)
