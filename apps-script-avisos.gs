@@ -137,6 +137,7 @@ function testarAvisos() {
   const cod = r.getResponseCode(), txt = r.getContentText();
   const ok = cod < 300 || (cod === 400 && /INVALID_ARGUMENT|registration token/i.test(txt));
   const msg = ok ? "Ligação com o Firebase funcionando (projeto " + fcm.projeto + ")." : "Firebase recusou (" + cod + "): " + txt.slice(0, 200);
+  console.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
 }

@@ -275,6 +275,7 @@ function indexarDocumentos() {
   if (linhas.length) aba.getRange(2, 1, linhas.length, 3).setValues(linhas.map(l => l.map(v => limpar(v, 49000))));
   CacheService.getScriptCache().remove("IDX_N");
   const msg = linhas.length + " trechos indexados." + (ignorados.length ? "\nNão indexados (formato não aceito ou sem texto legível): " + ignorados.join(", ") : "");
+  console.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
 }
@@ -296,6 +297,7 @@ function importarDocumentosDoSite() {
     ok++;
   });
   const msg = ok + " documento(s) copiado(s) para a pasta." + (falhas.length ? "\nFalharam: " + falhas.join(", ") : "");
+  console.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
 }
@@ -394,6 +396,7 @@ function chamarIA(sistema, usuario, maxTokens) {
 function testarIA() {
   const r = chamarIA("Responda apenas com JSON.", "Devolva {\"ok\":true,\"mensagem\":\"conexão funcionando\"}", 50);
   const msg = "Resposta da IA: " + r;
+  console.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
   return msg;
 }
