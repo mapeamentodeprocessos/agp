@@ -481,6 +481,8 @@ async function esclarecerAcao(cls, r){
   if (cand[0] && cand[0].score >= 0.3 && (!cand[1] || cand[0].score - cand[1].score >= 0.07)) return { responder: cand[0].item };
   const ids = cand.slice(0,3).map(x => x.item.id);
   cls.flatMap(k => ACOES[k].ids).forEach(id => { if (ids.length < 3 && !ids.includes(id) && POR_ID[id]) ids.push(id); });
+  // pouca certeza: a IA (se ligada) lê a frase inteira antes de oferecer opções
+  if (await tentarIA(E.textoAtual, { soInterpretar:true })) return { feito:true };
   if (registrarFalha()) { await encaminharAtendimento(); return { feito:true }; }
   await falar("Entendi que " + ACOES[cls[0]].desc + ". 🙂 Para eu te orientar certo, **qual destas é a sua situação?**");
   chips(ids.map(id => POR_ID[id]).filter(Boolean).map(i => ({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); responderIntencao(i,{comoClique:true}); } })));
@@ -722,7 +724,7 @@ async function confirmarAssunto(item, origem){
   const d = (window.DEMANDAS||{})[item.id] || ("uma orientação sobre **" + item.titulo.replace(/\?$/,"") + "**");
   E.pendente = { id:"confirma-demanda", opcoes:[
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>responderIntencao(item, { origem, confirmado:true }) },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
@@ -735,6 +737,7 @@ async function responderIntencao(item, {comoClique=false, origem="", conceitual=
     return confirmarAssunto(item, origem);
   }
   if (confirmado){ registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear(); }
+  if (origem && !comoClique) E.origemDemanda = origem;
   if (!E.tentados.includes(item.titulo)) E.tentados.push(item.titulo);
   if (item.assistente === "classificar"){ E.ultimo = item.id; E.vistos[item.id] = (E.vistos[item.id]||0) + 1; return classificarBem(); }
   if (conceitual && item.conceito){
@@ -776,6 +779,7 @@ async function responderIntencao(item, {comoClique=false, origem="", conceitual=
   } else await falar(txt);
   if (item.proximo) await falar("➡️ **Próximo passo:** " + item.proximo);
   if (item.fonte) linhaFonte(item.fonte);
+  await responderPontoEspecifico();
   if (!comoClique || origem) registrar("respondida", { assunto:item.id });
   if (!["contato","equipe","falar-servidor"].includes(item.id)) avaliacao(item.id);
 
@@ -818,6 +822,7 @@ async function escolherOpcao(op){
     let txt = escolherVariante(base);
     await falar(op.resposta ? txt + "||" + op.resposta : txt);
     if (base.fonte) linhaFonte(base.fonte);
+    await responderPontoEspecifico();
     avaliacao(base.id);
     E.aguardandoMais = true; E.ultimo = base.id;
     if (op.modelo || base.modelo) return oferecerModelo(op.modelo || base.modelo);
@@ -1479,14 +1484,14 @@ async function responder(texto){
       // pouca certeza: confirma o assunto antes de responder
       E.pendente = { id:"confirma-assunto", opcoes:[
         { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>responderIntencao(top.item,{comoClique:true, conceitual}) },
-        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:()=>falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂") } ]};
+        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); registrar("demanda_recusada", { assunto:top.item.id }); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
       await falar("Quero ter certeza antes de responder: sua dúvida é sobre **" + top.item.titulo.replace(/\?$/,"") + "**?");
       chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
       return;
     }
     await falar(sorteio(["Só pra eu não te responder errado: você quer saber sobre qual destes?", "Acho que entendi, mas quero confirmar. É sobre algum destes assuntos?", "Hmm, pode ser mais de uma coisa. Qual destas é a sua dúvida?"]));
     chips(opcoes.map(x=>({ texto:x.item.titulo, acao:()=>{ balao("user",esc(x.item.titulo)); responderIntencao(x.item,{comoClique:true, conceitual}); } }))
-      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); registrar("demanda_recusada", { assunto:"opcoes" }); falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); } }]));
+      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); registrar("demanda_recusada", { assunto:"opcoes" }); iaDepoisDaRecusa(texto).then(ok => { if (!ok) falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); }); } }]));
     return;
   }
   // situação específica sem orientação exata: regra geral
@@ -1738,7 +1743,7 @@ async function tentarIA(texto, opc){
   if (item && !E.refutados.has(item.id)){
     registrar("ia_interpretou", { assunto:item.id, avaliacao:r1.confianca });
     E.iaResumo = r1.resumo || ""; E.falhas = 0;
-    await confirmarAssunto(item, "ia");
+    await confirmarAssunto(item, t);
     return true;
   }
   // camada 2: orientar a partir dos documentos oficiais
@@ -1752,6 +1757,11 @@ async function orientarIA(q, ctx, original, opc){
   const r2 = await chamarIA({ acao:"orientar", pergunta:q, contexto:ctx, trechosBase }, 30000);
   if (!r2 || !r2.ok){ registrar("ia_indisponivel", { avaliacao: String((r2||{}).erro||"").slice(0,20) }); return false; }
   if (r2.motivo === "sem_documentos") return false;
+  if (opc && opc.direto){
+    if (!r2.encontrado || r2.precisa_esclarecer){ registrar("ia_sem_base", { pergunta:q }); return false; }
+    await mostrarOrientacaoIA(r2, { pontual:true });
+    return true;
+  }
   if (r2.precisa_esclarecer){
     registrar("ia_esclarecimento");
     E.iaEsclarecendo = { q, ctx, original };
@@ -1780,12 +1790,33 @@ async function orientarIA(q, ctx, original, opc){
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
   return true;
 }
-async function mostrarOrientacaoIA(r){
-  registrar("ia_orientou", { assunto:"ia", pergunta: mascarar(E.textoAtual || "").slice(0,300) });
-  resolvido(); E.ultimo = null; E.aguardandoMais = true;
+async function mostrarOrientacaoIA(r, opc){
+  const pontual = opc && opc.pontual;
+  registrar("ia_orientou", { assunto: pontual ? "ia_ponto" : "ia", pergunta: mascarar(E.textoAtual || "").slice(0,300) });
+  if (!pontual){ resolvido(); E.ultimo = null; }
+  E.aguardandoMais = true;
   const fontes = (r.fontes || []).map(f => "- **" + limparIA(f.documento) + "**" + (f.trecho ? ": “" + limparIA(f.trecho) + "”" : "")).join("\n");
-  await falar("📚 " + limparIA(r.resposta) + "||**Fontes:**\n" + fontes + "||ℹ️ Orientação montada automaticamente a partir dos documentos oficiais citados. Se o seu caso tiver alguma particularidade, confirme com a equipe da DIPA.");
-  avaliacao("ia");
+  await falar((pontual ? "📚 **Sobre o ponto específico da sua pergunta:** " : "📚 ") + limparIA(r.resposta) + "||**Fontes:**\n" + fontes + "||ℹ️ Orientação montada automaticamente a partir dos documentos oficiais citados. Se o seu caso tiver alguma particularidade, confirme com a equipe da DIPA.");
+  if (!pontual) avaliacao("ia");
+}
+// pergunta com um ponto específico ("bolsista pode atestar?", "qual o prazo?", "o que diz a política…"):
+// depois da resposta aprovada da base, a IA responde esse ponto SÓ se achar nos documentos oficiais.
+const R_PONTO = /\b(o que diz|segundo a|segundo o|de acordo com|conforme a|conforme o|base legal|fundamento legal|qual (e )?(o |a )?(prazo|valor|limite|norma|regra|artigo|lei|percentual)|quem (pode|deve|assina|atesta|autoriza|aprova|e o responsavel|e responsavel|responde)|(se|bolsista|bolsistas|estagiario|estagiarios|terceirizado|terceirizados|aluno|alunos|servidor|professor|docente|tecnico|coordenador|chefe) .{0,25}\bpode(m)?\b|e permitid\w*|e obrigatori\w*|e proibid\w*|existe (alguma )?(norma|regra|lei|resolucao|portaria)|quanto tempo|quantos dias|tem prazo|ate quando)\b/;
+async function responderPontoEspecifico(){
+  const o = E.origemDemanda; E.origemDemanda = null;
+  if (!o || !iaLigada() || !R_PONTO.test(normalizar(o))) return false;
+  const k = "ponto:" + normalizar(o); if (E.iaTentado.has(k)) return false;
+  E.iaTentado.add(k); E.iaUsos++;
+  return orientarIA(mascarar(o).slice(0, 500), [], o, { direto:true });
+}
+// a pessoa recusou a interpretação: antes de pedir outras palavras, a IA tenta (assunto recusado já excluído)
+async function iaDepoisDaRecusa(origem){
+  const t = String(origem || "").trim(), k = normalizar(t);
+  if (!t || !iaLigada() || termosDe(t).length < 2 || E.iaTentado.has("recusa:" + k)) return false;
+  E.iaTentado.add("recusa:" + k);
+  if (!E.iaTentado.has(k)) return tentarIA(t);
+  E.iaUsos++;
+  return orientarIA(mascarar(t).slice(0, 500), [], t);
 }
 async function naoEntendi(){
   if (await tentarIA(E.textoAtual)) return;

@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – IA ligada (teste com Gemini gratuito)
+- IA ativa no site com o Gemini 3.5 Flash-Lite (plano gratuito, para teste). A chave fica só no Apps Script.
+- A IA agora também entra quando a pessoa recusa a interpretação ("Não, é outra coisa" / "Nenhuma destas") e antes das opções de "qual destas é a sua situação?".
+- Pergunta com ponto específico ("bolsista pode atestar?", "qual o prazo?", "o que diz a política…"): depois da resposta aprovada da base, a IA responde o ponto SÓ se achar nos documentos oficiais, citando a fonte. Sem base, fica calada.
+
 ## dezembro/2026 – no ar: registro, documentos da IA e análise semanal
 - Registro das perguntas ligado à planilha "AGP – Registro de atendimentos" (Apps Script implantado).
 - 21 normativos e guias públicos da DIPA/PRA (POPs, INs, portarias, manuais, FAQ) em `docs-ia/`, para a IA citar a fonte.
