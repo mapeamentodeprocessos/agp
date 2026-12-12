@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – conversa que continua (sem repetir a pergunta)
+- Quando o AGP pergunta "É isso?" e a pessoa, em vez de sim/não, conta mais da situação ("já acionei, mas não me deram prazo"), isso conta como confirmação: a IA procura nos documentos o que fazer nessa situação; sem base, o AGP diz isso com clareza e passa o contato da equipe.
+- O AGP não repete a mesma pergunta de confirmação duas vezes seguidas.
+- Mensagem de continuação ("já fiz…", "mas…") é lida junto com a pergunta anterior.
+
 ## dezembro/2026 – aprendizado contínuo
 - **Jeito de perguntar (automático):** quando a pessoa confirma a demanda depois da IA, depois de recusar a 1ª interpretação ou escolhendo uma opção, a frase dela vira exemplo do assunto (aba "Aprendizado"). Todos os aparelhos baixam o que foi aprendido e o AGP passa a reconhecer essas frases sozinho, sem IA. A resposta continua a aprovada pela DIPA.
   - "Sim, é isso" vale na hora; escolha de opção precisa se repetir em 2 conversas; frase confirmada para assuntos diferentes fica em "conflito" e não é usada; a DIPA desfaz trocando o Status para "revogado".

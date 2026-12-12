@@ -511,7 +511,7 @@ const R_ACAO = /\b(sumiu|sumiram|furt\w*|roub\w*|quebr\w*|transfer\w*|recolh\w*|
    2. ESTADO DA CONVERSA
    ===================================================================== */
 const CFG = window.CONFIG || {};
-const E = { viaIA:null, houveRecusa:false, origemDemanda:null, iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
+const E = { ultimaConfirmacao:null, viaIA:null, houveRecusa:false, origemDemanda:null, iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
             variante:{}, vistos:{}, semSolucao:0, duvidas:[], textoAtual:"", confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, detalheMostrado:{}, ocupado:false, form:null };
 
 const sorteio = arr => arr[Math.floor(Math.random()*arr.length)];
@@ -734,19 +734,24 @@ async function responderRequisito(ok){
   return falar("Quase lá! **Falta" + (c.faltas.length > 1 ? "m " + c.faltas.length + " itens" : " 1 item") + "** antes de enviar:||" + c.faltas.map((f,i) => (i+1) + ". " + f).join("\n") + "||Depois de resolver, o próximo passo é: " + req.enviar);
 }
 async function confirmarAssunto(item, origem){
+  // já perguntei isso e a pessoa seguiu falando do mesmo assunto: não repete a pergunta, trata como confirmação com mais detalhes
+  if (E.ultimaConfirmacao && E.ultimaConfirmacao.id === item.id && !E.refutados.has(item.id))
+    return complementoDaDemanda({ item, origem: E.ultimaConfirmacao.origem }, origem, true);
+  E.ultimaConfirmacao = { id:item.id, origem };
   const d = (window.DEMANDAS||{})[item.id] || ("uma orientação sobre **" + item.titulo.replace(/\?$/,"") + "**");
-  E.pendente = { id:"confirma-demanda", opcoes:[
+  E.pendente = { id:"confirma-demanda", item, origem, opcoes:[
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>{
         if (E.viaIA === item.id || E.houveRecusa) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
-        E.viaIA = null; E.houveRecusa = false;
+        E.viaIA = null; E.houveRecusa = false; E.ultimaConfirmacao = null;
         return responderIntencao(item, { origem, confirmado:true }); } },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
 }
 async function responderIntencao(item, {comoClique=false, origem="", conceitual=false, confirmado=false}={}){
   E.falhas = 0;
+  if (E.ultimaConfirmacao && E.ultimaConfirmacao.id !== item.id) E.ultimaConfirmacao = null;
   // CONFIRMAR A DEMANDA ANTES DE RESPONDER (só quando o assunto veio da interpretação do texto, não de uma escolha da pessoa)
   if (origem && !comoClique && !confirmado && !conceitual && !SEM_CONFIRMAR.has(item.id) && !E.confirmados.has(item.id)){
     registrar("demanda_identificada", { assunto:item.id });
@@ -1273,6 +1278,7 @@ function tirarPreambulo(texto){
 }
 async function responder(texto){
   apagarChipsAntigos();
+  if (!E.combinou && E.textoAtual && !/^\(/.test(E.textoAtual)) E.textoAnterior = E.textoAtual;
   E.textoAtual = texto;
   const tn = normalizar(texto);
   // preferência de comunicação explícita (vale para esta conversa)
@@ -1356,6 +1362,21 @@ async function responder(texto){
     if (op && E.pendente.id === "demanda-doc" && op.chave){ E.pendente = null; return confirmarDemanda(op.chave); }
     if (op) return escolherOpcao(op);
     if (E.pendente.id === "demanda-doc" && termosDe(texto).length) return demandaDigitada(texto);
+    // em vez de "sim/não", a pessoa contou mais sobre o mesmo assunto ("já acionei, mas não me deram prazo")
+    if (E.pendente.id === "confirma-demanda" && E.pendente.item && termosDe(texto).length >= 2 && await complementoDaDemanda(E.pendente, texto)) return;
+    // a IA tinha proposto uma orientação e a pessoa, em vez de "sim/não", contou mais da situação
+    if (E.pendente.id === "confirma-demanda" && E.pendente.r2 && (R_JA_FEZ.test(t) || R_CONTINUA.test(t))){
+      const p = E.pendente; E.pendente = null;
+      const comb = p.original + " | " + texto;
+      if (iaLigada()){ E.iaUsos++; if (await orientarIA(mascarar(comb).slice(0, 600), ["A pessoa contou mais sobre a situação dela; responda o que fazer nessa situação."], comb, { direto:true, completo:true })) return; }
+      if (R_JA_FEZ.test(t)){ registrar("ia_sem_base", { pergunta: mascarar(comb).slice(0, 300) }); await falar("Entendi a sua situação. Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso."); E.semSolucao = LIMITE_TENTATIVAS; return encaminharAtendimento({ semIntro:true }); }
+      return mostrarOrientacaoIA(p.r2, { original: p.original });
+    }
+  }
+  // continuação da conversa ("já acionei, mas não me deram prazo"): junta com a pergunta anterior
+  if (!E.combinou && E.textoAnterior && (R_JA_FEZ.test(t) || /^(mas|porem|so que|acontece que|no entanto|entretanto)\b/.test(t)) && termosDe(texto).length <= 14){
+    E.combinou = true;
+    try { return await responder(E.textoAnterior.replace(/[.!?\s]*$/, "") + ". " + texto); } finally { E.combinou = false; }
   }
   // social
   if (R.riso.test(t)) return falar(sorteio(["😄", "Haha! 😄 Posso te ajudar em mais alguma coisa?"]));
@@ -1776,7 +1797,7 @@ async function orientarIA(q, ctx, original, opc){
   if (r2.motivo === "sem_documentos") return false;
   if (opc && opc.direto){
     if (!r2.encontrado || r2.precisa_esclarecer){ registrar("ia_sem_base", { pergunta:q }); return false; }
-    await mostrarOrientacaoIA(r2, { pontual:true });
+    await mostrarOrientacaoIA(r2, opc.completo ? { original } : { pontual:true });
     return true;
   }
   if (r2.precisa_esclarecer){
@@ -1799,7 +1820,7 @@ async function orientarIA(q, ctx, original, opc){
   }
   // encontrou: confirma a demanda antes de orientar (não presume)
   E.iaResumo = r2.resumo || "";
-  E.pendente = { id:"confirma-demanda", opcoes:[
+  E.pendente = { id:"confirma-demanda", r2, original, opcoes:[
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoIA(r2, { original }) },
     { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
@@ -1827,6 +1848,36 @@ async function responderPontoEspecifico(){
   const k = "ponto:" + normalizar(o); if (E.iaTentado.has(k)) return false;
   E.iaTentado.add(k); E.iaUsos++;
   return orientarIA(mascarar(o).slice(0, 500), [], o, { direto:true });
+}
+// a pessoa confirmou o assunto contando a situação dela (às vezes já fez o passo básico e quer o próximo)
+const R_CONTINUA = /^(ja |mas |porem |so que |acontece que |no entanto |entretanto |sim mas |sim |isso mas |isso )/;
+const R_JA_FEZ = /\b(ja (acionei|acionamos|fiz|fizemos|enviei|enviamos|mandei|mandamos|abri|abrimos|pedi|pedimos|solicitei|solicitamos|liguei|registrei|entreguei|encaminhei|protocolei)|ja foi (feito|enviado|aberto|acionad\w*|solicitad\w*)|nao (me |nos )?(deram|deu|responderam|respondeu|retornaram|retornou|atenderam|atendeu)|sem (resposta|retorno))\b/;
+async function complementoDaDemanda(p, texto, forcar){
+  const item = p.item, tn = normalizar(texto);
+  const termosItem = new Set([...tokensBrutos(item.titulo), ...(item.palavras||[]).flatMap(x => tokensBrutos(x))].map(canon));
+  const fala = forcar || termosDe(texto).some(w => termosItem.has(w)) || buscar(texto).slice(0,3).some(x => x.item.id === item.id) || R_CONTINUA.test(tn) || R_JA_FEZ.test(tn);
+  if (!fala) return false;
+  E.pendente = null; E.ultimaConfirmacao = null;
+  registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear();
+  if (p.origem && (E.viaIA === item.id || E.houveRecusa)) ensinar(p.origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
+  E.viaIA = null; E.houveRecusa = false;
+  const jaFez = R_JA_FEZ.test(tn) || R_JA_FEZ.test(normalizar(p.origem || ""));
+  const combinada = (p.origem && normalizar(p.origem) !== tn ? p.origem + " | " : "") + texto;
+  const titulo = item.titulo.replace(/\?$/, "");
+  if (iaLigada()){
+    E.iaUsos++;
+    const ctx = ["Assunto já confirmado pela pessoa: " + titulo + "."].concat(jaFez ? ["A pessoa JÁ FEZ o procedimento básico desse assunto. Não repita o passo a passo inicial: responda o que fazer na situação que ela descreveu."] : []);
+    if (await orientarIA(mascarar(combinada).slice(0, 600), ctx, combinada, { direto:true, completo:true })) return true;
+  }
+  if (jaFez){
+    registrar("ia_sem_base", { pergunta: mascarar(combinada).slice(0, 300) });
+    await falar("Entendi: você **já fez** o pedido (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + "), e agora a situação é outra: " + texto.trim().replace(/\*/g, "").replace(/[.!?]*$/, "") + ".||Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso.");
+    E.semSolucao = LIMITE_TENTATIVAS;
+    await encaminharAtendimento({ semIntro:true });
+    return true;
+  }
+  await responderIntencao(item, { origem: combinada, confirmado:true });
+  return true;
 }
 // a pessoa recusou a interpretação: antes de pedir outras palavras, a IA tenta (assunto recusado já excluído)
 async function iaDepoisDaRecusa(origem){
