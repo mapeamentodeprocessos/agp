@@ -2,6 +2,13 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – atenção à mudança de rumo
+- No meio de um formulário, "vamos para outra demanda", "outro assunto", "mudar de assunto", "próxima pergunta" e semelhantes são entendidos como mudança de rumo: o AGP pergunta se pode pausar (o preenchido fica guardado) e segue com a nova demanda.
+- Resposta de campo que na verdade é um pedido novo ("preciso dar baixa de umas cadeiras…", "quero transferir…") também é percebida.
+- Fora do formulário, o pedido de mudar de assunto larga o que estava pendente e pergunta qual é a nova demanda.
+- Corrigido: "não é isso" era entendido como "Sim, é isso".
+- Depois de um "não", se a IA não achar outra leitura segura, o AGP pede para a pessoa contar com outras palavras (antes encaminhava direto à equipe).
+
 ## dezembro/2026 – treino contínuo pelas perguntas reais
 - 👍 depois de uma resposta ensina o jeito de perguntar; 👎 e "Não, é outra coisa" contam contra ele.
 - **Desaprende sozinho:** exemplo aprendido recusado 2 vezes ou mais (e mais vezes do que foi confirmado) é revogado automaticamente.

@@ -867,7 +867,12 @@ function casarOpcao(texto, opcoes, estrito){
   const t = normalizar(texto), q = new Set(termosDe(texto));
   const palavras = new Set(t.split(" "));
   let melhor = null, ms = 0;
+  // "não é isso" nunca pode escolher "Sim, é isso" (e vice-versa): a negação no início manda no sentido
+  const s0 = t.split(" ")[0], polaridade = /^(nao|n|negativo)$/.test(s0) ? "nao" : /^(sim|s|positivo)$/.test(s0) ? "sim" : "";
   opcoes.forEach(op=>{
+    const r0 = normalizar(op.rotulo).replace(/^[^a-z0-9]+/, "");
+    if (polaridade === "nao" && /^sim\b/.test(r0)) return;
+    if (polaridade === "sim" && /^nao\b/.test(r0)) return;
     let s = 0;
     // em mensagem longa, "não"/"sim" soltos no meio da frase não escolhem opção
     (op.termos||[]).forEach(x=>{ const n = normalizar(x); if (/^(bem|bens|patrimonio|equipamento|item|um|uma|o|a)$/.test(n) || (estrito && /^(nao|n|sim|s|quero|depois|agora|pode|ok|isso|outra|outro|outras|outros)$/.test(n))) return; if (palavras.has(n)) s += 2; else if (q.has(canon(radical(n)))) s += 1; });
@@ -912,7 +917,7 @@ async function perguntarCampo(){
   $in.focus();
 }
 // a pessoa parece querer sair do formulário ou mudar de assunto: confirma antes de abandonar o que já foi preenchido
-const R_SAIR_FORM = /\b(mudei de (ideia|opiniao)|nao quero mais|nao preciso mais|desist\w*|esquece|esqueca|deixa (pra|para) la|outra coisa|outro assunto|outra duvida|outra pergunta|outro procedimento|nao era isso|nao e isso|quero saber (de )?outr\w*|falar de outr\w*|voltar ao inicio|menu inicial)\b/;
+const R_SAIR_FORM = /\b(mudei de (ideia|opiniao)|nao quero mais|nao preciso mais|desist\w*|esquece|esqueca|deixa (pra|para) la|outr[ao]s? (coisa|assunto|duvida|pergunta|procedimento|demanda|tema|questao|solicitacao|pedido|servico|situacao|caso|topico)|mudar (de|o) (assunto|demanda|tema|rumo|foco)|trocar (de|o) (assunto|demanda|tema)|(vamos|vamo|bora|quero ir|ir) (para|pra|pro) (outr\w*|o proximo|a proxima|outra coisa)|proxim[ao] (demanda|pergunta|assunto|duvida)|nao vou (preencher|fazer|continuar)|nao quero (preencher|fazer|continuar)|nao era isso|nao e isso|quero saber (de )?outr\w*|falar de outr\w*|voltar ao inicio|menu inicial|comecar de novo|recomecar)\b/;
 const R_RETOMAR = /\b(retomar|retoma|continuar|continua|voltar (para|pro|ao)|terminar|concluir)\b.{0,20}\b(formulario|oficio|documento|preenchimento|rascunho|de onde parei)\b|\bde onde (eu )?parei\b/;
 const pareceNovaPergunta = (texto, t) => /\?\s*$/.test(texto) || /^(como|qual|quais|onde|quando|por que|porque|o que|oque|posso|quem|tem como|da pra|e possivel)\b/.test(t);
 function sairDoFormulario(){ E.form = null; E.ultimoModelo = null; E.pendente = null; $in.placeholder = "Escreva sua mensagem…"; }
@@ -1052,6 +1057,20 @@ async function receberCampo(texto){
   if (R_SAIR_FORM.test(t)) return confirmarSaidaForm(texto, true);
   if (pareceNovaPergunta(texto, t) && termosDe(texto).length >= 2) return confirmarSaidaForm(texto, false);
   if (/^(voltar|volta|corrigir)$/.test(t) && f.i > 0){ f.i--; return perguntarCampo(); }
+  {
+    // o campo pede um dado (nome, SIAPE, tombo, data, e-mail…) e a mensagem não traz dado nenhum,
+    // mas fala claramente de outra demanda ("quero transferir uns computadores"): confirma antes de seguir
+    const cp = f.m.campos[f.i] || {};
+    // resposta de campo quase nunca começa pedindo algo ("preciso dar baixa…", "quero transferir…")
+    if (/^(preciso|quero|queria|gostaria|necessito|tenho que|tem como|como faco|como faz|como eu|me ajuda|vou precisar|agora preciso|agora quero)\b/.test(t) && termosDe(texto).length >= 3)
+      return confirmarSaidaForm(texto, false);
+    const pedeDado = /siape|tombo|data|numero|n[ºo°]|e-mail|telefone|matricula|processo|quantidade|valor/i.test(normalizar(cp.pergunta || ""));
+    const semDado = !/\d|@/.test(texto);
+    if (pedeDado && semDado && termosDe(texto).length >= 3){
+      const r = buscar(texto)[0];
+      if (r && r.score >= 0.5 && (!f.m.assuntos || !f.m.assuntos.includes(r.item.id))) return confirmarSaidaForm(texto, false);
+    }
+  }
   // validação simples: avisa uma vez se faltar SIAPE ou e-mail pedido na pergunta (a pessoa pode seguir assim mesmo)
   const campo = f.m.campos[f.i];
   if (!f.avisado){
@@ -1357,6 +1376,14 @@ async function responder(texto){
   if (E.pendente && R.nao.test(t) && !E.pendente.opcoes.some(o => /^(agora |ainda )?nao\b/.test(normalizar(o.rotulo)))){
     E.pendente = null; E.aguardandoMais = true;
     return falar(sorteio(["Tudo bem! 🙂 Posso te ajudar com mais alguma coisa?", "Sem problema! Se tiver outra dúvida, é só perguntar."]));
+  }
+  // a pessoa avisou que quer mudar de assunto ("vamos para outra demanda"): larga o que estava pendente e segue com ela
+  if (R_SAIR_FORM.test(t) && !E.form && !/^\(/.test(texto) && !/^(nao|n)\b/.test(t)){
+    E.pendente = null; E.ultimaConfirmacao = null; E.iaEsclarecendo = null; E.aguardandoMais = true;
+    const resto = t.replace(/^.*?\b(outr[ao]s? (coisa|assunto|duvida|pergunta|procedimento|demanda|tema|questao|solicitacao|pedido|servico|situacao|caso|topico)|mudar de assunto|mudei de ideia)\b\s*(e |que )?/, "").trim();
+    if (resto && resto !== t && termosDe(resto).length >= 2) return responder(resto);
+    if (termosDe(t.replace(/\b(vamos|vamo|bora|para|pra|pro|quero|ir|outr[ao]s?|demanda|assunto|coisa|tema|pergunta|duvida|agora|mudar|de|o|a)\b/gi, "")).length < 2)
+      return falar(sorteio(["Claro! 🙂 **Qual é a outra demanda?** Pode me contar do seu jeito.", "Sem problema! Me conta: **qual é o outro assunto?** 🙂"]));
   }
   if (E.pendente){
     const longa = t.split(" ").length > 4;
@@ -1920,9 +1947,10 @@ async function iaDepoisDaRecusa(origem){
   const t = String(origem || "").trim(), k = normalizar(t);
   if (!t || !iaLigada() || termosDe(t).length < 2 || E.iaTentado.has("recusa:" + k)) return false;
   E.iaTentado.add("recusa:" + k);
-  if (!E.iaTentado.has(k)) return tentarIA(t);
+  // a pessoa só disse "não": a IA tenta outra leitura, mas se não achar nada seguro, o AGP pergunta (não encaminha de cara)
+  if (!E.iaTentado.has(k)) return tentarIA(t, { soInterpretar:true });
   E.iaUsos++;
-  return orientarIA(mascarar(t).slice(0, 500), [], t);
+  return orientarIA(mascarar(t).slice(0, 500), [], t, { soInterpretar:true });
 }
 async function naoEntendi(){
   if (await tentarIA(E.textoAtual)) return;
