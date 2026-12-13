@@ -511,7 +511,7 @@ const R_ACAO = /\b(sumiu|sumiram|furt\w*|roub\w*|quebr\w*|transfer\w*|recolh\w*|
    2. ESTADO DA CONVERSA
    ===================================================================== */
 const CFG = window.CONFIG || {};
-const E = { ultimaConfirmacao:null, viaIA:null, houveRecusa:false, origemDemanda:null, iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
+const E = { parResposta:null, ultimaConfirmacao:null, viaIA:null, houveRecusa:false, origemDemanda:null, iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", nome:null, ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false,
             variante:{}, vistos:{}, semSolucao:0, duvidas:[], textoAtual:"", confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, detalheMostrado:{}, ocupado:false, form:null };
 
 const sorteio = arr => arr[Math.floor(Math.random()*arr.length)];
@@ -741,10 +741,10 @@ async function confirmarAssunto(item, origem){
   const d = (window.DEMANDAS||{})[item.id] || ("uma orientação sobre **" + item.titulo.replace(/\?$/,"") + "**");
   E.pendente = { id:"confirma-demanda", item, origem, opcoes:[
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>{
-        if (E.viaIA === item.id || E.houveRecusa) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
+        if ((E.viaIA === item.id || E.houveRecusa) && !E.refutados.has(item.id)) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
         E.viaIA = null; E.houveRecusa = false; E.ultimaConfirmacao = null;
         return responderIntencao(item, { origem, confirmado:true }); } },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); desensinar(origem, item.id); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
@@ -759,6 +759,7 @@ async function responderIntencao(item, {comoClique=false, origem="", conceitual=
   }
   if (confirmado){ registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear(); }
   if (origem && !comoClique) E.origemDemanda = origem;
+  if (origem && !comoClique && !/^\(/.test(origem)) E.parResposta = { frase: origem, id: item.id };
   if (!E.tentados.includes(item.titulo)) E.tentados.push(item.titulo);
   if (item.assistente === "classificar"){ E.ultimo = item.id; E.vistos[item.id] = (E.vistos[item.id]||0) + 1; return classificarBem(); }
   if (conceitual && item.conceito){
@@ -1522,7 +1523,7 @@ async function responder(texto){
       // pouca certeza: confirma o assunto antes de responder
       E.pendente = { id:"confirma-assunto", opcoes:[
         { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>{ ensinar(texto, top.item.id, E.houveRecusa ? "recusa" : "opcao"); E.houveRecusa = false; return responderIntencao(top.item,{comoClique:true, conceitual}); } },
-        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); E.houveRecusa = true; registrar("demanda_recusada", { assunto:top.item.id }); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
+        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); E.houveRecusa = true; registrar("demanda_recusada", { assunto:top.item.id }); desensinar(texto, top.item.id); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
       await falar("Quero ter certeza antes de responder: sua dúvida é sobre **" + top.item.titulo.replace(/\?$/,"") + "**?");
       chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
       return;
@@ -1577,8 +1578,9 @@ function avaliacao(assunto, aoAprovar){
   const d = document.createElement("div"); d.className = "avaliar";
   d.innerHTML = '<span>Isso resolveu?</span><button type="button" aria-label="Sim, resolveu">👍</button><button type="button" aria-label="Não resolveu">👎</button>';
   const [sim, nao] = d.querySelectorAll("button");
-  sim.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pela avaliação! 😊"; resolvido(); registrar("avaliacao", { assunto, avaliacao:"positiva" }); if (aoAprovar) aoAprovar(); };
-  nao.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pelo retorno."; registrar("avaliacao", { assunto, avaliacao:"negativa" }); E.ultimo = assunto; balao("user","👎 Não resolveu"); E.textoAtual = "(avaliação negativa: " + assunto + ")"; naoAjudou(); };
+  const par = E.parResposta && E.parResposta.id === assunto ? E.parResposta : null;   // frase que levou a esta resposta
+  sim.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pela avaliação! 😊"; resolvido(); registrar("avaliacao", { assunto, avaliacao:"positiva" }); if (par) ensinar(par.frase, assunto, "avaliacao"); if (aoAprovar) aoAprovar(); };
+  nao.onclick = () => { if (E.ocupado) return; d.classList.add("feito"); d.firstChild.textContent = "Obrigado pelo retorno."; registrar("avaliacao", { assunto, avaliacao:"negativa" }); if (par) desensinar(par.frase, assunto); E.ultimo = assunto; balao("user","👎 Não resolveu"); E.textoAtual = "(avaliação negativa: " + assunto + ")"; naoAjudou(); };
   $chat.appendChild(d); rolar();
 }
 
@@ -2082,10 +2084,17 @@ if (!MODO_TESTE){
     }).catch(() => {});
   }
 }
+// a pessoa recusou o assunto para essa frase: conta contra exemplos aprendidos parecidos (desaprende sozinho)
+function desensinar(frase, id){
+  if (MODO_TESTE || PREVIA || !frase || !id || /^\(/.test(String(frase))) return;
+  registrar("aprendizado_recusa", { pergunta: mascarar(String(frase)).slice(0, 240), assunto: id });
+}
 // a pessoa confirmou qual era a demanda: ensina o jeito dela de perguntar (aqui e para todos)
 function ensinar(frase, id, origem){
   if (MODO_TESTE || PREVIA || !frase || !POR_ID[id]) return;
   const f = String(frase).trim(), n = termosDe(f).length;
+  E.parResposta = { frase: f, id };
+  if ((POR_ID[id].exemplos || []).some(x => normalizar(x) === normalizar(f))) return;   // já é exemplo: nada a ensinar
   if (n < 2 || n > 30 || f.length > 240 || /^\(/.test(f)) return;
   if (origem !== "opcao") { aprenderExemplo(id, mascarar(f)); acoesDe(normalizar(f)).forEach(k => { if (!ACOES[k].ids.includes(id) && !TOPICOS.has(id)) ACOES[k].ids.push(id); }); }
   registrar("aprendizado", { pergunta: mascarar(f).slice(0, 240), assunto: id, avaliacao: origem });

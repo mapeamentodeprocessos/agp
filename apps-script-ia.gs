@@ -227,7 +227,7 @@ function analisarSemana() {
   if (!j || !Array.isArray(j.grupos)) throw new Error("A IA não devolveu os grupos no formato esperado.");
   const abaS = ss.getSheetByName(ABA_SUG) || ss.insertSheet(ABA_SUG);
   if (abaS.getLastRow() === 0) { abaS.appendRow(["Data", "Status", "Tipo", "Qtde de perguntas", "Perguntas", "Assunto alvo", "Base legal", "Proposta (não editar)"]); abaS.setFrozenRows(1); }
-  let novos = 0, redigidos = 0;
+  let novos = 0, redigidos = 0, aplicados = 0;
   j.grupos.forEach(g => {
     const ps = (g.perguntas || []).map(n => lista[n - 1]).filter(Boolean);
     if (!ps.length) return;
@@ -249,14 +249,24 @@ function analisarSemana() {
         }
       } else baseLegal = "sem trechos nos documentos";
     }
+    // o assunto já existe: as perguntas viram exemplos na hora (aba "Aprendizado"). Só muda o caminho até a
+    // resposta aprovada; cada uso ainda passa pelo "É isso?" e o exemplo se revoga sozinho se for recusado.
+    if (tipo === "exemplos" && typeof guardarAprendizado === "function") {
+      ps.forEach(p => guardarAprendizado({ pergunta: p, assunto: proposta.assunto_id, avaliacao: "analise" }));
+      abaS.appendRow([new Date(), "aplicada automaticamente", tipo, ps.length, limpar(ps.join(" | "), 3000), limpar(proposta.assunto_id, 120), "", JSON.stringify(proposta)]);
+      aplicados += ps.length;
+      return;
+    }
     abaS.appendRow([new Date(), "pendente", tipo, ps.length, limpar(ps.join(" | "), 3000), limpar(proposta.assunto_id || proposta.setor || "", 120), baseLegal, JSON.stringify(proposta)]);
     novos++;
   });
   const email = PropertiesService.getScriptProperties().getProperty("EMAIL_SUGESTOES");
-  if (email && novos) MailApp.sendEmail(email, "AGP: " + novos + " sugestão(ões) da análise semanal",
-    "A análise semanal agrupou " + lista.length + " perguntas que o AGP não resolveu e gerou " + novos + " sugestão(ões).\n\n" +
+  if (email && (novos || aplicados)) MailApp.sendEmail(email, "AGP: análise semanal (" + novos + " sugestão(ões) para aprovar)",
+    "A análise semanal agrupou " + lista.length + " perguntas que o AGP não resolveu.\n\n" +
+    "• " + aplicados + " pergunta(s) de assuntos que já existem viraram exemplos automaticamente (aba \"Aprendizado\").\n" +
+    "• " + novos + " sugestão(ões) de assunto novo ou outro setor aguardam a sua aprovação.\n\n" +
     "Para revisar: abra o editor do AGP → aba \"Sugestões\".\nNada entra no AGP sem a sua aprovação.");
-  return lista.length + " perguntas analisadas, " + novos + " sugestão(ões) gerada(s).";
+  return lista.length + " perguntas analisadas, " + novos + " sugestão(ões) para aprovar e " + aplicados + " jeito(s) de perguntar aprendido(s) automaticamente.";
 }
 function analisarSemanaAgora() { SpreadsheetApp.getUi().alert(analisarSemana()); }
 

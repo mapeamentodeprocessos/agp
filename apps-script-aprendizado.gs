@@ -13,17 +13,23 @@
  *     - "Sim, é isso" vale na hora; escolha de opção precisa se repetir em 2 conversas.
  *     - Se a mesma frase for confirmada para assuntos diferentes, fica em "conflito" e não é usada.
  *     - Para desfazer: na aba "Aprendizado", troque o Status para "revogado".
+ *     - Desaprende sozinho: se pessoas recusarem ("Não, é outra coisa" ou 👎) o assunto para essa
+ *       frase 2 vezes ou mais (e mais vezes do que confirmaram), o exemplo é revogado automaticamente.
+ *     - Também ensinam: 👍 depois de uma resposta e a análise semanal (perguntas que o AGP não
+ *       reconheceu, mas cujo assunto já existe na base).
  *  2) Conteúdo novo (com aprovação da DIPA): quando a IA orienta pelos documentos
  *     oficiais e a pessoa marca 👍, a orientação vira uma proposta de assunto novo na
  *     aba "Sugestões". Só entra no AGP depois de aprovada no editor.
  */
 const ABA_APR = "Aprendizado";
-const CAB_APR = ["Primeira vez", "Frase", "Assunto", "Origem", "Confirmações", "Status", "Última vez", "Chave"];
+const CAB_APR = ["Primeira vez", "Frase", "Assunto", "Origem", "Confirmações", "Status", "Última vez", "Chave", "Recusas"];
+const ORIGENS_APR = ["ia", "recusa", "opcao", "avaliacao", "analise"];
 const APR_MAX = 3000;
 
 function responderAprendizado(d) {
   try {
     if (d.tipo === "aprendizado") guardarAprendizado(d);
+    else if (d.tipo === "aprendizado_recusa") guardarRecusa(d);
     else if (d.tipo === "aprendizado_ia") guardarSugestaoDaIA(d);
   } catch (e) {}
   return ContentService.createTextOutput("ok");
@@ -45,11 +51,12 @@ function abaAprendizado() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const a = ss.getSheetByName(ABA_APR) || ss.insertSheet(ABA_APR);
   if (a.getLastRow() === 0) { a.appendRow(CAB_APR); a.setFrozenRows(1); }
+  else if (a.getRange(1, CAB_APR.length).getValue() !== CAB_APR[CAB_APR.length - 1]) a.getRange(1, 1, 1, CAB_APR.length).setValues([CAB_APR]);
   return a;
 }
 function guardarAprendizado(d) {
   const frase = limparFrase(d.pergunta), assunto = String(d.assunto || "").replace(/[^\w\-]/g, "").slice(0, 60);
-  const origem = ["ia", "recusa", "opcao"].indexOf(d.avaliacao) >= 0 ? d.avaliacao : "opcao";
+  const origem = ORIGENS_APR.indexOf(d.avaliacao) >= 0 ? d.avaliacao : "opcao";
   const k = chaveFrase(frase), nPal = k.split(" ").filter(w => w.length > 2).length;
   if (!assunto || nPal < 2 || nPal > 30) return;
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -66,7 +73,7 @@ function guardarAprendizado(d) {
       if (st === "aguardando" && (c >= 2 || origem !== "opcao")) st = "ativo";
       a.getRange(mesma + 2, 4, 1, 4).setValues([[origem === "opcao" ? l[3] : origem, c, st, new Date()]]);
     } else {
-      a.appendRow([new Date(), limpar(frase, 240), assunto, origem, 1, minimo > 1 ? "aguardando" : "ativo", new Date(), k]);
+      a.appendRow([new Date(), limpar(frase, 240), assunto, origem, 1, minimo > 1 ? "aguardando" : "ativo", new Date(), k, 0]);
     }
     // mesma frase confirmada para assuntos diferentes: nenhuma é usada até a DIPA decidir
     if (outros.length) {
@@ -75,6 +82,32 @@ function guardarAprendizado(d) {
       a.getRange(linha, 6).setValue("conflito");
     }
     CacheService.getScriptCache().remove("APR_LISTA");
+  } finally { lock.releaseLock(); }
+}
+// recusa ("Não, é outra coisa" ou 👎): conta contra os exemplos aprendidos parecidos com a frase, para esse assunto
+function semelhanca(a, b) {
+  const A = new Set(a.split(" ").filter(w => w.length > 2)), B = new Set(b.split(" ").filter(w => w.length > 2));
+  if (!A.size || !B.size) return 0;
+  let c = 0; A.forEach(w => { if (B.has(w)) c++; });
+  return c / (A.size + B.size - c);
+}
+function guardarRecusa(d) {
+  const k = chaveFrase(limparFrase(d.pergunta)), assunto = String(d.assunto || "").replace(/[^\w\-]/g, "").slice(0, 60);
+  if (!k || !assunto) return;
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const a = abaAprendizado(), n = a.getLastRow();
+    if (n < 2) return;
+    const L = a.getRange(2, 1, n - 1, CAB_APR.length).getValues();
+    let mudou = false;
+    L.forEach((l, i) => {
+      if (l[2] !== assunto || String(l[5]).indexOf("revogado") === 0) return;
+      if (l[7] !== k && semelhanca(String(l[7]), k) < 0.7) return;
+      const rec = Number(l[8] || 0) + 1;
+      a.getRange(i + 2, 9).setValue(rec);
+      if (rec >= 2 && rec >= Number(l[4] || 0)) { a.getRange(i + 2, 6).setValue("revogado (automático)"); mudou = true; }
+    });
+    if (mudou) CacheService.getScriptCache().remove("APR_LISTA");
   } finally { lock.releaseLock(); }
 }
 // lista pública usada pelo site: só frases ativas (já sem dados pessoais) e o assunto

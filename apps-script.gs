@@ -25,7 +25,7 @@ function doPost(e) {
     // pedidos à IA (camadas 1 e 2, sugestões): tratados no arquivo "ia" (apps-script-ia.gs)
     if (d && d.acao) return ["inscrever", "desinscrever", "notificar"].indexOf(d.acao) >= 0 ? responderAcaoAvisos(d) : responderAcaoIA(d);
     // aprendizado contínuo: tratado no arquivo "aprendizado" (apps-script-aprendizado.gs)
-    if (d && (d.tipo === "aprendizado" || d.tipo === "aprendizado_ia")) return responderAprendizado(d);
+    if (d && (d.tipo === "aprendizado" || d.tipo === "aprendizado_ia" || d.tipo === "aprendizado_recusa")) return responderAprendizado(d);
     // aceita só eventos conhecidos do AGP, com formato esperado (descarta envio estranho ou malicioso)
     if (!d || typeof d !== "object" || TIPOS_VALIDOS.indexOf(String(d.tipo)) < 0) return ContentService.createTextOutput("ignorado");
     const planilha = SpreadsheetApp.getActiveSpreadsheet();

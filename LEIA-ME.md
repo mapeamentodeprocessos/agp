@@ -350,5 +350,7 @@ O AGP melhora sozinho com o uso, sem perder o controle da DIPA sobre o conteúdo
   - Mesma frase confirmada para assuntos diferentes fica em **conflito** e não é usada.
   - Para desfazer, troque o Status para **revogado** (menu **AGP → Aprendizado: ver o que o AGP aprendeu**).
   - Antes de guardar, saem nomes próprios, números longos, e-mails e telefones.
+  - 👍 depois de uma resposta também ensina; 👎 e "Não, é outra coisa" contam contra. Exemplo recusado 2 vezes ou mais (e mais do que confirmado) é **revogado automaticamente**.
+  - A **análise semanal** (segunda, 6h) também treina: perguntas não reconhecidas de assuntos que já existem viram exemplos na hora (aparecem na aba Sugestões como "aplicada automaticamente").
 - **Conteúdo novo (com aprovação).** Quando a IA orienta pelos documentos oficiais e a pessoa marca 👍, a orientação vira proposta de assunto novo na aba **Sugestões**, com a fonte. Ela só entra no AGP depois de aprovada no editor (aba "Sugestões da IA").
 - **Instalação:** no Apps Script, arquivo **aprendizado** (+ → Script) com o conteúdo de `apps-script-aprendizado.gs`, e uma **nova versão** da implantação.

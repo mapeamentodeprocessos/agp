@@ -3,7 +3,7 @@
    - Busca sempre a versão mais nova primeiro (rede primeiro), para as atualizações da base chegarem logo.
    - Recebe os avisos da DIPA (notificações) e abre o AGP ao tocar no aviso.
    Ao publicar uma versão nova, não precisa mexer aqui: a rede primeiro já atualiza a cópia. */
-const VERSAO = "agp-v8";
+const VERSAO = "agp-v9";
 const ESSENCIAIS = ["./", "index.html", "base.js", "ajustes.js", "manifest.webmanifest",
   "icones/icone-192.png", "icones/icone-512.png", "icones/selo-72.png",
   "fontes/atkinson-hyperlegible-latin-400-normal.woff2", "fontes/atkinson-hyperlegible-latin-400-italic.woff2",

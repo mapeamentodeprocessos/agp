@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – treino contínuo pelas perguntas reais
+- 👍 depois de uma resposta ensina o jeito de perguntar; 👎 e "Não, é outra coisa" contam contra ele.
+- **Desaprende sozinho:** exemplo aprendido recusado 2 vezes ou mais (e mais vezes do que foi confirmado) é revogado automaticamente.
+- **Análise semanal treina o AGP:** perguntas não reconhecidas cujo assunto já existe viram exemplos na hora; assunto novo e outro setor continuam indo para aprovação da DIPA. O e-mail semanal resume as duas coisas.
+
 ## dezembro/2026 – foco em resolver a demanda (orientação geral)
 - Quando os documentos da DIPA não cobrem o caso, a IA não para no "encaminhe à equipe": monta uma **orientação geral** para resolver a demanda dentro da legalidade (legislação federal e boas práticas), com **passos concretos para agora**, a **base legal** e, quando útil, um **rascunho de e-mail/ofício** para copiar.
 - Sempre rotulada como orientação geral (fora dos documentos da DIPA), sem inventar norma interna, prazo, setor ou contato da UFPB, e com o contato da equipe para confirmar.
