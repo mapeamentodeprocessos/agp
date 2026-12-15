@@ -165,7 +165,7 @@ window.BASE = [
   id: "status-processo",
   categoria: "Atendimento",
   titulo: "Acompanhar meu processo",
-  exemplos: ["como consultar meu processo", "meu processo está parado", "qual o andamento do meu processo", "meu processo de tombamento não andou", "já enviei o processo e nada", "quanto tempo demora o processo", "como saber se meu pedido foi atendido", "meu pedido está parado", "quanto tempo demora o atendimento da dipa", "já mandei o processo e ninguém respondeu", "enviei o processo e não tive retorno"],
+  exemplos: ["como consultar meu processo", "meu processo está parado", "meu processo voltou para mim", "devolveram o meu processo", "meu processo voltou com pendência", "o processo foi devolvido e não sei o que fazer", "qual o andamento do meu processo", "meu processo de tombamento não andou", "já enviei o processo e nada", "quanto tempo demora o processo", "como saber se meu pedido foi atendido", "meu pedido está parado", "quanto tempo demora o atendimento da dipa", "já mandei o processo e ninguém respondeu", "enviei o processo e não tive retorno"],
   palavras: ["andamento", "parado", "consultar", "acompanhar", "demora", "status", "pedido", "atendido", "prazo de atendimento", "resposta", "mandei", "enviei", "ninguem respondeu", "retorno", "sem resposta"],
   respostas: [
     "Eu não consigo consultar o SIPAC, então não tenho como ver o andamento do seu processo. 😕||Você pode acompanhar direto no **SIPAC**, pelo número do processo. Se ele estiver parado há muito tempo, fale com a equipe pelo e-mail divisaodepatrimonio@pra.ufpb.br informando o número.\n\nSe quiser, posso te ajudar a conferir se a documentação do processo está completa. Sobre o que é o processo?"

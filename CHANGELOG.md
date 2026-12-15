@@ -2,6 +2,14 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – dúvida geral × caso específico em andamento
+- O AGP identifica a **natureza da mensagem**: dúvida geral (como funciona), demanda nova (preciso fazer) ou **caso específico já em andamento** (processo devolvido, parado, com pendência, "já enviei e nada").
+- **Caso específico** não recebe o passo a passo genérico: o AGP confirma o assunto ("caso seu, já em andamento, sobre…"), a IA orienta a partir da etapa em que o caso está e, se depender de analisar o processo, leva à DIPA com o e-mail já preenchido (situação, assunto e número do processo, quando informado). Há um botão para ver o procedimento geral, se a pessoa quiser.
+- "Meu processo de transferência voltou" é tratado como caso da **transferência**, não como dúvida genérica sobre processos.
+- **Dúvida geral** é respondida como "De forma geral: …", sem supor um caso da pessoa.
+- **Mensagem desconexa ou mista** (relato longo, ou "quero entender em geral, porque meu processo está parado"): o AGP pergunta uma vez se é dúvida geral, algo a fazer agora ou caso em andamento. A pergunta conta como tentativa.
+- "Fala sério!" e reações parecidas não são mais lidas como pergunta nova (antes "sério" casava com "número de série").
+
 ## dezembro/2026 – encaminhamento na 2ª tentativa
 - Se a demanda não for resolvida após a **segunda tentativa**, o AGP indica a DIPA (antes eram 3). A área patrimonial muda com frequência (normas e procedimentos), então, na dúvida, a equipe confirma.
 - Passam a contar como tentativa: "não entendi", "me conta com outras palavras" depois de uma recusa e o pedido de esclarecimento feito pela IA.

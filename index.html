@@ -744,10 +744,14 @@ async function confirmarAssunto(item, origem){
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>{
         if ((E.viaIA === item.id || E.houveRecusa) && !E.refutados.has(item.id)) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
         E.viaIA = null; E.houveRecusa = false; E.ultimaConfirmacao = null;
+        if (E.natureza === "andamento" && !ETAPA.has(item.id)){ registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear(); return casoEmAndamento(item, origem); }
         return responderIntencao(item, { origem, confirmado:true }); } },
     { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); desensinar(origem, item.id); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return pedirOutrasPalavras("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
-  await falar("Entendi que você quer " + d + ". **É isso?**");
+  const tit = "**" + item.titulo.replace(/\?$/,"") + "**";
+  await falar(E.natureza === "andamento" && !ETAPA.has(item.id) ? "Entendi que é um **caso seu, já em andamento**, sobre " + tit + ". **É isso?**"
+    : E.natureza === "teorica" ? "Entendi que é uma **dúvida geral** sobre " + tit + " (como funciona). **É isso?**"
+    : "Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
 }
 async function responderIntencao(item, {comoClique=false, origem="", conceitual=false, confirmado=false}={}){
@@ -790,6 +794,7 @@ async function responderIntencao(item, {comoClique=false, origem="", conceitual=
   if (!repetido && origem) resolvido();
   if (repetido && (item.respostas||[]).length < 2 && !comoClique) txt = "Como comentei, " + txt.charAt(0).toLowerCase() + txt.slice(1);
   else if (repetido && (item.respostas||[]).length >= 2) txt = sorteio(["Explicando de outro jeito:", "Reforçando:", "Resumindo de novo:"]) + "||" + txt;
+  else if (E.natureza === "teorica") txt = "📘 **De forma geral:** " + txt;
   else if (!NAO_ABRIR.test(normalizar(txt)) && chance(.55)) txt = comNome(sorteio(ABERTURAS)) + " " + txt;
   E.vistos[item.id] = (E.vistos[item.id]||0) + 1;
   E.ultimo = item.id; E.pendente = null; E.aguardandoMais = false;
@@ -1284,7 +1289,7 @@ const R = {
   curto: /\b(seja (mais )?(breve|curto|objetivo|direto)|mais curt\w*|resum\w* (as respostas|por favor)|responda (de forma )?(curta|resumida|objetiva)|so o essencial|direto ao ponto|sem enrolar|textos? (muito )?long\w*)\b/,
   longo: /\b(responda (de forma )?(completa|detalhada)|pode detalhar sempre|quero respostas completas|respostas detalhadas)\b/,
   urgente: /\b(urgente|urgencia|emergencia|socorro|com pressa|e pra hoje|preciso (disso )?hoje|prazo (acaba|termina|vence)|ate amanha)\b|!!!/,
-  frustrado: /\b(ja tentei|ninguem (me )?(responde|resolve|atende)|nao (me )?respondem|cansad\w*|absurdo|demora demais|ja liguei|ja mandei (e-?mail|email)|estou perdid\w*|nao sei mais o que fazer|que dificil|complicado demais)\b/,
+  frustrado: /\b(ja tentei|ninguem (me )?(responde|resolve|atende)|nao (me )?respondem|cansad\w*|absurdo|demora demais|ja liguei|ja mandei (e-?mail|email)|estou perdid\w*|nao sei mais o que fazer|que dificil|complicado demais|fala serio|ta de brincadeira|so pode ser brincadeira)\b/,
   nome: /(?:meu nome (?:é|e|eh)|me chamo|pode me chamar de|aqui (?:é|e) (?:o|a))\s+([A-Za-zÀ-ú]+)/i,
   conceito: /^(o que (e|eh|significa|seria|quer dizer)|que e|qual (e )?(a )?diferenca|para que serve|pra que serve|define|defina|conceito|significado)\b/,
   continuar: /^(e (se|quando|no caso|para|pra|nos|na|no|o|a|os|as|quem|onde|como|qual)|mas e|e ai|nesse caso|neste caso|e depois|e agora|e o|e a)\b/
@@ -1312,6 +1317,8 @@ async function responder(texto){
     if (!E.normasAvisadas) E.normasAvisadas = new Set();
     if (!E.normasAvisadas.has(n.padrao) && new RegExp(n.padrao).test(tn)){ E.normasAvisadas.add(n.padrao); registrar("norma_antiga", { assunto:n.padrao }); await falar("📌 Uma observação antes: " + n.aviso + ". As orientações do AGP seguem a norma vigente."); }
   }
+  // só a reação ("fala sério!", "tá de brincadeira"): a resposta anterior não serviu
+  if (/^(fala serio|ta de brincadeira|so pode ser brincadeira|serio mesmo)\W*$/.test(tn)){ E.pendente = null; E.ultimaConfirmacao = null; if (E.ultimo) return naoAjudou(); return pedirOutrasPalavras("Desculpe se não fui claro. 🙏 Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**."); }
   if (R.frustrado.test(tn) && !E.tons.frustrado){ E.tons.frustrado = true; await falar("Sinto muito pela dificuldade. Vou te ajudar a resolver isso agora, e se eu não conseguir, te passo direto para a equipe."); }
   else if (R.urgente.test(tn) && !E.tons.urgente){ E.tons.urgente = true; E.modoCurto = true; await falar("Entendi que é urgente. Vou direto ao ponto. ⏱️"); }
   if (!E.form && /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(texto) && !E.avisoCPF){
@@ -1519,6 +1526,19 @@ async function responder(texto){
   // reparo da conversa: a interpretação que a pessoa recusou não é proposta de novo
   if (E.refutados.size) r = r.filter(x => !E.refutados.has(x.item.id));
   const top = r[0], seg = r[1];
+  // NATUREZA: teórica, nova ou caso em andamento; se a mensagem é desconexa ou mista, pergunta uma vez
+  if (E.naturezaFixa) E.naturezaFixa = false;
+  else {
+    const nat = naturezaDe(texto);
+    if (nat) E.natureza = nat; else if (!(E.ultimo && ehContinuacao)) E.natureza = null;
+    const desconexa = !nat && !confiante(r) && ehDesconexa(texto, termos);
+    if ((E.natureza === "duvida" || desconexa) && !E.naturezaPerguntada && !(top && ETAPA.has(top.item.id) && confiante(r))) return perguntarNatureza(texto);
+    if (E.natureza === "duvida") E.natureza = "andamento";   // já perguntei antes: na dúvida, trata como caso (vai para a análise da DIPA)
+  }
+  if (E.natureza === "andamento" && (!top || ["status-processo","documentos-processo"].includes(top.item.id))){
+    const proc = procedimentoDoCaso(t);
+    if (proc && !E.refutados.has(proc.id)) return responderIntencao(proc, { origem: texto });
+  }
 
   if (confiante(r) || (top && top.score >= 0.95 && top.cob >= 0.3 && seg && top.score > seg.score)){
     let it = top.item;
@@ -1580,6 +1600,7 @@ async function regraGeral(sugestoes){
       chips(s.map(i=>({ texto:i.titulo, acao:()=>{ balao("user",esc(i.titulo)); ensinar(frase, i.id, "opcao"); responderIntencao(i,{comoClique:true}); } })));
       return;
     }
+    if (E.natureza === "andamento") return falar("Entendi que é um **caso seu, já em andamento**. 📂 Para eu te ajudar, me diga **qual é o procedimento** (ex.: transferência, recolhimento, garantia, tombamento) e **em que etapa ele está** (ex.: processo enviado, devolvido, parado).");
     return triagem("Quero entender melhor a sua situação antes de responder. 🙂");
 }
 
@@ -1663,7 +1684,8 @@ async function encaminharAtendimento(opc){
     (duvidas.length ? duvidas.map(x=>"- "+x).join("\n") : "- (descreva aqui)") +
     (E.iaResumo ? "\n\nResumo da demanda (feito pelo assistente): " + E.iaResumo : "") +
     (E.tentados.length ? "\n\nAssuntos que o assistente já me apresentou: " + E.tentados.slice(-4).join("; ") + "." : "") +
-    "\n\nUnidade/setor: \nNúmero de tombo (se houver): \nNome e telefone para contato: \n";
+    (E.casoAtual ? "\n\nSituação: caso já em andamento (" + E.casoAtual.titulo + ")." : "") +
+    "\n\nNúmero do processo: " + ((E.casoAtual && E.casoAtual.proc) || "") + "\nUnidade/setor: \nNúmero de tombo (se houver): \nNome e telefone para contato: \n";
   const mailto = c.email ? "mailto:" + c.email + "?subject=" + encodeURIComponent("Dúvida patrimonial - atendimento") + "&body=" + encodeURIComponent(corpo).replace(/\(/g,"%28").replace(/\)/g,"%29") : "";
   const tel = c.telefone ? "tel:+55" + c.telefone.replace(/\D/g,"") : "";
   await falar((opc && opc.semIntro ? "Fale com a equipe da DIPA:||" : "Ainda não consegui resolver a sua dúvida. 🙏 A área de patrimônio é **muito dinâmica**: normas e procedimentos mudam com frequência, e o seu caso pode ter detalhes que a minha base ainda não cobre. Para não te passar uma orientação errada, fale com a equipe da DIPA para maiores esclarecimentos:||") +
@@ -1678,8 +1700,10 @@ async function encaminharAtendimento(opc){
   if (mailto) ops.push({ texto:"✉️ Enviar e-mail", acao:()=>{ window.open(mailto, "_blank"); } });
   if (tel) ops.push({ texto:"📞 Ligar", acao:()=>{ window.open(tel, "_blank"); } });
   if (c.mapa) ops.push({ texto:"📍 Como chegar", acao:()=>{ window.open(c.mapa, "_blank", "noopener"); } });
+  if (opc && opc.item) ops.push({ texto:"📘 Ver o procedimento geral", acao:()=>{ balao("user","Ver o procedimento geral"); E.natureza = null; responderIntencao(opc.item, { comoClique:true }); } });
   ops.push({ texto:"Tentar outra pergunta", acao:()=>{ balao("user","Tentar outra pergunta"); falar("Claro! Pode escrever a sua dúvida. 🙂"); } });
   chips(ops);
+  E.casoAtual = null;
 }
 /* ---------- EXPEDIENTE: a DIPA funciona em tal dia? ----------
    Responde só com o que é certo: dias e horários da CONFIG.expediente, feriados nacionais
@@ -1829,7 +1853,7 @@ async function orientarIA(q, ctx, original, opc){
   const cand = buscar(original).filter(x => x.score >= 0.15).slice(0, 3).map(x => x.item);
   const trechosBase = cand.map(i => "### " + i.titulo + " (fonte: " + (i.fonte || "base do AGP") + ")\n" + String((i.respostas||[""])[0]).replace(/\|\|/g, "\n") +
     (i.detalhes ? "\n" + i.detalhes : "") + ((i.pergunta||{}).opcoes||[]).map(o => o.resposta ? "\n- Se " + o.rotulo + ": " + String(o.resposta).replace(/\|\|/g, " ") : "").join("")).join("\n\n").slice(0, 7000);
-  const r2 = await chamarIA({ acao:"orientar", pergunta:q, contexto:ctx, trechosBase }, 30000);
+  const r2 = await chamarIA({ acao:"orientar", pergunta:q, contexto:(ctx||[]).concat(naturezaCtx()), trechosBase }, 30000);
   if (!r2 || !r2.ok){ registrar("ia_indisponivel", { avaliacao: String((r2||{}).erro||"").slice(0,20) }); return false; }
   if (r2.motivo === "sem_documentos") return false;
   if (opc && opc.direto){
@@ -1923,6 +1947,67 @@ async function responderPontoEspecifico(){
 // a pessoa confirmou o assunto contando a situação dela (às vezes já fez o passo básico e quer o próximo)
 const R_CONTINUA = /^(ja |mas |porem |so que |acontece que |no entanto |entretanto |sim mas |sim |isso mas |isso )/;
 const R_JA_FEZ = /\b(ja (acionei|acionamos|fiz|fizemos|enviei|enviamos|mandei|mandamos|abri|abrimos|pedi|pedimos|solicitei|solicitamos|liguei|registrei|entreguei|encaminhei|protocolei)|ja foi (feito|enviado|aberto|acionad\w*|solicitad\w*)|nao (me |nos )?(deram|deu|responderam|respondeu|retornaram|retornou|atenderam|atendeu)|sem (resposta|retorno))\b/;
+/* ---------- NATUREZA DA MENSAGEM ----------
+   dúvida teórica ("como funciona"), demanda nova ("preciso fazer") ou caso específico já em andamento
+   ("meu processo voltou", "já enviei e está parado"). Caso específico não recebe resposta genérica. */
+const R_CASO_FORTE = /\b(processo (n|no|numero|n o)?\s*\d|23074|protocolo \d|(meu|nosso) (processo|pedido|chamado|requerimento)|(minha|nossa) (solicitacao|requisicao|demanda)|o processo que (eu |nos |a gente )?(abri|abrimos|enviei|enviamos|mandei|mandamos|cadastrei|cadastramos)|(status|situacao|andamento) do (meu|nosso)|no meu caso|o meu caso|nosso caso|no nosso caso)\b/;
+const R_CASO = /\b((esta|ta|continua|ficou|segue) parad\w*|ainda nao (foi|saiu|chegou|andou|recebi|recebemos|veio|vieram|retornou|retornaram|devolveu|devolveram|liberou|liberaram|assinou|assinaram|respondeu|responderam|apareceu|resolveu|resolveram|baixou|baixaram|tombou|tombaram|transferiu|transferiram|recolheu|recolheram)|ate agora nada|ate hoje nada|e nada ate|devolveram (o|meu|nosso) processo|o processo voltou|voltou (para|pra) (mim|nos|a unidade|o setor|o meu setor)|foi indeferid\w*|indeferiram|negaram (o|meu|nosso)|deu (erro|pendencia)|tem uma pendencia|com pendencia|esta em analise|(estou|estamos) aguardando|aguardando (a dipa|o retorno|a resposta|a assinatura|a analise|o recolhimento|a retirada))\b/;
+const R_TEORIA = /\b(como funciona|em geral|de forma geral|de modo geral|em tese|teoricamente|na teoria|qual (e )?a regra|quais (sao )?as regras|o que diz a|existe (alguma )?(norma|regra|lei)|qual a diferenca|para (um |uma |o |a |meu |minha )?(trabalho academico|prova|pesquisa|artigo|aula|tcc|concurso|monografia|dissertacao)|estou estudando|(gostaria|quero|queria) (de )?entender|so para (entender|saber)|por curiosidade|hipotetic\w*|e se (um|uma) |caso (um|uma) (servidor|bem|setor|unidade|docente|tecnico)|quando (um|uma) (servidor|bem|setor|unidade|docente|tecnico))\b/;
+const R_PESSOAL = /\b(eu|meu|minha|meus|minhas|nos|nosso|nossa|nossos|nossas|a gente|comigo)\b/;
+const ETAPA = new Set(["status-processo","garantia-sem-resposta","conserto-sem-retorno","nota-fiscal-erro","contato","falar-servidor"]);
+// "meu processo de transferência voltou": o caso é da transferência, não do assunto genérico "processo"
+const PROC_CASO = [[/\btransfer/,"transferencia"],[/\brecolh/,"recolhimento"],[/\bacautel/,"acautelamento"],[/\b(tomb|incorpor)/,"tombamento"],[/\bdoac/,"doacao-pela-ufpb"],[/\b(desfazi|baixa|leilao|alienac)/,"desfazimento"],[/\bgarantia\b/,"garantia"],[/\b(mudanca de sala|mudar de sala)/,"mudanca-sala"],[/\b(troca de responsavel|termo de responsabilidade)/,"troca-responsavel"]];
+function procedimentoDoCaso(t){ const m = PROC_CASO.find(([re, id]) => re.test(t) && POR_ID[id]); return m ? POR_ID[m[1]] : null; }
+function naturezaDe(texto){
+  const t = normalizar(texto);
+  const caso = R_CASO_FORTE.test(t) || R_CASO.test(t) || R_JA_FEZ.test(t);
+  const teoria = R_TEORIA.test(t) || R.conceito.test(t);
+  if (caso && teoria) return "duvida";
+  if (caso) return "andamento";
+  if (teoria) return "teorica";
+  return null;
+}
+// mensagem longa, com várias frases e em primeira pessoa: pode ser um relato de caso ou uma dúvida geral
+function ehDesconexa(texto, termos){
+  const partes = String(texto).split(/[.!?;]+|,\s|\s(?:mas|porem|so que|ai|entao|e depois)\s/i).filter(x => x.trim().split(/\s+/).length >= 3);
+  return termos.length >= 9 && partes.length >= 2 && R_PESSOAL.test(normalizar(texto));
+}
+function numeroProcesso(texto){
+  const m = String(texto||"").match(/\b23074[.\s]?\d{6}\/?\d{2,4}-?\d{0,2}\b/) || String(texto||"").match(/\bprocesso\s*(?:n[ºo°.]*\s*)?([\d.\/-]{6,})/i);
+  return m ? (m[1] || m[0]).trim() : "";
+}
+function naturezaCtx(){
+  if (E.natureza === "andamento") return ["É um CASO ESPECÍFICO da pessoa, JÁ EM ANDAMENTO. Não repita o procedimento geral desde o início: identifique a etapa em que o caso está e diga o que ela pode fazer a partir dali. Se depender de analisar o processo ou os documentos dela, diga que a DIPA precisa analisar o caso."];
+  if (E.natureza === "teorica") return ["É uma DÚVIDA GERAL (teórica): explique como funciona, em tese, sem supor que a pessoa tem um caso em andamento."];
+  return [];
+}
+async function perguntarNatureza(texto){
+  E.naturezaPerguntada = true;
+  if (registrarFalha()) return encaminharAtendimento();
+  const seguir = (n) => { E.natureza = n; E.naturezaFixa = true; return responder(texto); };
+  E.pendente = { id:"natureza", opcoes:[
+    { rotulo:"📘 Dúvida geral (como funciona)", termos:["duvida","geral","entender","funciona","teoria","teorica","curiosidade","tese","estudo"], acao:()=>seguir("teorica") },
+    { rotulo:"🆕 Algo que preciso fazer agora", termos:["fazer","agora","preciso","novo","nova","comecar","iniciar","abrir"], acao:()=>seguir("nova") },
+    { rotulo:"📂 Um caso meu já em andamento", termos:["caso","andamento","processo","aberto","especifico","enviei","parado","ja"], acao:()=>seguir("andamento") } ]};
+  await falar("Para eu te orientar do jeito certo: isso é uma **dúvida geral** (como funciona), **algo que você precisa fazer agora** ou **um caso seu que já está em andamento**?");
+  chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
+}
+// caso específico em andamento: não entrega o procedimento genérico; orienta a partir da etapa ou leva à DIPA com o caso resumido
+async function casoEmAndamento(item, origem){
+  const titulo = item.titulo.replace(/\?$/, "");
+  E.ultimo = item.id; E.pendente = null; E.aguardandoMais = true;
+  if (!E.tentados.includes(item.titulo)) E.tentados.push(item.titulo);
+  registrar("caso_andamento", { assunto:item.id });
+  if (iaLigada()){
+    E.iaUsos++;
+    if (await orientarIA(mascarar(origem).slice(0, 600), ["Assunto confirmado pela pessoa: " + titulo + "."], origem, { direto:true, completo:true })) return;
+  }
+  const proc = numeroProcesso(origem);
+  E.casoAtual = { titulo, proc };
+  const d = String(origem||"").trim(); if (d && !E.duvidas.includes(d)) E.duvidas.push(d);
+  await falar("Entendi: é um **caso específico seu**, que já está em andamento (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + "). 📂||Caso específico depende da análise do processo e dos documentos, e eu **não tenho acesso ao SIPAC**. Por isso, não vou te passar uma orientação genérica que pode não servir para a sua situação.||O que você já pode fazer:\n- Conferir o andamento no **SIPAC** pelo número do processo" + (proc ? " (**" + esc(proc) + "**)" : "") + ".\n- Falar com a DIPA informando o número do processo e o que aconteceu. A equipe analisa o seu caso.");
+  await encaminharAtendimento({ semIntro:true, item });
+}
 async function complementoDaDemanda(p, texto, forcar){
   const item = p.item, tn = normalizar(texto);
   const termosItem = new Set([...tokensBrutos(item.titulo), ...(item.palavras||[]).flatMap(x => tokensBrutos(x))].map(canon));
@@ -1932,7 +2017,7 @@ async function complementoDaDemanda(p, texto, forcar){
   registrar("demanda_confirmada", { assunto:item.id }); E.confirmados.add(item.id); E.refutados.clear();
   if (p.origem && (E.viaIA === item.id || E.houveRecusa)) ensinar(p.origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
   E.viaIA = null; E.houveRecusa = false;
-  const jaFez = R_JA_FEZ.test(tn) || R_JA_FEZ.test(normalizar(p.origem || ""));
+  const jaFez = R_JA_FEZ.test(tn) || R_JA_FEZ.test(normalizar(p.origem || "")) || E.natureza === "andamento";
   const combinada = (p.origem && normalizar(p.origem) !== tn ? p.origem + " | " : "") + texto;
   const titulo = item.titulo.replace(/\?$/, "");
   if (iaLigada()){
@@ -1940,6 +2025,7 @@ async function complementoDaDemanda(p, texto, forcar){
     const ctx = ["Assunto já confirmado pela pessoa: " + titulo + "."].concat(jaFez ? ["A pessoa JÁ FEZ o procedimento básico desse assunto. Não repita o passo a passo inicial: responda o que fazer na situação que ela descreveu."] : []);
     if (await orientarIA(mascarar(combinada).slice(0, 600), ctx, combinada, { direto:true, completo:true })) return true;
   }
+  if (jaFez && !ETAPA.has(item.id)) return casoEmAndamento(item, combinada).then(() => true);
   if (jaFez){
     registrar("ia_sem_base", { pergunta: mascarar(combinada).slice(0, 300) });
     await falar("Entendi: essa parte (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + ") **você já fez**, e agora precisa saber o que fazer na situação que descreveu.||Os documentos oficiais da DIPA **não trazem orientação para esse ponto específico**. Para não te passar algo sem base, o melhor é a equipe analisar o seu caso.");
@@ -1966,6 +2052,10 @@ async function naoEntendi(){
   const n = (registrarFalha(), E.semSolucao);
   if (n >= LIMITE_TENTATIVAS) return encaminharAtendimento();
   E.falhas = 0;
+  if (n === 1 && E.natureza === "andamento"){
+    await falar("Entendi que é um **caso seu, já em andamento**. 📂 Para eu te ajudar, me diga **qual é o procedimento** (ex.: transferência, recolhimento, garantia, tombamento) e **em que etapa ele está** (ex.: processo enviado, devolvido, parado).");
+    return;
+  }
   if (n === 1){
     await falar(sorteio(["Hmm, não tenho certeza se entendi. 🤔", "Acho que não captei bem a sua dúvida. 😅"]) + " Me conta com outras palavras **o que aconteceu** e **o que você quer fazer**. Ex.: \"o computador quebrou\" ou \"quero devolver uma cadeira\".");
     return;
@@ -1986,7 +2076,7 @@ $in.addEventListener("keydown", e=>{ if (e.key === "Enter" && !e.isComposing){ e
 document.getElementById("btnNova").onclick = ()=>{
   if (E.ocupado) return;
   $chat.innerHTML = ""; ultimoAutor = null;
-  Object.assign(E, { ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false, variante:{}, vistos:{}, detalheMostrado:{}, form:null, semSolucao:0, duvidas:[], confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, formPausado:null, docs:[], checklist:null, glossVisto:new Set(), iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"" }); $in.placeholder = "Escreva sua mensagem…";
+  Object.assign(E, { ultimo:null, pendente:null, falhas:0, aguardandoMais:false, encerrado:false, variante:{}, vistos:{}, detalheMostrado:{}, form:null, semSolucao:0, duvidas:[], confirmados:new Set(), refutados:new Set(), tentados:[], modoCurto:false, tons:{}, formPausado:null, docs:[], checklist:null, glossVisto:new Set(), iaUsos:0, iaTentado:new Set(), iaEsclarecendo:null, iaResumo:"", natureza:null, naturezaFixa:false, naturezaPerguntada:false, casoAtual:null }); $in.placeholder = "Escreva sua mensagem…";
   iniciar();
 };
 /* ---------- voz (Web Speech API, sem custo) ---------- */

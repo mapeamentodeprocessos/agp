@@ -10,6 +10,7 @@ Estas regras orientam o comportamento do AGP. Elas foram adaptadas destes pacote
 4. **Sem cardápio antes da demanda.** Botões de sugestão (quebra-gelos) só aparecem depois que a demanda foi entendida e confirmada.
 5. **Não oferecer o que não foi pedido.** Depois da resposta, o AGP não sugere alternativas a uma demanda que a pessoa já definiu.
 6. **Encaminhar para a equipe após 2 tentativas sem solução.** A área patrimonial muda com frequência (normas e procedimentos), então, se a segunda tentativa não resolver, o AGP indica a DIPA. O encaminhamento oferece telefone, e-mail, atendimento presencial e um e-mail já preenchido.
+7. **Separar dúvida geral de caso específico.** Dúvida teórica recebe a explicação geral; caso específico já em andamento não recebe resposta genérica: o AGP orienta a partir da etapa do caso ou leva à DIPA com o caso resumido. Se a mensagem for desconexa ou mista, pergunta uma vez qual das duas é.
 
 Perguntas de conceito ("o que é tombamento?") e pedidos de contato são respondidos direto, porque a própria pergunta já define a demanda.
 
