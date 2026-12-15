@@ -270,7 +270,7 @@ window.BASE = [
   id: "recebimento-compra",
   categoria: "Entrada de bens",
   titulo: "Recebimento de bens comprados",
-  exemplos: ["como receber um bem comprado", "o material chegou na unidade o que faço", "chegou equipamento novo", "como funciona o recebimento", "o fornecedor entregou direto no setor", "recebi bem com defeito do fornecedor", "o bem novo chegou sem plaqueta", "quem pode assinar o recebimento", "terceirizado pode receber material", "recebi um equipamento com nota fiscal", "o fornecedor entregou os bens na unidade", "chegou a compra e veio sem plaqueta", "o que fazer quando chega um bem comprado"],
+  exemplos: ["como receber um bem comprado", "o material chegou na unidade o que faço", "chegou equipamento novo", "como funciona o recebimento", "o fornecedor entregou direto no setor", "recebi bem com defeito do fornecedor", "o bem novo chegou sem plaqueta", "quem pode assinar o recebimento", "terceirizado pode receber material", "recebi um equipamento com nota fiscal", "o fornecedor entregou os bens na unidade", "chegou a compra e veio sem plaqueta", "o que fazer quando chega um bem comprado", "quanto tempo a DIPA leva para tombar depois que o bem chega"],
   palavras: ["recebimento", "receber", "chegou", "fornecedor", "entrega", "entregou", "compra", "comprado", "novo", "almoxarifado", "nota fiscal", "nf", "empenho", "chegaram", "licitacao", "pregao"],
   respostas: [
     "Em regra, o bem comprado é recebido no **Almoxarifado Central**, em duas fases: **provisória**, na entrega, e **definitiva**, depois da conferência técnica, que gera um laudo. Com o aceite, o Almoxarifado abre o processo **em até 2 dias úteis**, e a DIPA tomba o bem.||A DIPA faz o emplaquetamento **em até 3 dias úteis** após o tombamento. Depois o bem é entregue na sua unidade com **2 vias do Termo de Responsabilidade**, assinadas na entrega.\n\n⚠️ Só **servidores efetivos** da unidade podem receber material permanente, informando nome legível e SIAPE. A unidade tem **até 5 dias úteis** para reclamar ao Almoxarifado de alguma desconformidade.",
@@ -279,6 +279,17 @@ window.BASE = [
   detalhes: "Passo a passo resumido (POP PRA/CAD/DIPA/04):\n- O fornecedor agenda a entrega por agendamento@pra.ufpb.br, informando o empenho\n- O Almoxarifado recebe provisoriamente e confere com a nota fiscal e o empenho\n- É feita a conferência técnica; se o bem for complexo, a unidade indica um técnico **em até 5 dias úteis**, ou o bem é considerado conferido\n- O recebimento definitivo é registrado com o atesto da nota fiscal\n- O Almoxarifado abre o processo de pagamento (assunto 037.1) com empenho, nota fiscal, atesto e laudo técnico e envia à DIPA\n- A DIPA cadastra a nota fiscal, tomba, emite o Termo de Responsabilidade e emplaqueta\n- O Almoxarifado agenda a entrega na unidade, conforme a disponibilidade de veículos\n\nContato do Almoxarifado Central: almoxcentral@pra.ufpb.br · (83) 3216-7145.",
   fonte: "POP PRA/CAD/DIPA/04 – Recebimento, cadastro e distribuição por compra nacional",
   relacionadas: ["tombamento", "carga-patrimonial"]
+},
+{
+  id: "nota-fiscal-erro",
+  acoesDosExemplos: true,
+  categoria: "Entrada de bens",
+  titulo: "Nota fiscal com erro ou bem diferente do pedido",
+  exemplos: ["a nota fiscal veio com erro na descrição do bem", "posso atestar a nota fiscal com erro?", "o fornecedor entregou um modelo diferente do que está na nota", "a quantidade da nota não bate com o que chegou", "a nota fiscal está com a descrição errada", "o fornecedor mandou um equipamento de outra marca", "chegou um modelo diferente do que foi comprado"],
+  palavras: ["nota fiscal", "nota", "erro", "errada", "errado", "diferente", "nao bate", "descricao", "carta de correcao", "atestar", "outra marca", "marca diferente", "modelo diferente", "veio errado", "mandou errado"],
+  respostas: ["Se a nota fiscal veio com erro, **não ateste** até corrigir. 🙂||- **Bem diferente do pedido** (modelo, quantidade, características) ou com defeito: o bem deve ser **rejeitado** e o fornecedor **notificado** para regularizar.\n- **Erro só no texto da nota**, com o bem certo: peça a correção ao fornecedor. Na NF-e, erro de texto pode ser corrigido por **Carta de Correção Eletrônica (CC-e)**. Erro de **valor, quantidade ou dados de quem vende ou compra** exige **nova nota**.\n- Avise o **Almoxarifado Central** (ou a DIPA, se o bem foi entregue direto na sua unidade) e junte a correção ao processo.||⚠️ A DIPA tomba o bem com base na nota fiscal, então a descrição precisa bater com o bem."],
+  fonte: "POP PRA/CAD/DIPA/04 e 09; legislação da NF-e (Ajuste SINIEF nº 7/2005)",
+  relacionadas: ["recebimento-compra", "tombamento"]
 },
 {
   id: "importacao",
@@ -320,7 +331,7 @@ window.BASE = [
   id: "bens-paqtcpb",
   categoria: "Entrada de bens",
   titulo: "Bens comprados pela Fundação PaqTcPB",
-  exemplos: ["bens da fundação paqtcpb", "a fundação paqtcpb comprou equipamentos para o laboratório", "a paqtcpb comprou um equipamento para o meu projeto", "como tombar bem comprado pela paqtcpb", "bem comprado pela fundação de apoio", "a nota fiscal está em nome da paqtcpb", "posso usar o equipamento da fundação antes do tombamento", "termo de doação da paqtcpb", "projeto com a fundação acabou e os bens não foram doados", "atesto de recebimento da fundação", "convênio com fundação de apoio bens", "termo de comodato paqtcpb"],
+  exemplos: ["bens da fundação paqtcpb", "a fundação paqtcpb comprou equipamentos para o laboratório", "a paqtcpb comprou um equipamento para o meu projeto", "como tombar bem comprado pela paqtcpb", "bem comprado pela fundação de apoio", "a nota fiscal está em nome da paqtcpb", "posso usar o equipamento da fundação antes do tombamento", "termo de doação da paqtcpb", "projeto com a fundação acabou e os bens não foram doados", "atesto de recebimento da fundação", "convênio com fundação de apoio bens", "termo de comodato paqtcpb", "terminou o convênio com a PaqTcPB, como incorporo os bens", "acabou o projeto da PaqTcPB e os bens ficaram aqui"],
   palavras: ["paqtcpb", "fundacao", "comodato", "convenio", "doacao", "atesto", "instrumento"],
   conceito: "Os bens comprados pela **Fundação PaqTcPB** saem com nota fiscal em nome dela. Durante o convênio, ficam na UFPB por **Termo de Comodato**, registrados como **bem de terceiro**. Só viram patrimônio da UFPB, e só então são tombados, com o **Termo de Doação** emitido no fim do convênio.",
   respostas: [
@@ -410,8 +421,8 @@ window.BASE = [
   id: "acautelamento",
   categoria: "Movimentação",
   titulo: "Acautelar um bem (levar para fora da UFPB)",
-  exemplos: ["como faço para acautelar um bem", "quero acautelar um notebook", "como solicitar acautelamento", "como pedir acautelamento", "posso levar o notebook para casa", "como pegar um bem emprestado", "vou viajar com um equipamento da ufpb", "termo de acautelamento", "como renovar o acautelamento", "como devolver bem acautelado", "posso levar o projetor para um evento fora", "home office com computador da ufpb", "prazo do acautelamento", "o que é acautelamento"],
-  palavras: ["acautelamento", "acautelar", "cautela", "casa", "fora", "viagem", "levar", "renovar", "renovo", "renovacao", "prorrogar", "devolver", "devolucao", "trabalhar em casa", "trabalhar de casa", "home office", "teletrabalho", "remoto", "campo", "pesquisa de campo", "trabalho de campo", "palestra", "evento", "apresentacao", "congresso"],
+  exemplos: ["como faço para acautelar um bem", "quero acautelar um notebook", "como solicitar acautelamento", "como pedir acautelamento", "posso levar o notebook para casa", "como pegar um bem emprestado", "vou viajar com um equipamento da ufpb", "termo de acautelamento", "como renovar o acautelamento", "como devolver bem acautelado", "posso levar o projetor para um evento fora", "home office com computador da ufpb", "prazo do acautelamento", "o que é acautelamento", "estou em teletrabalho, posso levar o computador da UFPB para casa", "vou trabalhar remoto e preciso levar o notebook do setor"],
+  palavras: ["acautelamento", "acautelar", "cautela", "casa", "fora", "viagem", "levar", "renovar", "renovo", "renovacao", "prorrogar", "devolver", "devolucao", "trabalhar em casa", "trabalhar de casa", "home office", "teletrabalho", "remoto", "campo", "pesquisa de campo", "trabalho de campo", "palestra", "evento", "apresentacao", "congresso", "trabalho remoto"],
   conceito: "**Acautelamento** é o empréstimo formal de um bem permanente a um servidor efetivo, por prazo determinado. É o **único caminho regular** para tirar um bem das dependências da UFPB ou para um servidor usá-lo com exclusividade. A cautela só vale depois que o servidor assina o Termo no SIPAC.",
   respostas: [
     "Vamos lá! Para acautelar um bem, o pedido é feito **pela sua unidade** (não pelo próprio servidor), assim:||**1.** Preencha o **formulário de solicitação de acautelamento** com:\n- Nome, SIAPE, função e lotação do servidor que vai ficar com o bem\n- Os bens (descrição e número de tombo)\n- O período da cautela (até **2 anos**) e a data da entrega\n\n**2.** A chefia da unidade assina o formulário.\n\n**3.** Abra um processo no SIPAC (**Tipo:** Solicitação · **Assunto:** 032.01) e envie para a **DIPA (11.01.08.02.07)**.\n\n**4.** A DIPA abre o Termo, e o servidor **assina no SIPAC**: Portal Admin. → Patrimônio Móvel → Acautelamento → Receber Cautela. Só a partir daí o bem pode sair.||⚠️ Só vale para **servidores efetivos** (não para terceirizados, alunos ou estagiários)."
@@ -439,13 +450,25 @@ window.BASE = [
   id: "troca-responsavel",
   categoria: "Responsabilidade",
   titulo: "Troca de chefia ou saída do responsável",
-  exemplos: ["mudou o chefe do setor", "quero trocar o responsável pelos bens", "mudar o responsável da carga", "vou me aposentar e tenho bens na minha carga", "novo diretor assumiu a unidade", "servidor saiu e ficou com o bem", "como passar a carga para outro servidor", "fui removido de setor e os bens estão no meu nome", "servidor desligado com bem", "troca de gestão"],
+  exemplos: ["mudou o chefe do setor", "quero trocar o responsável pelos bens", "mudar o responsável da carga", "vou me aposentar e tenho bens na minha carga", "novo diretor assumiu a unidade", "servidor saiu e ficou com o bem", "como passar a carga para outro servidor", "fui removido de setor e os bens estão no meu nome", "servidor desligado com bem", "troca de gestão", "vou ser removido para outro campus, o que faço com os bens que estão comigo", "o antigo chefe saiu e não quer assinar a passagem da carga"],
   palavras: ["chefe", "aposentadoria", "desligado", "novo", "troca", "passar", "assumiu", "saida", "saindo", "sair", "aposentar", "exoneracao", "redistribuicao", "vou embora", "deixar a universidade", "aposentar+bem", "aposentadoria+bem", "sair+bem"],
   respostas: [
     "Esse é um momento crítico, então faça **antes** da saída:||**1.** Quem sai e quem entra fazem juntos a **conferência dos bens** (inventário de transferência de gestão).\n**2.** Registrem o que não foi localizado ou está danificado.\n**3.** Peçam a transferência da carga para o novo responsável, que assina o **Termo de Responsabilidade** no SIPAC.\n**4.** Se quem sai tiver bens **acautelados**, eles devem ser devolvidos.\n**5.** Quem sai pode então pedir o **Nada Consta**.||Assim, quem sai não responde por fatos posteriores e quem entra não herda pendências escondidas.\n\n⚠️ Nunca deixe bens sob a responsabilidade de um servidor já desligado."
   ],
+  detalhes: "**Comece com antecedência:** o Manual do Inventário recomenda iniciar o inventário de transferência de gestão pelo menos **30 dias antes** da troca, para dar tempo de tratar as pendências.\n**Quem sai não quer assinar:** registre a conferência feita (bens localizados, não localizados e danificados), com a assinatura de quem entra e da chefia, e envie à DIPA, que orienta a formalização da transferência.",
   fonte: "FAQ do Inventário (2026); Cartão-Guia; Manual de Procedimentos Patrimoniais",
   relacionadas: ["nada-consta", "carga-patrimonial"]
+},
+{
+  id: "afastamento-responsavel",
+  acoesDosExemplos: true,
+  categoria: "Responsabilidade",
+  titulo: "Afastamento, licença ou falecimento do responsável",
+  exemplos: ["vou entrar de licença por seis meses, preciso passar minha carga para alguém?", "vou tirar férias, o que faço com os bens que estão comigo", "o servidor responsável está de licença médica", "o bem está registrado no nome de um servidor que faleceu", "o responsável pela carga morreu", "estou em licença maternidade e o notebook da UFPB está comigo"],
+  palavras: ["licenca", "ferias", "afastamento", "afastado", "cedido", "cessao", "faleceu", "falecido", "falecimento", "obito", "licenca medica", "licenca maternidade"],
+  respostas: ["Depende do caso:||- **Férias e afastamentos curtos:** a carga continua com você. Deixe os bens guardados e combine com a chefia quem acompanha o setor na sua ausência.\n- **Licenças longas e cessão** (licença médica, licença-maternidade, cedência): a chefia deve verificar se os bens estão bem guardados. Bens que ficavam com o servidor, como um **notebook de trabalho remoto**, devem ser **devolvidos à unidade** ou ficar **formalizados como acautelamento** durante o afastamento.\n- **Falecimento** de quem tinha a carga: a chefia faz a **conferência dos bens** e pede à DIPA a **transferência da carga** para um novo responsável, registrando o que não for localizado.||⚠️ Nunca deixe bens sob a responsabilidade de quem já se desligou do órgão."],
+  fonte: "Manual de Procedimentos do Inventário Patrimonial (afastamentos e transferência de gestão)",
+  relacionadas: ["troca-responsavel", "acautelamento", "nada-consta"]
 },
 {
   id: "bem-compartilhado",
@@ -488,7 +511,7 @@ window.BASE = [
   id: "responsabilizacao",
   categoria: "Responsabilidade",
   titulo: "Posso ser responsabilizado?",
-  exemplos: ["posso ser punido se o bem sumir", "vou ter que pagar pelo bem", "o servidor responde por bem quebrado", "quando abre sindicância", "tenho medo do inventário", "a falta de inventário gera responsabilização", "quem conduz o tca", "quem paga se o bem for roubado", "vou ter que pagar o equipamento", "vou responder processo pelo bem perdido", "tenho que ressarcir o bem"],
+  exemplos: ["posso ser punido se o bem sumir", "vou ter que pagar pelo bem", "o servidor responde por bem quebrado", "quando abre sindicância", "tenho medo do inventário", "a falta de inventário gera responsabilização", "quem conduz o tca", "quem paga se o bem for roubado", "vou ter que pagar o equipamento", "vou responder processo pelo bem perdido", "tenho que ressarcir o bem", "quem paga o conserto de um bem que quebrou por mau uso", "o bem foi danificado pela empresa de mudança, quem responde", "vou responder por um bem que quebrou por acidente"],
   palavras: ["punido", "punicao", "pagar", "ressarcir", "sindicancia", "pad", "responsabilizado", "culpa", "medo", "prejudicar", "prejudica", "encrenca", "paga", "ressarcimento", "indenizar", "processo administrativo"],
   respostas: [
     "Calma, a responsabilidade **não é automática**. Primeiro se apura o que aconteceu: foi desgaste normal? Houve culpa? Houve dolo? 🙂||Na prática:\n- Dano ou extravio de **pequeno valor**, com servidor identificado, pode ser apurado de forma simples por **TCA** (Termo Circunstanciado Administrativo). Quem conduz é o **gestor de patrimônio local** da unidade\n- Se houver culpa, o servidor **pode** ressarcir: pagando, entregando um bem igual ou superior, ou custeando o conserto. Ninguém pode ser coagido a ressarcir\n- **Maior valor**, indício de dolo ou **furto sem autor identificado** vão para **sindicância ou PAD**\n\nO inventário bem-feito **protege** quem age certo. O risco está na omissão.",
@@ -504,7 +527,7 @@ window.BASE = [
   id: "furto",
   categoria: "Ocorrências",
   titulo: "Furto ou roubo de bem",
-  exemplos: ["roubaram o computador da sala", "furto de equipamento", "levaram o projetor", "fui assaltado com o notebook da ufpb", "arrombaram a sala e levaram bens", "bem furtado o que fazer"],
+  exemplos: ["roubaram o computador da sala", "furto de equipamento", "levaram o projetor", "fui assaltado com o notebook da ufpb", "arrombaram a sala e levaram bens", "bem furtado o que fazer", "preciso registrar boletim de ocorrência quando um bem some", "como dar baixa no SIPAC de um bem que foi furtado"],
   palavras: ["furto", "roubo", "arrombaram", "assalto", "levaram"],
   respostas: [
     "Entendido. Siga estes passos:"
@@ -560,7 +583,7 @@ window.BASE = [
   id: "garantia",
   categoria: "Ocorrências",
   titulo: "Acionar a garantia",
-  exemplos: ["como acionar a garantia", "quem aciona a garantia", "como saber se o bem está na garantia", "posso levar o equipamento na assistência técnica", "preciso da nota fiscal para a garantia", "o fornecedor quer levar o equipamento", "quem fala com o fornecedor da garantia", "equipamento novo com defeito ainda na garantia"],
+  exemplos: ["como acionar a garantia", "quem aciona a garantia", "como saber se o bem está na garantia", "posso levar o equipamento na assistência técnica", "preciso da nota fiscal para a garantia", "o fornecedor quer levar o equipamento", "quem fala com o fornecedor da garantia", "equipamento novo com defeito ainda na garantia", "a empresa que vendeu o computador quer levar ele para consertar na loja dela", "o ar condicionado novo veio com defeito e ainda está na garantia"],
   palavras: ["garantia", "assistencia", "tecnica", "fornecedor", "autorizada", "fabricante", "ainda na garantia", "dentro da garantia", "prazo de garantia"],
   respostas: [
     "Para acionar a garantia:||**1.** Envie à **DIPA** um **ofício** (ou e-mail para divisaodepatrimonio@pra.ufpb.br) com o **número de tombo** e o defeito.\n\n**2.** A DIPA confere se o bem ainda está na garantia e te manda a **nota fiscal** e a **nota de empenho**.\n\n**3.** Com esses documentos, **a sua unidade** abre a ordem de serviço com a assistência do fornecedor ou fabricante. Todo o contato com o fornecedor é feito por vocês.\n\n**4.** Se houver troca de peça ou do equipamento, envie a **nova nota fiscal** à DIPA.||⚠️ O conserto em garantia deve ser feito **nas dependências da UFPB** (Instrução nº 1/2024-PRA-SCP)."
@@ -569,6 +592,18 @@ window.BASE = [
   modelo: "garantia",
   fonte: "POP PRA/CAD/DIPA/14; Instrução nº 1/2024-PRA-SCP",
   relacionadas: ["bem-danificado", "conserto-externo"]
+},
+{
+  id: "garantia-sem-resposta",
+  acoesDosExemplos: true,
+  categoria: "Ocorrências",
+  titulo: "Fornecedor não atende a garantia",
+  exemplos: ["a empresa não respondeu o chamado da garantia", "já acionei a garantia e o fornecedor não aparece", "o fornecedor não deu prazo para atender a garantia", "acionei a garantia e nada aconteceu", "a assistência da garantia não resolve o defeito", "a empresa da garantia está enrolando", "o fornecedor se recusa a cumprir a garantia", "em quanto tempo a empresa tem que atender a garantia"],
+  palavras: ["nao respondeu", "nao responde", "nao deu prazo", "nao aparece", "nao atende", "sem resposta", "sem retorno", "enrolando", "se recusa", "descumpr", "ja acionei", "acionei a garantia"],
+  respostas: ["Se você já acionou a garantia e o fornecedor **não responde, não dá prazo ou não resolve**, faça assim:||**1.** Reúna o histórico: data do chamado, protocolo, e-mails e as respostas (ou a falta delas).\n\n**2.** Cobre o fornecedor **por escrito**, pedindo um prazo para o atendimento, e guarde a comprovação do envio.\n\n**3.** Sem retorno, envie à **DIPA** (divisaodepatrimonio@pra.ufpb.br) o número de tombo e esse histórico. A garantia é uma obrigação do contrato: o fornecedor que não cumpre pode ser **notificado** e responder a **processo de apuração de penalidade**.||⚠️ Enquanto isso, não mande o bem por conta própria para a loja. O conserto em garantia deve ser feito **nas dependências da UFPB** (Instrução nº 1/2024-PRA-SCP)."],
+  detalhes: "Os POPs da DIPA preveem notificar o fornecedor que não cumpre o que foi contratado e, se ele continuar sem atender, abrir processo para apuração da penalidade (POP PRA/CAD/DIPA/04 e 09). As sanções estão na Lei nº 14.133/2021.\nComo referência, o Código de Defesa do Consumidor (art. 18, §1º) dá ao fornecedor até **30 dias** para sanar o defeito do produto.\nSe o equipamento não puder ser consertado, a Instrução nº 1/2024-PRA-SCP recomenda a **troca** por outro de igual marca e modelo, ou equivalente, nunca inferior ao que foi licitado.",
+  fonte: "POP PRA/CAD/DIPA/14; Instrução nº 1/2024-PRA-SCP; POP PRA/CAD/DIPA/04 e 09; Lei nº 14.133/2021",
+  relacionadas: ["garantia", "bem-danificado", "conserto-externo"]
 },
 {
   id: "conserto-externo",
@@ -583,6 +618,17 @@ window.BASE = [
   modelo: "remessa",
   fonte: "Declaração de Remessa de Bem para Conserto e/ou Reparo (DIPA/PRA)",
   relacionadas: ["garantia", "recolhimento"]
+},
+{
+  id: "conserto-sem-retorno",
+  acoesDosExemplos: true,
+  categoria: "Ocorrências",
+  titulo: "A assistência não devolve o bem",
+  exemplos: ["o notebook foi para o conserto externo e a empresa não devolve", "o equipamento está na assistência há meses", "levaram o bem para consertar e não trouxeram de volta", "a oficina não devolve o equipamento", "passou do prazo de retorno do conserto"],
+  palavras: ["nao devolve", "nao devolveu", "nao trouxeram", "nao voltou", "ha meses", "prazo de retorno", "assistencia", "oficina", "conserto"],
+  respostas: ["O bem foi para conserto fora da UFPB e **não voltou** no prazo? Faça assim:||**1.** Confira na **Declaração de Remessa** a data prevista de retorno e o contato da assistência.\n\n**2.** Cobre a assistência **por escrito**, com prazo para devolver ou informar a situação, e guarde a comprovação.\n\n**3.** Sem retorno, comunique a **chefia** e a **DIPA** (divisaodepatrimonio@pra.ufpb.br) com o tombo, a cópia da Declaração de Remessa e o histórico das cobranças.||⚠️ Enquanto estiver fora, o bem continua sob a responsabilidade da sua unidade. Se ele não for devolvido, o caso passa a ser tratado como **bem não localizado**, com apuração."],
+  fonte: "Declaração de Remessa de Bem para Conserto e/ou Reparo (DIPA); Manual de Procedimentos do Inventário Patrimonial",
+  relacionadas: ["conserto-externo", "bem-nao-localizado"]
 },
 {
   id: "etiqueta",
@@ -602,7 +648,7 @@ window.BASE = [
   id: "divergencia-sipac",
   categoria: "Inventário",
   titulo: "SIPAC diferente do que está na sala",
-  exemplos: ["o sipac mostra uma sala diferente", "divergência entre o físico e o sistema", "o bem está em outro local no sistema", "como corrigir a localização no sipac", "dados do bem errados no sipac", "número de série diferente do sipac", "a descrição do bem no sipac está errada", "o cadastro do bem está errado no sistema", "o modelo do bem no sipac não confere", "o sipac diz que o bem está em outra sala", "no sistema a localização do bem está errada"],
+  exemplos: ["o sipac mostra uma sala diferente", "divergência entre o físico e o sistema", "o bem está em outro local no sistema", "como corrigir a localização no sipac", "dados do bem errados no sipac", "número de série diferente do sipac", "a descrição do bem no sipac está errada", "o cadastro do bem está errado no sistema", "o modelo do bem no sipac não confere", "o sipac diz que o bem está em outra sala", "no sistema a localização do bem está errada", "o SIPAC diz que a mesa está na sala 12 mas ela está na sala 15", "no sistema o bem aparece em outra sala"],
   palavras: ["divergencia", "diferente", "corrigir", "errado", "localizacao", "conciliacao", "descricao", "cadastrado errado", "cadastro errado", "localizacao errada", "outra sala no sipac"],
   respostas: [
     "Divergência **não é, por si só, irregularidade**: é algo a verificar. Compare o que está na sala (plaqueta, descrição, número de série e local) com o registro no SIPAC. Depois, **documente a divergência** e peça a correção pelo fluxo patrimonial.||Cada ajuste precisa de base documental: corrigir localização, atualizar responsável, incorporar bem sem tombo, registrar baixa apurada ou desfazer tombamento duplicado. Não é \"acertar o sistema no olho\". 😉"
@@ -616,13 +662,13 @@ window.BASE = [
   id: "recolhimento",
   categoria: "Saída de bens",
   titulo: "Pedir recolhimento de bens inservíveis",
-  exemplos: ["como pedir para a dipa recolher bens", "quero me desfazer de móveis velhos", "como dar baixa em bem quebrado", "tenho cadeiras quebradas no setor", "recolhimento de bens", "como descartar bens da unidade", "quero tirar uns equipamentos velhos da sala", "a dipa busca os bens", "formulário de recolhimento", "como faço o recolhimento", "como devolver um bem que não uso mais", "quero devolver bens para a dipa", "a dipa recolhe equipamento quebrado", "temos vários equipamentos velhos para descartar", "tem muita coisa velha para jogar fora"],
+  exemplos: ["como pedir para a dipa recolher bens", "quero me desfazer de móveis velhos", "como dar baixa em bem quebrado", "tenho cadeiras quebradas no setor", "recolhimento de bens", "como descartar bens da unidade", "quero tirar uns equipamentos velhos da sala", "a dipa busca os bens", "formulário de recolhimento", "como faço o recolhimento", "como devolver um bem que não uso mais", "quero devolver bens para a dipa", "a dipa recolhe equipamento quebrado", "temos vários equipamentos velhos para descartar", "tem muita coisa velha para jogar fora", "quanto tempo demora o recolhimento depois que eu abro o processo"],
   palavras: ["recolhimento", "recolher", "descartar", "velho", "quebrados", "buscar", "retirar", "baixa", "devolver", "devolucao", "nao uso", "sem uso", "livrar", "velhos", "jogar fora", "de volta", "mandar de volta", "devolver para a dipa"],
   conceito: "**Recolhimento** é a retirada de um bem inservível (ocioso, recuperável, antieconômico ou irrecuperável) da unidade para o depósito da DIPA, que depois dá a destinação legal. A unidade **não pode descartar, doar ou vender bens por conta própria**.",
   respostas: [
     "Para pedir que a DIPA recolha os bens, faça assim:||**1.** O **gestor de patrimônio local** lista os bens e classifica cada um: **1**-Ocioso, **2**-Recuperável, **3**-Antieconômico, **4**-Irrecuperável.\n\n**2.** Preencha o **Formulário de Solicitação de Recolhimento** com descrição, estado, tombo (sem ponto) e localização de cada bem, além do contato de quem vai acompanhar. Ele é assinado pelo gestor de patrimônio local e pelo dirigente da unidade.\n\n**3.** Abra um processo no SIPAC (**Tipo:** Solicitação · **Assunto:** 032.3) e envie para a **SCT (11.00.67)**.\n\n**4.** A SCT liga para agendar a retirada. No dia, um servidor da unidade acompanha.||⚠️ Só é recolhido o que estiver no formulário. Bem sem plaqueta: escreva **SEM TOMBAMENTO** e descreva marca e modelo."
   ],
-  detalhes: "Mais dicas:\n- Não use \"bom\" ou \"ruim\" no estado: use só os números de 1 a 4\n- Pode anexar fotos\n- Informe nome, e-mail, ramal e WhatsApp de quem vai acompanhar\n- Junte unidade e subunidades no mesmo pedido, se possível (economiza transporte)\n- A SCT leva em média 1 dia útil para receber o processo; o atendimento segue a ordem de chegada e a disponibilidade de veículos",
+  detalhes: "Mais dicas:\n- Não use \"bom\" ou \"ruim\" no estado: use só os números de 1 a 4\n- Pode anexar fotos\n- Informe nome, e-mail, ramal e WhatsApp de quem vai acompanhar\n- Junte unidade e subunidades no mesmo pedido, se possível (economiza transporte)\n- A SCT leva em média 1 dia útil para receber o processo; o atendimento segue a ordem de chegada e a disponibilidade de veículos\n- **Prazo da retirada:** o POP não fixa um prazo. Depois que o processo chega, a SCT liga para agendar. Para saber o andamento, consulte o processo no SIPAC ou fale com a DIPA.",
   modelo: "recolhimento",
   fonte: "POP PRA/CAD/DIPA/01 – Recolhimento de bens móveis inservíveis",
   relacionadas: ["classificar-bem", "classificacao-inserviveis", "bens-ociosos"]
@@ -643,7 +689,7 @@ window.BASE = [
   id: "desfazimento",
   categoria: "Saída de bens",
   titulo: "Como funciona o desfazimento",
-  exemplos: ["o que é desfazimento de bens", "como funciona o leilão da ufpb", "a ufpb faz leilão", "o que acontece com os bens recolhidos", "a ufpb doa bens inservíveis", "quem decide o destino dos bens", "inutilização de bens"],
+  exemplos: ["o que é desfazimento de bens", "como funciona o leilão da ufpb", "a ufpb faz leilão", "o que acontece com os bens recolhidos", "a ufpb doa bens inservíveis", "quem decide o destino dos bens", "inutilização de bens", "podemos vender a sucata dos móveis quebrados", "a UFPB vende os bens velhos?"],
   palavras: ["desfazimento", "leilao", "alienacao", "inutilizacao", "destino", "destinacao", "acontece", "depois"],
   respostas: [
     "**Desfazimento** é a retirada formal do bem do acervo. Só a DIPA pode conduzir, e sempre com autorização da autoridade competente.||Depois do recolhimento, a destinação segue uma ordem:\n- **Reaproveitamento:** bens ociosos e recuperáveis podem ir para outras unidades ou órgãos\n- **Leilão:** é o método preferencial para venda dos inservíveis\n- **Doação:** para fins de interesse social, a entidades previstas em lei, via chamamento público\n- **Disposição final ambientalmente adequada:** quando não há outra saída\n\nAlienações e doações passam pelo **CONSUNI** e pela **Procuradoria Jurídica**. Por fim, a DIPA dá baixa no SIPAC e no SIAFI."
@@ -653,9 +699,10 @@ window.BASE = [
 },
 {
   id: "doacao-pela-ufpb",
+  acoesDosExemplos: true,
   categoria: "Saída de bens",
   titulo: "Instituição quer receber bens da UFPB",
-  exemplos: ["minha instituição pode receber doação da ufpb", "a prefeitura quer receber bens doados", "como uma ong recebe bens da ufpb", "cooperativa de catadores pode receber", "quero doar bens da minha unidade para uma escola"],
+  exemplos: ["minha instituição pode receber doação da ufpb", "a prefeitura quer receber bens doados", "como uma ong recebe bens da ufpb", "cooperativa de catadores pode receber", "quero doar bens da minha unidade para uma escola", "uma ONG pode receber doação de bens da UFPB", "uma associação quer receber os móveis que não usamos"],
   palavras: ["ong", "prefeitura", "cooperativa", "catadores", "escola", "entidade", "instituicao", "associacao", "municipio", "sem fins lucrativos", "receber cadeiras", "receber computadores", "filantropico", "hospital", "receber+ufpb", "pedir+ufpb"],
   respostas: [
     "A doação de bens inservíveis da UFPB é feita **somente pela DIPA**, por **edital de chamamento público**, com aprovação do CONSUNI. Uma unidade não pode doar bens diretamente.||Pelo **Decreto nº 12.785/2025**, podem receber, para fins de interesse social: estados, DF, municípios e suas autarquias e fundações; organizações da sociedade civil, OS e OSCIP; cooperativas e associações de catadores; fundações; e empreendimentos de economia solidária.\n\nFique de olho nos editais. A instituição pode visitar os lotes mediante agendamento, e o transporte fica por conta de quem recebe."
@@ -730,13 +777,14 @@ window.BASE = [
   id: "apl",
   categoria: "Inventário",
   titulo: "Fui designado APL: o que faço?",
-  exemplos: ["o que é apl", "agente patrimonial local", "fui designado apl o que faço", "quem é o apl da minha unidade", "o inventário é responsabilidade do chefe ou do apl", "preciso fazer o treinamento do inventário", "a capacitação é obrigatória", "preciso de perfil de apl no sipac", "como pedir o perfil de agente patrimonial"],
+  exemplos: ["o que é apl", "agente patrimonial local", "fui designado apl o que faço", "quem é o apl da minha unidade", "o inventário é responsabilidade do chefe ou do apl", "preciso fazer o treinamento do inventário", "a capacitação é obrigatória", "preciso de perfil de apl no sipac", "como pedir o perfil de agente patrimonial", "quem é o APL do meu centro", "como trocar o APL da minha unidade"],
   palavras: ["apl", "agente", "local", "designado", "capacitacao", "treinamento", "perfil", "agente patrimonial"],
   conceito: "O **APL (Agente Patrimonial Local)** é o servidor designado pela unidade para conduzir o levantamento patrimonial. O APL **executa**, e a **chefia responde institucionalmente**: a designação não transfere a responsabilidade do gestor.",
   respostas: [
     "Parabéns pela missão! 😄 Seu roteiro como APL:||**1.** Confira se a portaria de designação foi enviada à DIPA.\n**2.** Faça a **capacitação obrigatória** antes de ir a campo.\n**3.** Confirme que você tem o perfil **Gestor de Patrimônio Local** no SIPAC. Sem ele, você consulta bens mas não cadastra levantamentos. Se não tiver, peça à DIPA por processo eletrônico.\n**4.** Tire do SIPAC a **listagem dos bens** da unidade e monte um roteiro por sala.\n**5.** Faça o levantamento **sala por sala**, lance no SIPAC e abra o processo com o resultado no prazo do Ofício Circular.||Quer dicas de como fazer o levantamento físico?"
   ],
   modelo: "perfilapl",
+  detalhes: "**Quem é o APL da minha unidade?** O APL é designado por **portaria** da direção da unidade, enviada à DIPA. Pergunte à secretaria ou à direção do seu centro, ou à DIPA.\n**Trocar o APL:** a direção emite uma nova portaria e envia à DIPA, que ajusta o perfil de Gestor de Patrimônio Local no SIPAC.",
   fonte: "FAQ do Inventário (2026); Ofício Circular nº 33/2026-PRA",
   relacionadas: ["sipac-levantamento", "levantamento-situacoes", "inventario-2026"]
 },
@@ -756,7 +804,7 @@ window.BASE = [
   id: "sipac-levantamento",
   categoria: "Inventário",
   titulo: "Cadastrar o levantamento no SIPAC (passo a passo)",
-  exemplos: ["como cadastrar o levantamento no sipac", "como lançar os bens no sipac", "fui designado apl como lanço os bens no sipac", "como lanço o inventário no sistema", "passo a passo do levantamento no sipac", "onde lanço o inventário no sipac", "como finalizar o levantamento", "como registrar a sala no sipac", "como usar o leitor de código de barras no sipac", "qual finalidade escolher no levantamento", "comprovante do levantamento"],
+  exemplos: ["como cadastrar o levantamento no sipac", "como lançar os bens no sipac", "fui designado apl como lanço os bens no sipac", "como lanço o inventário no sistema", "passo a passo do levantamento no sipac", "onde lanço o inventário no sipac", "como finalizar o levantamento", "como registrar a sala no sipac", "como usar o leitor de código de barras no sipac", "qual finalidade escolher no levantamento", "comprovante do levantamento", "como faço para cadastrar uma sala nova no SIPAC"],
   palavras: ["cadastrar", "lancar", "lanco", "sipac", "levantamento", "finalizar", "gravar", "localidade", "comprovante", "finalidade", "leitor", "lancei", "registrar no sipac", "cadastrar no sipac", "imprimir", "etiquetas do levantamento", "relatorio do levantamento"],
   respostas: [
     "Cada **sala** é um levantamento no SIPAC. Para cada uma:||**1.** Acesse: SIPAC › Portal Administrativo › Patrimônio › Levantamento Patrimonial › **Cadastrar Levantamento**\n**2.** Em **Finalidade**, escolha **Inventário**. Na descrição, ponha o exercício e o número do processo.\n**3.** Marque **Localidade Vinculada à Unidade** e escolha a sala certa. Confira **antes** do primeiro bem.\n**4.** Lance cada bem pelo número de tombo ou com o leitor de código de barras. Escolha o **estado** (Em uso, Ocioso ou Defeituoso) e clique em **Adicionar Bem**.\n**5.** Clique em **Gravar e Continuar** a cada 20 a 30 bens. A sessão expira e o que não foi gravado se perde.\n**6.** Com a sala completa, clique em **Finalizar Levantamento**, informe a senha e salve o **comprovante em PDF** para o processo.||⚠️ O campo de estado vem marcado **EM USO** por padrão. Se você não mudar, bem quebrado ou parado entra como \"em uso\"."
@@ -844,7 +892,7 @@ window.BASE = [
   id: "conjuntos-componentes",
   categoria: "Entrada de bens",
   titulo: "Kits, conjuntos, peças e upgrades",
-  exemplos: ["como tombar um kit", "bem que é um conjunto de peças", "troquei uma peça do computador", "upgrade de memória precisa tombar", "coloquei um hd novo no computador", "placa trocada entre dois equipamentos", "acessórios do equipamento têm tombo", "protótipo montado no projeto", "bens com peças substituídas", "kit de laboratório desmontável", "posso desmontar um equipamento para usar as peças", "peça nova no computador vira patrimônio", "instalei mais memória no computador"],
+  exemplos: ["como tombar um kit", "bem que é um conjunto de peças", "troquei uma peça do computador", "upgrade de memória precisa tombar", "coloquei um hd novo no computador", "placa trocada entre dois equipamentos", "acessórios do equipamento têm tombo", "protótipo montado no projeto", "bens com peças substituídas", "kit de laboratório desmontável", "posso desmontar um equipamento para usar as peças", "peça nova no computador vira patrimônio", "instalei mais memória no computador", "posso tirar peças de um computador quebrado para consertar outro"],
   palavras: ["kit", "kits", "conjunto", "conjuntos", "peca", "pecas", "componente", "componentes", "upgrade", "acessorio", "acessorios", "prototipo", "desmontar", "swap", "placa", "memoria", "hd"],
   respostas: [
     "Regras práticas para conjuntos e componentes:||- **Kit ou conjunto** que funciona como um bem só: recebe **um único tombamento**, mas **todas as partes são emplaquetadas**. Quando a etiqueta é impossível em cada item, o tombamento é por agrupamento\n- **Peça, módulo ou upgrade** (memória, HD, placa) colocado num bem já tombado **não gera tombo novo**. Se aumentar a vida útil ou a capacidade, a DIPA agrega o valor ao bem existente. Mande a nota fiscal da peça à DIPA\n- **Troca de peças entre equipamentos** ou **desmontagem para aproveitar peças:** não faça por conta própria. O cadastro deixa de corresponder ao bem físico. Comunique a DIPA antes\n- **Protótipo montado no projeto:** é registrado com um relatório descritivo do coordenador e as notas dos componentes; o valor é a soma dos componentes permanentes\n- **Acessórios e materiais de reposição** (cabos, reagentes, vidraria) são material de consumo e não são tombados"
@@ -1170,7 +1218,7 @@ window.BASE = [
   id: "plaqueta-encontrada",
   categoria: "Ocorrências",
   titulo: "Achei uma plaqueta solta",
-  exemplos: ["encontrei uma plaqueta solta", "achei uma etiqueta de patrimônio no chão", "achei uma placa com número de tombo o que faço", "tem uma plaqueta sem o bem", "encontrei placas de patrimônio numa gaveta", "encontrei uma etiqueta de patrimônio jogada", "achei uma plaqueta no chão da sala"],
+  exemplos: ["encontrei uma plaqueta solta", "achei uma etiqueta de patrimônio no chão", "achei uma placa com número de tombo o que faço", "tem uma plaqueta sem o bem", "encontrei placas de patrimônio numa gaveta", "encontrei uma etiqueta de patrimônio jogada", "achei uma plaqueta no chão da sala", "achei uma plaqueta jogada no corredor", "encontrei uma plaqueta caída no chão sem o bem"],
   palavras: ["solta", "plaqueta solta", "etiqueta solta", "jogada", "chao", "no lixo", "soltas", "solta+plaqueta"],
   respostas: [
     "**Não jogue a plaqueta fora**, porque ela é a identidade de um bem. Faça assim:||1. Anote o **número** da plaqueta e **onde ela estava**.\n2. Se você tem acesso ao SIPAC, consulte o número para descobrir **qual é o bem** e **de qual unidade**.\n3. Procure o bem por perto. Se encontrar, **guarde a plaqueta** com o pedido de reposição e comunique a DIPA.\n4. Se o bem não aparecer, **entregue a plaqueta à DIPA** ou envie o número por e-mail (**divisaodepatrimonio@pra.ufpb.br**). Plaqueta solta pode indicar um bem descartado ou desaparecido."
@@ -1194,7 +1242,7 @@ window.BASE = [
   id: "almoxarifado",
   categoria: "Atendimento",
   titulo: "Material de consumo e almoxarifado",
-  exemplos: ["como pedir material de consumo", "como solicitar papel e toner", "falar com o almoxarifado", "contato do almoxarifado", "onde peço material de escritório", "a dipa entrega material de limpeza", "requisição de material", "como pedir material no sipac", "acabou o material de limpeza onde peço", "faltou papel no setor"],
+  exemplos: ["como pedir material de consumo", "como solicitar papel e toner", "falar com o almoxarifado", "contato do almoxarifado", "onde peço material de escritório", "a dipa entrega material de limpeza", "requisição de material", "como pedir material no sipac", "acabou o material de limpeza onde peço", "faltou papel no setor", "como pedir material de expediente", "pedir papel, caneta e toner para o setor"],
   palavras: ["almoxarifado", "almox", "requisicao", "requisitar", "suprimento", "material de limpeza", "material de escritorio", "acabou", "faltou", "papel", "toner", "caneta", "grampo", "clipe", "cartucho", "copo", "copos", "descartavel", "descartaveis", "cafe", "acucar", "agua mineral", "guardanapo"],
   respostas: [
     "**Material de consumo** (papel, toner, caneta, material de limpeza etc.) **não é com a DIPA**: é com o **Almoxarifado Central**.||- **Contato:** __ALMOX__\n- **Como pedir:** em geral pela **requisição de material no SIPAC**, feita pelo servidor autorizado da sua unidade.||A DIPA cuida só dos **bens permanentes**, os que são tombados. Na dúvida se um item é consumo ou permanente, me diga o nome dele."
@@ -1606,6 +1654,10 @@ window.CLASSIFICADOR = [
    (Perguntas de conceito, como "o que é...", e pedidos de contato são respondidos direto.)
    ===================================================================== */
 window.DEMANDAS = {
+  "afastamento-responsavel": "saber o que fazer com a carga no **afastamento, licença ou falecimento** do responsável",
+  "nota-fiscal-erro": "resolver uma **nota fiscal com erro** ou bem diferente do pedido",
+  "conserto-sem-retorno": "reaver um bem que **não voltou do conserto**",
+  "garantia-sem-resposta": "resolver um **fornecedor que não atende a garantia**",
   "status-processo": "acompanhar o andamento de um **processo** enviado à DIPA",
   "bem-permanente-consumo": "saber se um item é **material permanente ou de consumo**",
   "tombamento": "**tombar (registrar) um bem** no patrimônio da UFPB",
@@ -1806,6 +1858,15 @@ window.NORMAS_ANTIGAS = [
    Ao criar um assunto novo, acrescente 2 ou 3 perguntas aqui.
    ===================================================================== */
 window.TESTES = [
+  ["o fornecedor da garantia não responde meus e-mails", "garantia-sem-resposta"],
+  ["a assistência técnica está com o projetor há três meses e não devolve", "conserto-sem-retorno"],
+  ["a nota fiscal do computador veio com o modelo errado", "nota-fiscal-erro"],
+  ["vou ficar afastado em licença médica, e os bens da minha carga?", "afastamento-responsavel"],
+  ["achei uma plaqueta solta no chão do corredor", "plaqueta-encontrada"],
+  ["preciso pedir toner e papel para o setor", "almoxarifado"],
+  ["quero levar o notebook para casa porque estou em teletrabalho", "acautelamento"],
+  ["uma associação de moradores pode receber nossos móveis velhos?", "doacao-pela-ufpb"],
+
   ["meu computador foi roubado na sala", "furto"],
   ["roubaram meu notebook da ufpb no ônibus", "furto"],
   ["o notebook sumiu e não sei onde está", "bem-nao-localizado"],

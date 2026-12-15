@@ -2,6 +2,13 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – lacunas mapeadas e preenchidas
+- Bateria de 91 perguntas realistas + 30 frases novas (testes/bateria-lacunas.json) para medir onde o AGP errava ou não tinha resposta.
+- **4 assuntos novos**, com base nos POPs, no Manual do Inventário e na legislação: fornecedor não atende a garantia; assistência não devolve o bem; nota fiscal com erro ou bem diferente do pedido; afastamento, licença ou falecimento do responsável.
+- **Detalhes novos** em troca de responsável (30 dias de antecedência; quem sai não assina), APL (quem é / como trocar) e recolhimento (prazo da retirada).
+- **Novos jeitos de perguntar** em 16 assuntos que o motor confundia (ex.: "material de expediente" ia para carga; "boletim de ocorrência" ia para tombamento).
+- Resultado: na bateria, acerto direto de 68% → 96%; em frases novas, 70% direto + 20% com a opção certa entre as sugeridas.
+
 ## dezembro/2026 – atenção à mudança de rumo
 - No meio de um formulário, "vamos para outra demanda", "outro assunto", "mudar de assunto", "próxima pergunta" e semelhantes são entendidos como mudança de rumo: o AGP pergunta se pode pausar (o preenchido fica guardado) e segue com a nova demanda.
 - Resposta de campo que na verdade é um pedido novo ("preciso dar baixa de umas cadeiras…", "quero transferir…") também é percebida.

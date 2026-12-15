@@ -453,7 +453,8 @@ const TOPICOS = new Set(["documentos-processo","veiculos","semoventes","livros-a
 const incompativel = (id, acoes) => acoes.length && !TOPICOS.has(id) && !acoes.some(k => ACOES[k].ids.includes(id));
 // assuntos criados ou editados no editor: são compatíveis com as ações que aparecem nos próprios exemplos
 function registrarAcoesDosAjustes(){
-  BASE.filter(i => i._ajuste).forEach(i => (i.exemplos || []).forEach(e => acoesDe(normalizar(e)).forEach(k => { if (!ACOES[k].ids.includes(i.id)) ACOES[k].ids.push(i.id); })));
+  // assuntos novos ou ajustados: os verbos dos próprios exemplos definem com quais ações eles combinam
+  BASE.filter(i => i._ajuste || i.acoesDosExemplos).forEach(i => (i.exemplos || []).forEach(e => acoesDe(normalizar(e)).forEach(k => { if (!ACOES[k].ids.includes(i.id)) ACOES[k].ids.push(i.id); })));
 }
 // palavras que não dizem a demanda: lugares, números e verbos vagos
 const NEUTRAS = new Set(["sala","salas","bloco","predio","laboratorio","lab","coordenacao","departamento","centro","secretaria","corredor","auditorio","copa","campus","andar","nosso","nossa","nossos","nossas","meu","minha","esse","essa","aquele","aquela","mexer","resolver","ver","olhar","fazer","quero","queria","preciso","gostaria","sobre","respeito","questao","situacao","caso","nuns","numas","uns","umas","alguns","algumas","umas","dos","das","esses","essas"].map(w => canon(radical(w))));

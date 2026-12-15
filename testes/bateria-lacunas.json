@@ -1,0 +1,491 @@
+{
+ "descricao": "Bateria de perguntas realistas usada para medir lacunas (dez/2026). 'esperado' = assunto certo. 'holdout' = frases novas, não usadas para ajustar a base.",
+ "bateria": [
+  {
+   "pergunta": "bom dia, chegou uma remessa de cadeiras que compramos, o que preciso fazer para elas entrarem no patrimônio?",
+   "esperado": "recebimento-compra"
+  },
+  {
+   "pergunta": "o professor vai se aposentar e tem vários equipamentos no nome dele, como fica?",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "assumi a chefia do departamento agora, preciso assinar alguma coisa do patrimônio?",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "quero mandar três computadores velhos de volta pra DIPA porque não usamos mais",
+   "esperado": "recolhimento"
+  },
+  {
+   "pergunta": "como faço para levar o projetor para um evento fora da universidade semana que vem",
+   "esperado": "acautelamento"
+  },
+  {
+   "pergunta": "a impressora do setor quebrou e não tem conserto, o que eu faço com ela",
+   "esperado": "bem-danificado"
+  },
+  {
+   "pergunta": "roubaram o notebook do laboratório durante o fim de semana",
+   "esperado": "furto"
+  },
+  {
+   "pergunta": "fizemos o levantamento e faltou um monitor que não achamos em lugar nenhum",
+   "esperado": "bem-nao-localizado"
+  },
+  {
+   "pergunta": "a plaqueta do armário descolou e sumiu",
+   "esperado": "etiqueta"
+  },
+  {
+   "pergunta": "o SIPAC diz que a mesa está na sala 12 mas ela está na sala 15",
+   "esperado": "divergencia-sipac"
+  },
+  {
+   "pergunta": "quero passar uns computadores para o departamento de química",
+   "esperado": "transferencia"
+  },
+  {
+   "pergunta": "recebemos uma doação de uma empresa, são microscópios, como regularizar",
+   "esperado": "doacao-recebida"
+  },
+  {
+   "pergunta": "uma escola municipal pediu nossos computadores antigos, a UFPB pode doar?",
+   "esperado": "doacao-pela-ufpb"
+  },
+  {
+   "pergunta": "fui nomeado agente patrimonial local, quais são minhas atribuições",
+   "esperado": "apl"
+  },
+  {
+   "pergunta": "qual o prazo do inventário deste ano?",
+   "esperado": "inventario-2026"
+  },
+  {
+   "pergunta": "como lanço no sipac o levantamento que fiz",
+   "esperado": "sipac-levantamento"
+  },
+  {
+   "pergunta": "lancei o bem na sala errada no levantamento do sipac, como corrijo",
+   "esperado": "levantamento-erros"
+  },
+  {
+   "pergunta": "preciso de um nada consta para minha redistribuição",
+   "esperado": "nada-consta"
+  },
+  {
+   "pergunta": "o que é TCA e quanto custa",
+   "esperado": "tca"
+  },
+  {
+   "pergunta": "vou responder por um bem que quebrou por acidente?",
+   "esperado": "responsabilizacao"
+  },
+  {
+   "pergunta": "a empresa que vendeu o computador quer levar ele para consertar na loja dela",
+   "esperado": "garantia"
+  },
+  {
+   "pergunta": "o ar condicionado novo veio com defeito e ainda está na garantia",
+   "esperado": "garantia"
+  },
+  {
+   "pergunta": "o que eu faço com os HDs antes de devolver os computadores",
+   "esperado": "dados-sanitizacao"
+  },
+  {
+   "pergunta": "posso usar o notebook da universidade em casa pro meu trabalho pessoal",
+   "esperado": "uso-pessoal"
+  },
+  {
+   "pergunta": "estagiário pode ficar responsável por equipamento?",
+   "esperado": "uso-terceirizados"
+  },
+  {
+   "pergunta": "como consulto quais bens estão na carga da minha unidade",
+   "esperado": "consultar-carga"
+  },
+  {
+   "pergunta": "o que é bem permanente e o que é material de consumo",
+   "esperado": "bem-permanente-consumo"
+  },
+  {
+   "pergunta": "compramos licenças de software, precisa tombar?",
+   "esperado": "software-intangivel"
+  },
+  {
+   "pergunta": "livros comprados para a biblioteca precisam de plaqueta?",
+   "esperado": "livros-acervo"
+  },
+  {
+   "pergunta": "achei uma plaqueta jogada no corredor",
+   "esperado": "plaqueta-encontrada"
+  },
+  {
+   "pergunta": "tem uma cadeira de outro departamento aqui na nossa sala",
+   "esperado": "bem-de-outra-unidade"
+  },
+  {
+   "pergunta": "o mesmo bem aparece com dois números de tombamento",
+   "esperado": "tombamento-duplicado"
+  },
+  {
+   "pergunta": "vamos mudar todo o setor para o prédio novo",
+   "esperado": "mudanca-predio"
+  },
+  {
+   "pergunta": "quero trocar as cadeiras velhas por novas",
+   "esperado": "trocar-movel-velho"
+  },
+  {
+   "pergunta": "preciso de um computador novo para o setor",
+   "esperado": "solicitar-compra"
+  },
+  {
+   "pergunta": "como pedir material de expediente",
+   "esperado": "almoxarifado"
+  },
+  {
+   "pergunta": "a CGU vai fazer auditoria nos bens, o que devo preparar",
+   "esperado": "auditoria"
+  },
+  {
+   "pergunta": "como participar do leilão de veículos da UFPB",
+   "esperado": "leilao-cidadao"
+  },
+  {
+   "pergunta": "a prefeitura está cobrando IPTU de um imóvel da UFPB",
+   "esperado": "iptu-imovel"
+  },
+  {
+   "pergunta": "uma empresa emprestou um equipamento para o nosso laboratório",
+   "esperado": "comodato-terceiros"
+  },
+  {
+   "pergunta": "o equipamento do projeto de pesquisa foi comprado com recurso do CNPq, como fica",
+   "esperado": "bens-projeto"
+  },
+  {
+   "pergunta": "terminou o convênio com a PaqTcPB, como incorporo os bens",
+   "esperado": "bens-paqtcpb"
+  },
+  {
+   "pergunta": "a obra do bloco novo terminou, como registra o imóvel",
+   "esperado": "imoveis"
+  },
+  {
+   "pergunta": "comprei um equipamento importado, a nota é em dólar",
+   "esperado": "importacao"
+  },
+  {
+   "pergunta": "tem bens parados no depósito que podem ser aproveitados por outro setor?",
+   "esperado": "bens-ociosos"
+  },
+  {
+   "pergunta": "quero emprestar uma mesa para outro órgão público por seis meses",
+   "esperado": "emprestimo-unidade"
+  },
+  {
+   "pergunta": "os cavalos da fazenda escola precisam de tombamento?",
+   "esperado": "semoventes"
+  },
+  {
+   "pergunta": "temos um quadro antigo de valor histórico na reitoria",
+   "esperado": "valor-historico"
+  },
+  {
+   "pergunta": "o carro oficial bateu, e agora",
+   "esperado": "veiculos"
+  },
+  {
+   "pergunta": "posso me recusar a assinar o termo de responsabilidade?",
+   "esperado": "obrigacoes-recusa"
+  },
+  {
+   "pergunta": "um equipamento do laboratório está vazando produto químico",
+   "esperado": "bem-perigoso"
+  },
+  {
+   "pergunta": "como funciona a depreciação dos bens",
+   "esperado": "depreciacao"
+  },
+  {
+   "pergunta": "qual o telefone da DIPA",
+   "esperado": "contato"
+  },
+  {
+   "pergunta": "encontrei uma cadeira da UFPB jogada no lixo",
+   "esperado": "bem-no-lixo"
+  },
+  {
+   "pergunta": "o armário embutido na parede é patrimoniado?",
+   "esperado": "mobiliario-instalado"
+  },
+  {
+   "pergunta": "a impressora é usada por vários setores, quem é o responsável",
+   "esperado": "bem-compartilhado"
+  },
+  {
+   "pergunta": "trouxe meu frigobar particular para a sala, preciso declarar?",
+   "esperado": "bem-particular"
+  },
+  {
+   "pergunta": "quais são os tipos de inventário",
+   "esperado": "tipos-inventario"
+  },
+  {
+   "pergunta": "o kit do laboratório tem várias peças, tombo cada uma?",
+   "esperado": "conjuntos-componentes"
+  },
+  {
+   "pergunta": "a empresa não respondeu o chamado da garantia, o que eu faço",
+   "esperado": "garantia"
+  },
+  {
+   "pergunta": "já acionei a garantia faz um mês e o fornecedor não aparece",
+   "esperado": "garantia"
+  },
+  {
+   "pergunta": "o notebook foi para o conserto externo há meses e a empresa não devolve",
+   "esperado": "conserto-externo"
+  },
+  {
+   "pergunta": "a nota fiscal veio com erro na descrição do bem, posso atestar assim?",
+   "esperado": "recebimento-compra"
+  },
+  {
+   "pergunta": "o fornecedor entregou um modelo diferente do que está na nota",
+   "esperado": "recebimento-compra"
+  },
+  {
+   "pergunta": "por quanto tempo posso deixar um bem acautelado? dá para renovar?",
+   "esperado": "acautelamento"
+  },
+  {
+   "pergunta": "estou em teletrabalho, posso levar o computador da UFPB para casa?",
+   "esperado": "acautelamento"
+  },
+  {
+   "pergunta": "vou entrar de licença por seis meses, preciso passar minha carga para alguém?",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "vou ser removido para outro campus, o que faço com os bens que estão comigo",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "o antigo chefe saiu e não quer assinar a passagem da carga",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "quem paga o conserto de um bem que quebrou por mau uso",
+   "esperado": "responsabilizacao"
+  },
+  {
+   "pergunta": "se eu perder um bem, quanto vou ter que pagar?",
+   "esperado": "responsabilizacao"
+  },
+  {
+   "pergunta": "podemos vender a sucata dos móveis quebrados?",
+   "esperado": "desfazimento"
+  },
+  {
+   "pergunta": "uma ONG pode receber doação de bens da UFPB?",
+   "esperado": "doacao-pela-ufpb"
+  },
+  {
+   "pergunta": "o bem foi danificado pela empresa de mudança, quem responde?",
+   "esperado": "responsabilizacao"
+  },
+  {
+   "pergunta": "posso pintar ou reformar um móvel patrimoniado?",
+   "esperado": "bem-danificado"
+  },
+  {
+   "pergunta": "posso tirar peças de um computador quebrado para consertar outro?",
+   "esperado": "conjuntos-componentes"
+  },
+  {
+   "pergunta": "quem é o APL do meu centro?",
+   "esperado": "apl"
+  },
+  {
+   "pergunta": "como trocar o APL da minha unidade",
+   "esperado": "apl"
+  },
+  {
+   "pergunta": "o que acontece se a unidade não fizer o inventário no prazo",
+   "esperado": "inventario-2026"
+  },
+  {
+   "pergunta": "preciso da declaração de remessa para levar o bem ao conserto",
+   "esperado": "conserto-externo"
+  },
+  {
+   "pergunta": "encontrei um bem sem plaqueta numa área comum, posso ficar com ele para o setor?",
+   "esperado": "bem-sem-plaqueta"
+  },
+  {
+   "pergunta": "posso doar os bens do meu projeto para a escola parceira quando o projeto acabar?",
+   "esperado": "bens-projeto"
+  },
+  {
+   "pergunta": "quanto tempo demora o recolhimento depois que eu abro o processo",
+   "esperado": "recolhimento"
+  },
+  {
+   "pergunta": "a DIPA vem buscar os bens ou a gente tem que levar?",
+   "esperado": "recolhimento"
+  },
+  {
+   "pergunta": "como dar baixa no SIPAC de um bem que foi furtado",
+   "esperado": "furto"
+  },
+  {
+   "pergunta": "preciso registrar boletim de ocorrência quando um bem some?",
+   "esperado": "furto"
+  },
+  {
+   "pergunta": "quanto tempo a DIPA leva para tombar depois que o bem chega",
+   "esperado": "recebimento-compra"
+  },
+  {
+   "pergunta": "o computador está lento e velho, posso pedir troca?",
+   "esperado": "trocar-movel-velho"
+  },
+  {
+   "pergunta": "como faço para cadastrar uma sala nova no SIPAC",
+   "esperado": "sipac"
+  },
+  {
+   "pergunta": "o bem está registrado no nome de um servidor que já morreu",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "posso emprestar o projetor para um aluno apresentar o TCC em casa?",
+   "esperado": "uso-terceirizados"
+  }
+ ],
+ "holdout": [
+  {
+   "pergunta": "liguei várias vezes para a empresa da garantia e ninguém atende",
+   "esperado": "garantia-sem-resposta"
+  },
+  {
+   "pergunta": "o fornecedor sumiu depois que abri o chamado de garantia do monitor",
+   "esperado": "garantia-sem-resposta"
+  },
+  {
+   "pergunta": "a loja diz que a garantia não cobre mas o defeito é de fábrica, o que faço?",
+   "esperado": "garantia-sem-resposta"
+  },
+  {
+   "pergunta": "mandamos a impressora para a assistência e já faz 90 dias que não volta",
+   "esperado": "conserto-sem-retorno"
+  },
+  {
+   "pergunta": "a oficina terceirizada está segurando nosso equipamento",
+   "esperado": "conserto-sem-retorno"
+  },
+  {
+   "pergunta": "a descrição da nota está diferente do equipamento que chegou",
+   "esperado": "nota-fiscal-erro"
+  },
+  {
+   "pergunta": "chegaram 8 cadeiras mas a nota fala em 10",
+   "esperado": "nota-fiscal-erro"
+  },
+  {
+   "pergunta": "o fornecedor mandou um notebook de outra marca",
+   "esperado": "nota-fiscal-erro"
+  },
+  {
+   "pergunta": "vou tirar licença para capacitação, preciso devolver os bens?",
+   "esperado": "afastamento-responsavel"
+  },
+  {
+   "pergunta": "a servidora que tinha a carga do laboratório faleceu, como regularizar",
+   "esperado": "afastamento-responsavel"
+  },
+  {
+   "pergunta": "estou de licença maternidade com o notebook da UFPB em casa",
+   "esperado": "afastamento-responsavel"
+  },
+  {
+   "pergunta": "na planilha do SIPAC o computador está no almoxarifado mas está na minha sala",
+   "esperado": "divergencia-sipac"
+  },
+  {
+   "pergunta": "encontraram uma etiqueta de patrimônio solta embaixo da mesa",
+   "esperado": "plaqueta-encontrada"
+  },
+  {
+   "pergunta": "onde peço resma de papel e cartucho",
+   "esperado": "almoxarifado"
+  },
+  {
+   "pergunta": "acabou o projeto com a PaqTcPB, e os equipamentos?",
+   "esperado": "bens-paqtcpb"
+  },
+  {
+   "pergunta": "um aluno derrubou o microscópio, quem paga?",
+   "esperado": "responsabilizacao"
+  },
+  {
+   "pergunta": "a universidade vende os carros velhos?",
+   "esperado": "desfazimento"
+  },
+  {
+   "pergunta": "uma cooperativa de catadores pode ficar com nossa sucata?",
+   "esperado": "doacao-pela-ufpb"
+  },
+  {
+   "pergunta": "preciso fazer BO se o projetor sumiu da sala?",
+   "esperado": "furto"
+  },
+  {
+   "pergunta": "em quantos dias o bem novo recebe plaqueta?",
+   "esperado": "recebimento-compra"
+  },
+  {
+   "pergunta": "já abri o processo de recolhimento, quando vão buscar?",
+   "esperado": "recolhimento"
+  },
+  {
+   "pergunta": "posso usar a memória de um PC velho em outro?",
+   "esperado": "conjuntos-componentes"
+  },
+  {
+   "pergunta": "trabalho remoto: posso levar o monitor do setor para casa?",
+   "esperado": "acautelamento"
+  },
+  {
+   "pergunta": "vou ser redistribuído para outra universidade, e minha carga?",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "o chefe anterior se recusa a fazer a passagem de carga",
+   "esperado": "troca-responsavel"
+  },
+  {
+   "pergunta": "como cadastrar uma nova localidade no SIPAC para o levantamento",
+   "esperado": "sipac-levantamento"
+  },
+  {
+   "pergunta": "quem é o agente patrimonial do CCEN?",
+   "esperado": "apl"
+  },
+  {
+   "pergunta": "preciso substituir o agente patrimonial da unidade",
+   "esperado": "apl"
+  },
+  {
+   "pergunta": "o ar condicionado comprado mês passado já parou, está na garantia",
+   "esperado": "garantia"
+  },
+  {
+   "pergunta": "posso consertar o projetor numa loja de fora?",
+   "esperado": "conserto-externo"
+  }
+ ]
+}
