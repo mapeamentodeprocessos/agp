@@ -9,7 +9,7 @@ Estas regras orientam o comportamento do AGP. Elas foram adaptadas destes pacote
 3. **Perguntar quando faltar informação.** Se a pessoa citou só o objeto, ou se a mensagem cabe em mais de uma demanda, o AGP pergunta em vez de supor.
 4. **Sem cardápio antes da demanda.** Botões de sugestão (quebra-gelos) só aparecem depois que a demanda foi entendida e confirmada.
 5. **Não oferecer o que não foi pedido.** Depois da resposta, o AGP não sugere alternativas a uma demanda que a pessoa já definiu.
-6. **Encaminhar para a equipe após 3 tentativas sem solução.** O encaminhamento oferece telefone, e-mail, atendimento presencial e um e-mail já preenchido.
+6. **Encaminhar para a equipe após 2 tentativas sem solução.** A área patrimonial muda com frequência (normas e procedimentos), então, se a segunda tentativa não resolver, o AGP indica a DIPA. O encaminhamento oferece telefone, e-mail, atendimento presencial e um e-mail já preenchido.
 
 Perguntas de conceito ("o que é tombamento?") e pedidos de contato são respondidos direto, porque a própria pergunta já define a demanda.
 
@@ -46,7 +46,7 @@ O jeito recomendado é o **editor** (`editor.html`). Ele aplica estas regras aut
 | **knowledge-gap-detection** | No encaminhamento, o AGP diz com clareza que o caso **pode não estar coberto pela base**, em vez de arriscar uma orientação. |
 | **feedback-analysis**, **continuous-improvement**, **dashboard-generation**, **performance-monitoring** | A planilha ganhou a aba **Resumo** (menu "AGP → Atualizar resumo"). Ela mostra as conversas, a taxa de acerto na interpretação (demandas confirmadas contra recusadas), a satisfação 👍/👎, os assuntos mais procurados, onde o AGP entendeu errado, as perguntas não resolvidas, os itens desconhecidos no classificador e os formulários gerados. |
 | **institutional-memory** | O arquivo `CHANGELOG.md` registra o histórico de versões da base, junto com a `versaoBase` do rodapé. |
-| **intent-classification**, **natural-language-understanding**, **clarification-management**, **contextual-response**, **conversation-management** | Já implementadas: ações da demanda, confirmação, perguntas mínimas, contexto da conversa e encaminhamento após 3 tentativas. |
+| **intent-classification**, **natural-language-understanding**, **clarification-management**, **contextual-response**, **conversation-management** | Já implementadas: ações da demanda, confirmação, perguntas mínimas, contexto da conversa e encaminhamento após 2 tentativas. |
 | **official-letter**, **official-email**, **document-generation** | Já implementadas: formulários e ofícios gerados com os dados que a pessoa informou, sempre como **minuta**. |
 | **prompt-injection-defense**, **agent-orchestration**, **autonomous-agent**, **api-integration**, **ocr/pdf/document-extraction**, **asset-photo-recognition**, **duplicate-asset-detection**, **predictive-analysis** etc. | **Não se aplicam ao AGP atual**, porque não há IA nem integração. O AGP não executa instruções vindas de texto: tudo o que ele diz está escrito na base. Ficam para uma versão futura com IA ou integração institucional. |
 

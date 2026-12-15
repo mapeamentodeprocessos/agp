@@ -745,7 +745,7 @@ async function confirmarAssunto(item, origem){
         if ((E.viaIA === item.id || E.houveRecusa) && !E.refutados.has(item.id)) ensinar(origem, item.id, E.viaIA === item.id ? "ia" : "recusa");
         E.viaIA = null; E.houveRecusa = false; E.ultimaConfirmacao = null;
         return responderIntencao(item, { origem, confirmado:true }); } },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); desensinar(origem, item.id); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro","errado"], acao:async ()=>{ registrar("demanda_recusada", { assunto:item.id }); desensinar(origem, item.id); E.refutados.add(item.id); E.houveRecusa = true; E.viaIA = null; E.ultimaConfirmacao = null; if (await iaDepoisDaRecusa(origem)) return; return pedirOutrasPalavras("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer " + d + ". **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
@@ -1551,14 +1551,14 @@ async function responder(texto){
       // pouca certeza: confirma o assunto antes de responder
       E.pendente = { id:"confirma-assunto", opcoes:[
         { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","e isso","correto"], acao:()=>{ ensinar(texto, top.item.id, E.houveRecusa ? "recusa" : "opcao"); E.houveRecusa = false; return responderIntencao(top.item,{comoClique:true, conceitual}); } },
-        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); E.houveRecusa = true; registrar("demanda_recusada", { assunto:top.item.id }); desensinar(texto, top.item.id); if (await iaDepoisDaRecusa(texto)) return; return falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
+        { rotulo:"Não, é outra coisa", termos:["nao","n","outra","outro"], acao:async ()=>{ E.refutados.add(top.item.id); E.houveRecusa = true; registrar("demanda_recusada", { assunto:top.item.id }); desensinar(texto, top.item.id); if (await iaDepoisDaRecusa(texto)) return; return pedirOutrasPalavras("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa fazer**. 🙂"); } } ]};
       await falar("Quero ter certeza antes de responder: sua dúvida é sobre **" + top.item.titulo.replace(/\?$/,"") + "**?");
       chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
       return;
     }
     await falar(sorteio(["Só pra eu não te responder errado: você quer saber sobre qual destes?", "Acho que entendi, mas quero confirmar. É sobre algum destes assuntos?", "Hmm, pode ser mais de uma coisa. Qual destas é a sua dúvida?"]));
     chips(opcoes.map(x=>({ texto:x.item.titulo, acao:()=>{ balao("user",esc(x.item.titulo)); ensinar(texto, x.item.id, "opcao"); responderIntencao(x.item,{comoClique:true, conceitual}); } }))
-      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); E.houveRecusa = true; registrar("demanda_recusada", { assunto:"opcoes" }); iaDepoisDaRecusa(texto).then(ok => { if (!ok) falar("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); }); } }]));
+      .concat([{ texto:"Nenhuma destas", acao:()=>{ balao("user","Nenhuma destas"); opcoes.forEach(x => E.refutados.add(x.item.id)); E.houveRecusa = true; registrar("demanda_recusada", { assunto:"opcoes" }); iaDepoisDaRecusa(texto).then(ok => { if (!ok) pedirOutrasPalavras("Tudo bem! Me conta com outras palavras **o que aconteceu** ou **o que você precisa**, que eu procuro outro caminho. 🙂"); }); } }]));
     return;
   }
   // situação específica sem orientação exata: regra geral
@@ -1612,9 +1612,15 @@ function avaliacao(assunto, aoAprovar){
   $chat.appendChild(d); rolar();
 }
 
-/* ---------- encaminhamento após 3 tentativas sem solução ---------- */
-const LIMITE_TENTATIVAS = 3;
+/* ---------- encaminhamento após 2 tentativas sem solução ---------- */
+// a área patrimonial muda o tempo todo (normas, procedimentos): na dúvida, a DIPA confirma
+const LIMITE_TENTATIVAS = 2;
 function resolvido(){ E.semSolucao = 0; E.duvidas = []; }
+// cada pedido de "outras palavras" conta como tentativa: na 2ª sem solução, indica a DIPA
+async function pedirOutrasPalavras(msg){
+  if (registrarFalha()) return encaminharAtendimento();
+  return falar(msg);
+}
 function registrarFalha(){
   E.semSolucao++;
   const d = (E.textoAtual||"").trim();
@@ -1660,7 +1666,7 @@ async function encaminharAtendimento(opc){
     "\n\nUnidade/setor: \nNúmero de tombo (se houver): \nNome e telefone para contato: \n";
   const mailto = c.email ? "mailto:" + c.email + "?subject=" + encodeURIComponent("Dúvida patrimonial - atendimento") + "&body=" + encodeURIComponent(corpo).replace(/\(/g,"%28").replace(/\)/g,"%29") : "";
   const tel = c.telefone ? "tel:+55" + c.telefone.replace(/\D/g,"") : "";
-  await falar((opc && opc.semIntro ? "Fale com a equipe da DIPA:||" : "Percebi que ainda não consegui resolver a sua dúvida. Pode ser um caso que **não está coberto pela minha base**, e não quero te dar uma orientação errada. 🙏 O melhor é falar com a equipe da DIPA, que vai analisar o seu caso:||") +
+  await falar((opc && opc.semIntro ? "Fale com a equipe da DIPA:||" : "Ainda não consegui resolver a sua dúvida. 🙏 A área de patrimônio é **muito dinâmica**: normas e procedimentos mudam com frequência, e o seu caso pode ter detalhes que a minha base ainda não cobre. Para não te passar uma orientação errada, fale com a equipe da DIPA para maiores esclarecimentos:||") +
     (c.telefone ? "📞 **Telefone:** " + c.telefone + (tel ? " ([ligar agora](" + tel + "))" : "") + "\n" : "") +
     (c.email ? "✉️ **E-mail:** " + c.email + "" + "\n" : "") +
     (c.endereco ? "🏢 **Presencial:** " + c.endereco + "\n" : "") +
@@ -1834,6 +1840,7 @@ async function orientarIA(q, ctx, original, opc){
   }
   if (r2.precisa_esclarecer){
     registrar("ia_esclarecimento");
+    if (registrarFalha()){ await encaminharAtendimento(); return true; }   // já houve uma tentativa sem solução: não pergunta de novo
     E.iaEsclarecendo = { q, ctx, original };
     await falar(limparIA(r2.precisa_esclarecer));
     return true;
@@ -1843,7 +1850,7 @@ async function orientarIA(q, ctx, original, opc){
     E.iaResumo = r2.resumo || "";
     E.pendente = { id:"confirma-demanda", r2, original, opcoes:[
       { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoGeral(r2.geral, { original }) },
-      { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+      { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return pedirOutrasPalavras("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
     E.aguardandoMais = false;
     await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
     chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));
@@ -1865,7 +1872,7 @@ async function orientarIA(q, ctx, original, opc){
   E.iaResumo = r2.resumo || "";
   E.pendente = { id:"confirma-demanda", r2, original, opcoes:[
     { rotulo:"Sim, é isso", termos:["sim","s","isso","exato","correto","certo","isso mesmo","e isso","pode","ok","confirmo"], acao:()=>mostrarOrientacaoIA(r2, { original }) },
-    { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return falar("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
+    { rotulo:"Não, é outra coisa", termos:["nao","n","errado"], acao:()=>{ registrar("demanda_recusada", { assunto:"ia" }); return pedirOutrasPalavras("Tudo bem! Então me conta com outras palavras **qual é a sua demanda**: o que aconteceu ou o que você precisa fazer. 🙂"); } } ]};
   E.aguardandoMais = false;
   await falar("Entendi que você quer **" + limparIA(r2.resumo || "uma orientação sobre esse caso").replace(/\.$/,"") + "**. **É isso?**");
   chips(E.pendente.opcoes.map(o => ({ texto:o.rotulo, acao:()=>{ balao("user",o.rotulo); escolherOpcao(o); } })));

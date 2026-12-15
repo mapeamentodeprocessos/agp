@@ -2,6 +2,11 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – encaminhamento na 2ª tentativa
+- Se a demanda não for resolvida após a **segunda tentativa**, o AGP indica a DIPA (antes eram 3). A área patrimonial muda com frequência (normas e procedimentos), então, na dúvida, a equipe confirma.
+- Passam a contar como tentativa: "não entendi", "me conta com outras palavras" depois de uma recusa e o pedido de esclarecimento feito pela IA.
+- Nova mensagem de encaminhamento explica que a área é dinâmica e oferece telefone, e-mail, endereço e e-mail já preenchido.
+
 ## dezembro/2026 – lacunas mapeadas e preenchidas
 - Bateria de 91 perguntas realistas + 30 frases novas (testes/bateria-lacunas.json) para medir onde o AGP errava ou não tinha resposta.
 - **4 assuntos novos**, com base nos POPs, no Manual do Inventário e na legislação: fornecedor não atende a garantia; assistência não devolve o bem; nota fiscal com erro ou bem diferente do pedido; afastamento, licença ou falecimento do responsável.
