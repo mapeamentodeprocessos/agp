@@ -2,6 +2,10 @@
 
 Registre aqui cada revisão da base: o que mudou, por quê e quem revisou. Atualize também `versaoBase` no `base.js`.
 
+## dezembro/2026 – consulta pública do SIPAC
+- "Acompanhar meu processo" e os casos em andamento passam a trazer o link da **consulta pública de processos do SIPAC** (sem login), com o passo a passo (dígitos verificadores desconhecidos: 99) e como ler a situação (voltou para a unidade = ver o despacho; na DIPA = em análise).
+- Consulta automática pelo AGP: em estudo (depende de conferir o funcionamento do formulário e da autorização da STI).
+
 ## dezembro/2026 – dúvida geral × caso específico em andamento
 - O AGP identifica a **natureza da mensagem**: dúvida geral (como funciona), demanda nova (preciso fazer) ou **caso específico já em andamento** (processo devolvido, parado, com pendência, "já enviei e nada").
 - **Caso específico** não recebe o passo a passo genérico: o AGP confirma o assunto ("caso seu, já em andamento, sobre…"), a IA orienta a partir da etapa em que o caso está e, se depender de analisar o processo, leva à DIPA com o e-mail já preenchido (situação, assunto e número do processo, quando informado). Há um botão para ver o procedimento geral, se a pessoa quiser.

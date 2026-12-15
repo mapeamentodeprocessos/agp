@@ -2005,7 +2005,7 @@ async function casoEmAndamento(item, origem){
   const proc = numeroProcesso(origem);
   E.casoAtual = { titulo, proc };
   const d = String(origem||"").trim(); if (d && !E.duvidas.includes(d)) E.duvidas.push(d);
-  await falar("Entendi: é um **caso específico seu**, que já está em andamento (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + "). 📂||Caso específico depende da análise do processo e dos documentos, e eu **não tenho acesso ao SIPAC**. Por isso, não vou te passar uma orientação genérica que pode não servir para a sua situação.||O que você já pode fazer:\n- Conferir o andamento no **SIPAC** pelo número do processo" + (proc ? " (**" + esc(proc) + "**)" : "") + ".\n- Falar com a DIPA informando o número do processo e o que aconteceu. A equipe analisa o seu caso.");
+  await falar("Entendi: é um **caso específico seu**, que já está em andamento (" + titulo.charAt(0).toLowerCase() + titulo.slice(1) + "). 📂||Caso específico depende da análise do processo e dos documentos, e eu **ainda não consulto o SIPAC por você**. Por isso, não vou te passar uma orientação genérica que pode não servir para a sua situação.||O que você já pode fazer:\n- Conferir onde o processo está na **[consulta pública do SIPAC](https://sipac.ufpb.br/public/jsp/processos/consulta_processo.jsf)**, sem login" + (proc ? ", com o número **" + esc(proc) + "**" : ", pelo número do processo") + " (se não souber os dígitos verificadores, digite 99). Se ele voltou para a sua unidade, veja o despacho: ali está o que precisa ser corrigido.\n- Falar com a DIPA informando o número do processo e o que aconteceu. A equipe analisa o seu caso.");
   await encaminharAtendimento({ semIntro:true, item });
 }
 async function complementoDaDemanda(p, texto, forcar){
